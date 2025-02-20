@@ -5,22 +5,25 @@ namespace App\Handler;
 use Monolog\Level;
 use Monolog\LogRecord;
 use Monolog\Handler\AbstractProcessingHandler;
+use App\Model\LogModel;
 
 // custom monolog handler
 // to log errors on database
 // created and written as per documentation 
 // on: https://github.com/Seldaek/monolog/blob/main/doc/04-extending.md
-class DbLoggerHandler extends AbstractProcessingHandler
+class LoggerDbHandler extends AbstractProcessingHandler
 {
     /**
-     * the integer value define the least level to start logging
-     * This boolean parameter indicates whether the handler 
+     * The $level integer value define the least level to start logging
+     * 
+     * The $bubble boolean parameter indicates whether the handler 
      * allows bubbling of log records to other handlers. 
      * If set to true, other handlers can process the log record 
      * even if this handler handles it.
      * If set to false, this handler will stop further processing.
      */
     public function __construct(
+        private LogModel $logger,
         int|string|Level $level = Level::Error,
         bool $bubble = true
     ) {
@@ -33,7 +36,16 @@ class DbLoggerHandler extends AbstractProcessingHandler
      */
     function write(LogRecord $record): void
     {
+        // format datetime and set timezone to gmt+4
         $timestamp = $record->datetime->setTimezone(new \DateTimeZone('GMT+4'))->format('Y-m-d H:i:s');
         $logData = $record->toArray();
+
+        $this->logger->log([
+            'level' => $logData['level'],
+            'levelName' => $logData['level_name'],
+            'channel' => $logData['channel'],
+            'message' => $logData['message'],
+            'occurAt' => $timestamp
+        ]);
     }
 }

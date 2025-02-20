@@ -15,8 +15,17 @@ final class RoleController extends AbstractController
     #[Route('/role', methods: ['GET'], name: 'role_list')]
     public function index(): JsonResponse
     {
+        $result = $this->roleService->getAllRole();
+
+        if ($result['error']) {
+            return $this->json(
+                ['message' => $result['message']],
+                500
+            );
+        }
+
         return $this->json(
-            json_encode($this->roleService->getAllRole()),
+            $result['data'],
             200
         );
     }
@@ -24,8 +33,17 @@ final class RoleController extends AbstractController
     #[Route('/role/{id}', methods: ['GET'], name: 'role_get_single')]
     public function getRoleById(int $id): JsonResponse
     {
+        $result = $this->roleService->getRoleById($id);
+
+        if ($result['error']) {
+            return $this->json(
+                ['message' => $result['message']],
+                500
+            );
+        }
+
         return $this->json(
-            json_encode($this->roleService->getRoleById($id)),
+            $result['data'],
             200
         );
     }
@@ -34,10 +52,11 @@ final class RoleController extends AbstractController
     public function addNewRole(Request $request): JsonResponse
     {
         $newRole = json_decode($request->getContent(), true);
+        $result = $this->roleService->addNewRole($newRole);
 
         return $this->json(
-            json_encode($this->roleService->addNewRole($newRole)),
-            200
+            ['message' => $result['message']],
+            ($result['error']) ? 500 : 200
         );
     }
 
@@ -45,19 +64,22 @@ final class RoleController extends AbstractController
     public function updateRole(int $id, Request $request): JsonResponse
     {
         $newData = json_decode($request->getContent(), true);
+        $result = $this->roleService->updateRole($id, $newData);
 
         return $this->json(
-            json_encode($this->roleService->updateRole($id, $newData)),
-            200
+            ['message' => $result['message']],
+            ($result['error']) ? 500 : 200
         );
     }
 
     #[Route('/role/remove/{id}', methods: ['GET'], name: 'role_remove')]
     public function removeRole(int $id): JsonResponse
     {
+        $result = $this->roleService->removeRole($id);
+
         return $this->json(
-            json_encode($this->roleService->removeRole($id)),
-            200
+            ['message' => $result['message']],
+            ($result['error']) ? 500 : 200
         );
     }
 }
