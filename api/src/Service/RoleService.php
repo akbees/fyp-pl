@@ -1,0 +1,184 @@
+<?php
+
+namespace App\Service;
+
+use App\Model\RoleModel;
+use Psr\Log\LoggerInterface;
+
+/**
+ * service to connect with model and serve controller with role request
+ */
+class RoleService
+{
+    public function __construct(
+        private RoleModel $roleModel,
+        private LoggerInterface $logger
+    ) {}
+
+    /**
+     * get list of role
+     * @return array 
+     * return array key error return true on error
+     * return array key message define error
+     * return array key data return list of role
+     */
+    public function getAllRole(): array
+    {
+        try {
+            $result = $this->roleModel->getAll();
+
+            if (is_int($result) && $result === 0) {
+                return [
+                    'error' => true,
+                    'message' => 'Failed to fetch list of role!'
+                ];
+            }
+
+            return [
+                'error' => false,
+                'data' => $result
+            ];
+        } catch (\Exception $error) {
+            $this->logger->log(500, $error);
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+
+    /**
+     * get role by id
+     * @param int $id the id of the role to be fetch
+     * @return array
+     * return array key error return true on error
+     * return array key message define error
+     * return array key data return role data
+     */
+    public function getRoleById(int $id): array
+    {
+        try {
+            $result = $this->roleModel->getById($id);
+
+            if (is_int($result) && $result === 0) {
+                return [
+                    'error' => true,
+                    'message' => 'Failed to fetch role data!'
+                ];
+            }
+
+            return [
+                'error' => false,
+                'data' => $result
+            ];
+        } catch (\Exception $error) {
+            $this->logger->log(500, $error);
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+
+    /**
+     * add new role
+     * @param array $newRole hold the data of the new role
+     * @return array
+     * return array key error return true on error
+     * return array key message define error
+     */
+    public function addNewRole(array $newRole): array
+    {
+        try {
+            $isSuccess = $this->roleModel->add($newRole);
+
+            if ($isSuccess) {
+                return [
+                    'error' => false,
+                    'message' => 'New role added successfully!'
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => 'Failed to add new role!'
+            ];
+        } catch (\Exception $error) {
+            $this->logger->log(500, $error);
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+
+    /**
+     * update role by id
+     * @param int $id hold the id of the role
+     * @param array $newData hold the new data of the role
+     * @return array
+     * return array key error return true on error
+     * return array key message define error
+     */
+    public function updateRole(int $id, array $newData): array
+    {
+        try {
+            $isSuccess = $this->roleModel->update($id, $newData);
+
+            if ($isSuccess) {
+                return [
+                    'error' => false,
+                    'message' => 'Role data updated successfully!'
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => 'Failed to update role data!'
+            ];
+        } catch (\Exception $error) {
+            $this->logger->log(500, $error);
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+
+    /**
+     * drop role record by id
+     * @param int $id hold the id of the role
+     * @return array
+     * return array key error return true on error
+     * return array key message define error
+     */
+    public function removeRole(int $id): array
+    {
+        try {
+            $isSuccess = $this->roleModel->remove($id);
+
+            if ($isSuccess) {
+                return [
+                    'error' => false,
+                    'message' => 'Role removed successfully!'
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => 'Failed to remove role!'
+            ];
+        } catch (\Exception $error) {
+            $this->logger->log(500, $error);
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+}
