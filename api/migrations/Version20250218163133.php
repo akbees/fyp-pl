@@ -25,7 +25,8 @@ final class Version20250218163133 extends AbstractMigration
                     id int NOT NULL AUTO_INCREMENT,
                     role varchar(25) NOT NULL,
                     role_desc varchar(50) NOT NULL,
-                PRIMARY KEY (id))'
+                PRIMARY KEY (id)
+            )'
         );
         $this->addSql(
             'INSERT INTO role (role, role_desc)
