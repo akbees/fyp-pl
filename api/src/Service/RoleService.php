@@ -6,7 +6,7 @@ use App\Model\RoleModel;
 use Psr\Log\LoggerInterface;
 
 /**
- * service to connect with model and serve controller with role request
+ * service to connect with model and serve controller for handling request on role
  */
 class RoleService
 {
@@ -20,7 +20,7 @@ class RoleService
      * @return array 
      * return array key error return true on error
      * return array key message define error
-     * return array key data return list of role
+     * return array key data return list of roles
      */
     public function getAllRole(): array
     {

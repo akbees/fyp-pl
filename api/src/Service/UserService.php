@@ -1,0 +1,184 @@
+<?php
+
+namespace App\Service;
+
+use App\Model\UserModel;
+use Psr\Log\LoggerInterface;
+
+/**
+ * service to connect with model and serve controller for handling request on user
+ */
+class UserService
+{
+    public function __construct(
+        private UserModel $userModel,
+        private LoggerInterface $logger
+    ) {}
+
+    /**
+     * get list of user
+     * @return array 
+     * return array key error return true on error
+     * return array key message define error
+     * return array key data return list of users
+     */
+    public function getAllUser(): array
+    {
+        try {
+            $result = $this->userModel->getAll();
+
+            if (is_int($result) && $result === 0) {
+                return [
+                    'error' => true,
+                    'message' => 'Failed to fetch list of user!'
+                ];
+            }
+
+            return [
+                'error' => false,
+                'data' => $result
+            ];
+        } catch (\Exception $error) {
+            $this->logger->log(500, $error);
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+
+    /**
+     * get user by id
+     * @param int $id the id of the user to be fetch
+     * @return array
+     * return array key error return true on error
+     * return array key message define error
+     * return array key data return user data
+     */
+    public function getUserById(int $id): array
+    {
+        try {
+            $result = $this->userModel->getById($id);
+
+            if (is_int($result) && $result === 0) {
+                return [
+                    'error' => true,
+                    'message' => 'Failed to fetch user data!'
+                ];
+            }
+
+            return [
+                'error' => false,
+                'data' => $result
+            ];
+        } catch (\Exception $error) {
+            $this->logger->log(500, $error);
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+
+    /**
+     * add new user
+     * @param array $newUser hold the data of the new user
+     * @return array
+     * return array key error return true on error
+     * return array key message define error
+     */
+    public function addNewUser(array $newUser): array
+    {
+        try {
+            $isSuccess = $this->userModel->add($newUser);
+
+            if ($isSuccess) {
+                return [
+                    'error' => false,
+                    'message' => 'New user added successfully!'
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => 'Failed to add new user!'
+            ];
+        } catch (\Exception $error) {
+            $this->logger->log(500, $error);
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+
+    /**
+     * update user by id
+     * @param int $id hold the id of the user
+     * @param array $newData hold the new data of the user
+     * @return array
+     * return array key error return true on error
+     * return array key message define error
+     */
+    public function updateUser(int $id, array $newData): array
+    {
+        try {
+            $isSuccess = $this->userModel->update($id, $newData);
+
+            if ($isSuccess) {
+                return [
+                    'error' => false,
+                    'message' => 'User data updated successfully!'
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => 'Failed to update user data!'
+            ];
+        } catch (\Exception $error) {
+            $this->logger->log(500, $error);
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+
+    /**
+     * drop user record by id
+     * @param int $id hold the id of the user
+     * @return array
+     * return array key error return true on error
+     * return array key message define error
+     */
+    public function removeUser(int $id): array
+    {
+        try {
+            $isSuccess = $this->userModel->remove($id);
+
+            if ($isSuccess) {
+                return [
+                    'error' => false,
+                    'message' => 'User removed successfully!'
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => 'Failed to remove user!'
+            ];
+        } catch (\Exception $error) {
+            $this->logger->log(500, $error);
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+}
