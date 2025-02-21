@@ -60,7 +60,7 @@ final class RoleController extends AbstractController
         );
     }
 
-    #[Route('/role/update/{id}', methods: ['POST'], name: 'role_update')]
+    #[Route('/role/{id}/edit', methods: ['POST'], name: 'role_update')]
     public function updateRole(int $id, Request $request): JsonResponse
     {
         $newData = json_decode($request->getContent(), true);
@@ -72,7 +72,7 @@ final class RoleController extends AbstractController
         );
     }
 
-    #[Route('/role/remove/{id}', methods: ['GET'], name: 'role_remove')]
+    #[Route('/role/{id}/delete', methods: ['GET'], name: 'role_remove')]
     public function removeRole(int $id): JsonResponse
     {
         $result = $this->roleService->removeRole($id);

@@ -19,7 +19,6 @@ final class Version20250218163133 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        // this up() migration is auto-generated, please modify it to your needs
         $this->addSql(
             'CREATE TABLE role (
                     id int NOT NULL AUTO_INCREMENT,
@@ -39,7 +38,6 @@ final class Version20250218163133 extends AbstractMigration
 
     public function down(Schema $schema): void
     {
-        // this down() migration is auto-generated, please modify it to your needs
         $this->addSql('TRUNCATE TABLE role');
         $this->addSql('DROP TABLE role');
     }
