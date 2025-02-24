@@ -57,6 +57,33 @@ class UserModel
     }
 
     /**
+     * fetch user by user email
+     * @param string $email the email of the user to be fetch
+     * @return array|int
+     * on success return array
+     * on failure return (int)0
+     */
+    public function getByEmail(string $email): array | int
+    {
+        try {
+            $sql = 'SELECT u.id, u.name, u.surname, u.mobile_no, n.email, u.password, u.role_id, r.role, r.role_desc 
+                    FROM user AS u
+                        INNER JOIN role AS r 
+                            ON u.role_id = r.id
+                    WHERE u.email = :email';
+            $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue("email", $email);
+            $result = $stmt->executeQuery();
+
+            return $result->fetchAssociative();
+        } catch (\Exception $error) {
+            $this->logger->log(500, $error);
+
+            return 0;
+        }
+    }
+
+    /**
      * add new user record
      * @param array $newUser hold the data of the new role
      * @return bool true on success and false on failure
