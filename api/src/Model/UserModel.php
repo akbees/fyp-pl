@@ -66,7 +66,7 @@ class UserModel
     public function getByEmail(string $email): array | int
     {
         try {
-            $sql = 'SELECT u.id, u.name, u.surname, u.mobile_no, n.email, u.password, u.role_id, r.role, r.role_desc 
+            $sql = 'SELECT u.id, u.name, u.surname, u.mobile_no, u.email, u.password, u.role_id, r.role, r.role_desc 
                     FROM user AS u
                         INNER JOIN role AS r 
                             ON u.role_id = r.id

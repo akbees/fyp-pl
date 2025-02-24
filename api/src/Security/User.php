@@ -7,6 +7,10 @@ use Symfony\Component\Security\Core\User\UserInterface;
 
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
+    private $name;
+    private $surname;
+    private $mobileNo;
+    private $roleId;
     private $email;
 
     /**
@@ -18,6 +22,54 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      * @var string The hashed password
      */
     private $password;
+
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+
+    public function setName(string $name): static
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
+    public function getSurname(): ?string
+    {
+        return $this->surname;
+    }
+
+    public function setSurname(string $surname): static
+    {
+        $this->surname = $surname;
+
+        return $this;
+    }
+
+    public function getMobileNo(): ?string
+    {
+        return $this->mobileNo;
+    }
+
+    public function setMobileNo(string $mobileNo): static
+    {
+        $this->mobileNo = $mobileNo;
+
+        return $this;
+    }
+
+    public function getRoleId(): ?string
+    {
+        return $this->roleId;
+    }
+
+    public function setRoleId(string $roleId): static
+    {
+        $this->roleId = $roleId;
+
+        return $this;
+    }
 
     public function getEmail(): ?string
     {
@@ -48,6 +100,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public function getRoles(): array
     {
+        // $roles = $this->roles;
+        // guarantee every user at least has ROLE_USER
+        // $roles[] = 'admin';
+        // dd($roles);
+        // dd($this->roles);
+
+        // return array_unique($roles);
         return array_unique($this->roles);
     }
 
@@ -56,6 +115,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public function setRoles(array $roles): static
     {
+        // $roles = $this->roles;
+        // guarantee every user at least has ROLE_USER
         $this->roles = $roles;
 
         return $this;

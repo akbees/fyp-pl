@@ -46,7 +46,9 @@ final class Version20250221075258 extends AbstractMigration
             'INSERT INTO user
                     (name, surname, mobile_no, email, password, role_id)
                 VALUES
-                    ("Jerry", "Walker", "59293858", "jerry.w@mailto.com", "password", 1)'
+                    (Admin, System, 59293858, admin@mailto.com, secretkey, 1),
+                    (Jerry, Walker, 59293854, organizer@mailto.com, secretkey, 2),
+                    (Tom, Little, 55254864, member@mailto.com, secretkey, 3)'
         );
     }
 
