@@ -43,7 +43,7 @@ class UserProvider implements UserProviderInterface, PasswordUpgraderInterface
         $this->user->setRoleId($result['data']['role_id']);
         $this->user->setEmail($result['data']['email']);
         $this->user->setPassword($result['data']['password']);
-        $this->user->setRoles([$result['data']['role']]);
+        $this->user->setRoles([$result['data']['role_ref']]);
 
         return $this->user;
     }
