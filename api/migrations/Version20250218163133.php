@@ -22,17 +22,17 @@ final class Version20250218163133 extends AbstractMigration
         $this->addSql(
             'CREATE TABLE role (
                     id int NOT NULL AUTO_INCREMENT,
-                    role varchar(25) NOT NULL,
+                    role_ref varchar(25) NOT NULL,
                     role_desc varchar(50) NOT NULL,
                 PRIMARY KEY (id)
             )'
         );
         $this->addSql(
-            'INSERT INTO role (role, role_desc)
+            'INSERT INTO role (role_ref, role_desc)
                 VALUES 
-                ("Admin", "System Admin User"),
-                ("Organizer", "Event Organizer"),
-                ("Member", "Event Participant")'
+                ("ROLE_ADMIN", "System Admin User"),
+                ("ROLE_ORGANIZER", "Event Organizer"),
+                ("ROLE_MEMBER", "Event Participant")'
         );
     }
 

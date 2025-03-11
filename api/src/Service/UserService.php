@@ -83,6 +83,40 @@ class UserService
     }
 
     /**
+     * get user by email
+     * @param string $email the email of the user to be fetch
+     * @return array
+     * return array key error return true on error
+     * return array key message define error
+     * return array key data return user data
+     */
+    public function getUserByEmail(string $email): array
+    {
+        try {
+            $result = $this->userModel->getByEmail($email);
+
+            if (is_int($result) && $result === 0) {
+                return [
+                    'error' => true,
+                    'message' => 'Failed to fetch user data!'
+                ];
+            }
+
+            return [
+                'error' => false,
+                'data' => $result
+            ];
+        } catch (\Exception $error) {
+            $this->logger->log(500, $error);
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+
+    /**
      * add new user
      * @param array $newUser hold the data of the new user
      * @return array
