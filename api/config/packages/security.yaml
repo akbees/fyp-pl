@@ -1,11 +1,7 @@
 security:
-
     # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'plaintext'
-
-        App\Security\UserProvider:
-            algorithm: plaintext
 
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
@@ -56,8 +52,7 @@ security:
         # - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
         - { path: ^/login, roles: PUBLIC_ACCESS }
-        - { path: ^/user, roles: [ROLE_ORGANISER] }
-        # - { path: ^/user, roles: [ROLE_ADMIN, ROLE_MEMBER, ROLE_ORGANISER] }
+        - { path: ^/user, roles: [ROLE_ADMIN, ROLE_MEMBER, ROLE_ORGANISER] }
         - { path: ^/role, roles: IS_AUTHENTICATED_FULLY }
 
 when@test:
