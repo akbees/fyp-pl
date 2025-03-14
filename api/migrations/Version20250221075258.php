@@ -26,7 +26,7 @@ final class Version20250221075258 extends AbstractMigration
                     surname varchar(25) NOT NULL,
                     mobile_no varchar(15) NOT NULL,
                     email varchar(45) NOT NULL,
-                    password varchar(45) NOT NULL,
+                    password varchar(255) NOT NULL,
                     role_id int NOT NULL,
                 PRIMARY KEY (id),
                 UNIQUE INDEX mobile_no_UNIQUE (mobile_no),
@@ -46,9 +46,9 @@ final class Version20250221075258 extends AbstractMigration
             'INSERT INTO user
                     (name, surname, mobile_no, email, password, role_id)
                 VALUES
-                    ("Admin", "System", "59293858", "admin@mailto.com", "secretkey", 1),
-                    ("Jerry", "Walker", "59293854", "organizer@mailto.com", "secretkey", 2),
-                    ("Tom", "Little", "55254864", "member@mailto.com", "secretkey", 3)'
+                    ("Admin", "System", "59293858", "admin@mailto.com", "$2y$15$jDxAAMcUVxtLRHbcE8nfyemxdwUoqp3YUd2CLXRrD5DeQgCFpFd9e", 1),
+                    ("Jerry", "Walker", "59293854", "organizer@mailto.com", "$2y$15$RvRqiaes.JooSPrev4Va5u6VqbUon8lY//Sk54tbLMTrQ9CgXNvKq", 2),
+                    ("Tom", "Little", "55254864", "member@mailto.com", "$2y$15$Qih.SABsv0sDUib/uOqf5e9XolzcojecY80JDQXt26kvlC0y812ZC", 3)'
         );
     }
 

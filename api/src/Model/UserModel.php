@@ -100,7 +100,7 @@ class UserModel
             $stmt->bindValue('surname', $newUser['surname']);
             $stmt->bindValue('mobileNo', $newUser['mobileNo']);
             $stmt->bindValue('email', $newUser['email']);
-            $stmt->bindValue('password', $newUser['password']);
+            $stmt->bindValue('password', $newUser['hashPassword']);
             $stmt->bindValue('roleId', $newUser['roleId']);
             $affectedRowsCount = $stmt->executeStatement();
 
