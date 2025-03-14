@@ -4,6 +4,7 @@ namespace App\Service;
 
 use App\Model\UserModel;
 use Psr\Log\LoggerInterface;
+use App\Security\PasswordHasher;
 
 /**
  * service to connect with model and serve controller for handling request on user
@@ -12,7 +13,8 @@ class UserService
 {
     public function __construct(
         private UserModel $userModel,
-        private LoggerInterface $logger
+        private LoggerInterface $logger,
+        private PasswordHasher $hasher
     ) {}
 
     /**
@@ -126,6 +128,9 @@ class UserService
     public function addNewUser(array $newUser): array
     {
         try {
+            $hashedPassword = $this->hasher->hash($newUser['password']);
+            $newUser['hashPassword'] = $hashedPassword;
+
             $isSuccess = $this->userModel->add($newUser);
 
             if ($isSuccess) {
