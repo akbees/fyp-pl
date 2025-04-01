@@ -1,11 +1,11 @@
 import React from 'react';
 import {View, Text, StyleSheet, Button} from 'react-native';
 
-const RegisterScreen = ({navigation}: any) => {
+const ContactUsScreen = ({navigation}: any) => {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>RegisterScreen</Text>
-      <Button title="Home" onPress={() => navigation.navigate('Home')} />
+      <Text style={styles.text}>ContactUsScreen</Text>
+      <Button title="Login" onPress={() => navigation.navigate('Login')} />
     </View>
   );
 };
@@ -22,4 +22,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default RegisterScreen;
+export default ContactUsScreen;
