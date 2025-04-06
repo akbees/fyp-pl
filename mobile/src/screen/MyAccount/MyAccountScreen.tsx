@@ -5,6 +5,9 @@ const MyAccountScreen = ({navigation}: any) => {
   return (
     <View style={styles.container}>
       <Text style={styles.text}>MyAccountScreen</Text>
+      <Text style={styles.text}>Card Details</Text>
+      <Text style={styles.text}>Change Password</Text>
+      <Text style={styles.text}>Request Account Removal</Text>
       <Button title="Login" color={'#cd90ee'} onPress={() => navigation.navigate('Login')} />
     </View>
   );
