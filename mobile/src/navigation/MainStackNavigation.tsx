@@ -22,6 +22,9 @@ function MainStackNavigation() {
         headerStyle: {backgroundColor: '#0d0d0d'},
         headerTitleStyle: {fontSize: 23, color: '#d7a6f2'},
         headerTitleAlign: 'center',
+        headerTintColor: '#d7a6f2',
+        animationTypeForReplace: 'push',
+        animation: 'fade_from_bottom',
       }}>
       <Stack.Screen
         name="Main"

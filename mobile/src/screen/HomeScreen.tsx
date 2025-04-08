@@ -5,7 +5,6 @@ import {useNavigation} from '@react-navigation/native';
 // import {BottomTabNavParamList} from '../navigation/BottomTabNavigation';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {MainStackNativeNavParamList} from '../navigation/MainStackNavigation';
-import Icon from 'react-native-vector-icons/AntDesign';
 
 // type HomeScreenProps = BottomTabScreenProps<BottomTabNavParamList, 'Home'>;
 
