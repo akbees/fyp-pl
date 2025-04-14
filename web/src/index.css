@@ -1,68 +1,164 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: #ffffff;
+  background-color: #191919;
+  font-family: "Open Sans", Helvetica, Arial, sans-serif;
+  font-size: 16pt;
   font-weight: 400;
+  line-height: 1.5;
+}
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+#root {
+  display: flex;
+  flex-direction: column;
+  min-width: 700px;
+  min-height: 100vh;
 }
 
 a {
   font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+  color: rgb(0, 128, 128);
+  text-decoration: underline;
 }
+
 a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+  color: #cdf253;
 }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 5px 8px;
+  border: 2px solid transparent;
+  border-radius: 8px;
   cursor: pointer;
+  color: #191919;
   transition: border-color 0.25s;
 }
+
 button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  border-color: rgb(0, 0, 0);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
+h1 {
+  font-size: 3rem;
+  line-height: 1.1;
+  margin-block-start: 3rem;
+  margin-block-end: 1.5rem;
+}
+h2 {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  margin-block-start: 2.5rem;
+  margin-block-end: 1.5rem;
+}
+h3 {
+  font-size: 2rem;
+  line-height: 1.1;
+  margin-block-start: 2rem;
+  margin-block-end: 1.2rem;
+}
+h4 {
+  font-size: 1.5rem;
+  line-height: 1.1;
+  margin-block-start: 1.5rem;
+  margin-block-end: 1.2rem;
+}
+
+.textCenter {
+  text-align: center;
+}
+
+.textJustify {
+  text-align: justify;
+}
+
+.primaryColor {
+  color: #ebd3f8;
+}
+
+.secondaryColor {
+  color: #abebc6;
+}
+
+.alternateColor {
+  color: #566573;
+}
+
+.successColor {
+  color: #00ff5e;
+}
+
+.warningColor {
+  color: #ffd900;
+}
+
+.criticalColor {
+  color: #ff0000;
+}
+
+.primaryBgColor {
+  background-color: #ebd3f8;
+}
+
+.secondaryBgColor {
+  background-color: #abebc6;
+}
+
+.alternateBgColor {
+  background-color: #566573;
+}
+
+.successBgColor {
+  background-color: #00ff5e;
+}
+
+.warningBgColor {
+  background-color: #ffd900;
+}
+
+.criticalBgColor {
+  background-color: #ff0000;
+}
+
+.container {
+  display: flex;
+  flex-direction: row;
+  border: 2px solid magenta;
+}
+
+.justifyContentCenter {
+  justify-content: center;
+}
+
+.justifyContentLeft {
+  justify-content: flex-start;
+}
+
+.justifyContentRight {
+  justify-content: flex-end;
+}
+
+.alignItemsCenter {
+  align-items: center;
+}
+
+.alignItemsStart {
+  align-items: start;
+}
+
+.alignItemsEnd {
+  align-items: end;
+}
+
+/* when the screen is less than 700px, change layout */
+@media screen and (max-width: 800px) {
+  .container {
+    flex-direction: column;
   }
 }

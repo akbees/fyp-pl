@@ -1,9 +1,13 @@
-import React from "react";
 import { NavLink } from "react-router";
+import logo from "./../../assets/images/logo.png";
+import "./MainNavbar.css";
 
 const MainNavbar = () => {
   return (
     <>
+      <nav>
+        <img src={logo} alt="Logo" className="navLogo" />
+      </nav>
       <div>Navbar</div>
       <NavLink to="/event">Event</NavLink>
       <br />

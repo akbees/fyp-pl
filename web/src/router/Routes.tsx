@@ -1,8 +1,8 @@
 import React from "react";
 import { createBrowserRouter } from "react-router";
 import Account from "../components/account/Account";
-import Booking from "../components/booking/Booking";
-import Event from "../components/event/Event";
+import MyBooking from "../components/booking/MyBooking";
+import EventList from "../components/event/EventList";
 import Home from "../components/home/Home";
 import EventDetail from "../components/event/EventDetail";
 import EventBooking from "../components/event/EventBooking";
@@ -23,14 +23,14 @@ export const Routes = createBrowserRouter([
       {
         path: "/event",
         children: [
-          { index: true, Component: Event },
+          { index: true, Component: EventList },
           { path: "/event/view", Component: EventDetail },
           { path: "/event/booking", Component: EventBooking },
         ],
       },
       {
         path: "/booking",
-        children: [{ index: true, Component: Booking }],
+        children: [{ index: true, Component: MyBooking }],
       },
       {
         path: "/account",
