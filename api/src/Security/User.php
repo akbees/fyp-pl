@@ -7,8 +7,8 @@ use Symfony\Component\Security\Core\User\UserInterface;
 
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
-    private $name;
-    private $surname;
+    private $firstname;
+    private $lastname;
     private $mobileNo;
     private $roleId;
     private $email;
@@ -23,26 +23,26 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     private $password;
 
-    public function getName(): ?string
+    public function getFirstname(): ?string
     {
-        return $this->name;
+        return $this->firstname;
     }
 
-    public function setName(string $name): static
+    public function setFirstname(string $firstname): static
     {
-        $this->name = $name;
+        $this->firstname = $firstname;
 
         return $this;
     }
 
-    public function getSurname(): ?string
+    public function getLastname(): ?string
     {
-        return $this->surname;
+        return $this->lastname;
     }
 
-    public function setSurname(string $surname): static
+    public function setLastname(string $lastname): static
     {
-        $this->surname = $surname;
+        $this->lastname = $lastname;
 
         return $this;
     }

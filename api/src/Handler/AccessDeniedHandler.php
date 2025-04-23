@@ -25,7 +25,7 @@ class AccessDeniedHandler implements AccessDeniedHandlerInterface
             . ' line: ' . $accessDeniedException->getLine();
 
         $this->logger->log([
-            'level' => $accessDeniedException->getCode(),
+            'levelCode' => $accessDeniedException->getCode(),
             'levelName' => 'ERROR',
             'channel' => 'request',
             'message' => $message,

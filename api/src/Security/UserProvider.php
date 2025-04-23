@@ -37,13 +37,13 @@ class UserProvider implements UserProviderInterface, PasswordUpgraderInterface
             throw new UserNotFoundException('User by identifier(' . $identifier . ') not found inside: ' . __FILE__);
         }
 
-        $this->user->setName($result['data']['name']);
-        $this->user->setSurname($result['data']['surname']);
+        $this->user->setFirstname($result['data']['name']);
+        $this->user->setLastname($result['data']['surname']);
         $this->user->setMobileNo($result['data']['mobile_no']);
         $this->user->setRoleId($result['data']['role_id']);
         $this->user->setEmail($result['data']['email']);
         $this->user->setPassword($result['data']['password']);
-        $this->user->setRoles([$result['data']['role_ref']]);
+        $this->user->setRoles([$result['data']['user_role']]);
 
         return $this->user;
     }
