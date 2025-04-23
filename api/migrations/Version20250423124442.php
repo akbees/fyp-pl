@@ -19,6 +19,7 @@ final class Version20250423124442 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
+        // create table tbl_booking
         $this->addSql(
             'CREATE TABLE IF NOT EXISTS tbl_booking (
                     id int NOT NULL AUTO_INCREMENT,
@@ -30,6 +31,7 @@ final class Version20250423124442 extends AbstractMigration
             )'
         );
 
+        // make user_id foreign key on tbl_booking referencing table tbl_user
         $this->addSql(
             'ALTER TABLE tbl_booking
                 ADD CONSTRAINT FK_user_id_booking
@@ -38,6 +40,7 @@ final class Version20250423124442 extends AbstractMigration
                 ON DELETE CASCADE'
         );
 
+        // make ticket_id foreign key on tbl_booking referencing table tbl_ticket_type
         $this->addSql(
             'ALTER TABLE tbl_booking
                 ADD CONSTRAINT FK_ticket_id_booking
@@ -46,6 +49,7 @@ final class Version20250423124442 extends AbstractMigration
                 ON DELETE CASCADE'
         );
 
+        // make payment_detail_id foreign key on tbl_booking referencing table tbl_payment_detail
         $this->addSql(
             'ALTER TABLE tbl_booking
                 ADD CONSTRAINT FK_payment_id_booking
@@ -55,6 +59,7 @@ final class Version20250423124442 extends AbstractMigration
         );
     }
 
+    // reverse mysql commands from method up
     public function down(Schema $schema): void
     {
         $this->addSql('ALTER TABLE tbl_booking DROP FOREIGN KEY FK_user_id_booking');

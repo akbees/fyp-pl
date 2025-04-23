@@ -19,8 +19,9 @@ final class Version20250219164744 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
+        // create table tbl_system_log
         $this->addSql(
-            'CREATE TABLE IF NOT EXISTS tbl_syslog (
+            'CREATE TABLE IF NOT EXISTS tbl_system_log (
                     id INT AUTO_INCREMENT NOT NULL, 
                     level_code INT NOT NULL, 
                     level_name VARCHAR(20) NOT NULL, 
@@ -32,6 +33,7 @@ final class Version20250219164744 extends AbstractMigration
         );
     }
 
+    // reverse mysql commands from method up
     public function down(Schema $schema): void
     {
         $this->addSql('DROP TABLE tbl_syslog');

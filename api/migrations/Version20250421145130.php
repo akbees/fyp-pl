@@ -19,6 +19,7 @@ final class Version20250421145130 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
+        // create table tbl_event_type
         $this->addSql(
             'CREATE TABLE IF NOT EXISTS tbl_event_type (
                     id int NOT NULL AUTO_INCREMENT,
@@ -28,17 +29,19 @@ final class Version20250421145130 extends AbstractMigration
             )'
         );
 
+        // insert event types on table tbl_event_type
         $this->addSql(
             'INSERT INTO tbl_event_type (event_type, event_type_desc)
             VALUES
-            ("private", "closed door private events"),
-            ("workshop", "presentation session"),
-            ("musical", "musical concert show"),
-            ("football", "football competition matches"),
-            ("cinema", "movies on big screen"),
-            ("theatre", "live drama")'
+                ("private", "closed door private events"),
+                ("workshop", "presentation session"),
+                ("musical", "musical concert show"),
+                ("football", "football competition matches"),
+                ("cinema", "movies on big screen"),
+                ("theatre", "live drama")'
         );
 
+        // create table tbl_event
         $this->addSql(
             'CREATE TABLE IF NOT EXISTS tbl_event (
                     id int NOT NULL AUTO_INCREMENT,
@@ -53,6 +56,7 @@ final class Version20250421145130 extends AbstractMigration
             )'
         );
 
+        // make event_type foreign key on tbl_event referencing table tbl_event_type
         $this->addSql(
             'ALTER TABLE tbl_event
                 ADD CONSTRAINT FK_event_type
@@ -62,6 +66,7 @@ final class Version20250421145130 extends AbstractMigration
         );
     }
 
+    // reverse mysql commands from method up
     public function down(Schema $schema): void
     {
         $this->addSql('ALTER TABLE tbl_event DROP FOREIGN KEY FK_event_type');

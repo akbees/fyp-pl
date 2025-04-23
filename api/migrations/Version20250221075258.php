@@ -19,6 +19,7 @@ final class Version20250221075258 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
+        // create table tbl_user
         $this->addSql(
             'CREATE TABLE tbl_user (
                     id int NOT NULL AUTO_INCREMENT,
@@ -32,18 +33,21 @@ final class Version20250221075258 extends AbstractMigration
             )'
         );
 
+        // add constraint on tbl_user for unique mobile_no
         $this->addSql(
             'ALTER TABLE tbl_user
                 ADD CONSTRAINT mobile_no_UNIQUE
                 UNIQUE INDEX (mobile_no)'
         );
 
+        // add constraint on tbl_user for unique email
         $this->addSql(
             'ALTER TABLE tbl_user
                 ADD CONSTRAINT email_UNIQUE
                 UNIQUE INDEX (email)'
         );
 
+        // make role_id foreign key on tbl_user referencing table tbl_role
         $this->addSql(
             'ALTER TABLE tbl_user
                 ADD CONSTRAINT FK_user_role_id
@@ -52,6 +56,8 @@ final class Version20250221075258 extends AbstractMigration
                 ON DELETE RESTRICT'
         );
 
+        // insert users on tbl_user
+        // password is "secretKey"
         $this->addSql(
             'INSERT INTO tbl_user
                     (firstname, lastname, mobile_no, email, password, role_id)
@@ -64,6 +70,7 @@ final class Version20250221075258 extends AbstractMigration
         );
     }
 
+    // reverse mysql commands from method up
     public function down(Schema $schema): void
     {
         $this->addSql('TRUNCATE TABLE tbl_user');

@@ -19,6 +19,7 @@ final class Version20250423132108 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
+        // create table tbl_refund
         $this->addSql(
             'CREATE TABLE IF NOT EXISTS tbl_refund (
                     id INT NOT NULL AUTO_INCREMENT,
@@ -28,6 +29,7 @@ final class Version20250423132108 extends AbstractMigration
             )'
         );
 
+        // make booking_id foreign key on tbl_refund referencing table tbl_booking
         $this->addSql(
             'ALTER TABLE tbl_refund
                 ADD CONSTRAINT FK_refund_booking_id
@@ -37,6 +39,7 @@ final class Version20250423132108 extends AbstractMigration
         );
     }
 
+    // reverse mysql commands from method up
     public function down(Schema $schema): void
     {
         $this->addSql('ALTER TABLE tbl_refund DROP FOREIGN KEY FK_refund_booking_id');

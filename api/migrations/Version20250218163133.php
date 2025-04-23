@@ -19,6 +19,7 @@ final class Version20250218163133 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
+        // create table tbl_role
         $this->addSql(
             'CREATE TABLE IF NOT EXISTS tbl_role (
                     id int NOT NULL AUTO_INCREMENT,
@@ -27,6 +28,8 @@ final class Version20250218163133 extends AbstractMigration
                 PRIMARY KEY (id)
             )'
         );
+
+        // insert user roles in tbl_role
         $this->addSql(
             'INSERT INTO tbl_role (user_role, role_desc)
                 VALUES 
@@ -36,6 +39,7 @@ final class Version20250218163133 extends AbstractMigration
         );
     }
 
+    // reverse mysql commands from method up
     public function down(Schema $schema): void
     {
         $this->addSql('TRUNCATE TABLE tbl_role');

@@ -19,6 +19,7 @@ final class Version20250423120629 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
+        // create table tbl_payment_detail
         $this->addSql(
             'CREATE TABLE IF NOT EXISTS tbl_payment_detail (
                     id int NOT NULL AUTO_INCREMENT,
@@ -29,6 +30,7 @@ final class Version20250423120629 extends AbstractMigration
         );
     }
 
+    // reverse mysql commands from method up
     public function down(Schema $schema): void
     {
         $this->addSql('DROP TABLE tbl_payment_detail');
