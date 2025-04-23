@@ -2,6 +2,7 @@
 
 namespace App\Model;
 
+use Exception;
 use Doctrine\DBAL\Connection;
 use Psr\Log\LoggerInterface;
 
@@ -21,12 +22,12 @@ class UserModel
     public function getAll(): array | int
     {
         try {
-            $sql = "SELECT * FROM user";
+            $sql = "SELECT * FROM tbl_user";
             $stmt = $this->connection->prepare($sql);
             $result = $stmt->executeQuery();
 
             return $result->fetchAllAssociative();
-        } catch (\Exception $error) {
+        } catch (Exception $error) {
             $this->logger->log(500, $error);
 
             return 0;
@@ -43,13 +44,13 @@ class UserModel
     public function getById(int $id): array | int
     {
         try {
-            $sql = 'SELECT * FROM user WHERE id = :id';
+            $sql = 'SELECT * FROM tbl_user WHERE id = :id';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue("id", $id);
             $result = $stmt->executeQuery();
 
             return $result->fetchAssociative();
-        } catch (\Exception $error) {
+        } catch (Exception $error) {
             $this->logger->log(500, $error);
 
             return 0;
@@ -66,9 +67,9 @@ class UserModel
     public function getByEmail(string $email): array | int
     {
         try {
-            $sql = 'SELECT u.id, u.name, u.surname, u.mobile_no, u.email, u.password, u.role_id, r.role_ref, r.role_desc 
-                    FROM user AS u
-                        INNER JOIN role AS r 
+            $sql = 'SELECT u.id, u.firstname, u.lastname, u.mobile_no, u.email, u.password, u.role_id, r.user_role, r.role_desc 
+                    FROM tbl_user AS u
+                        INNER JOIN tbl_role AS r 
                             ON u.role_id = r.id
                     WHERE u.email = :email';
             $stmt = $this->connection->prepare($sql);
@@ -76,7 +77,7 @@ class UserModel
             $result = $stmt->executeQuery();
 
             return $result->fetchAssociative();
-        } catch (\Exception $error) {
+        } catch (Exception $error) {
             $this->logger->log(500, $error);
 
             return 0;
@@ -91,21 +92,21 @@ class UserModel
     public function add(array $newUser): bool
     {
         try {
-            $sql = 'INSERT INTO user
-                    (name, surname, mobile_no, email, password, role_id)
+            $sql = 'INSERT INTO tbl_user
+                    (fisrtname, lastname, mobile_no, email, password, role_id)
                     VALUES 
-                    (:name, :surname, :mobileNo, :email, :password, :roleId)';
+                    (:firstname, :lastname, :mobileNo, :email, :password, :roleId)';
             $stmt = $this->connection->prepare($sql);
-            $stmt->bindValue('name', $newUser['name']);
-            $stmt->bindValue('surname', $newUser['surname']);
+            $stmt->bindValue('firstname', $newUser['firstname']);
+            $stmt->bindValue('lastname', $newUser['lastname']);
             $stmt->bindValue('mobileNo', $newUser['mobileNo']);
             $stmt->bindValue('email', $newUser['email']);
-            $stmt->bindValue('password', $newUser['hashPassword']);
+            $stmt->bindValue('password', $newUser['password']);
             $stmt->bindValue('roleId', $newUser['roleId']);
             $affectedRowsCount = $stmt->executeStatement();
 
             return ($affectedRowsCount > 0) ? true : false;
-        } catch (\Exception $error) {
+        } catch (Exception $error) {
             $this->logger->log(500, $error);
 
             return false;
@@ -121,14 +122,14 @@ class UserModel
     public function update(int $id, array $newData): bool
     {
         try {
-            $sql = 'UPDATE user SET 
-                        name = :name, surname = :surname, mobile_no = :mobileNo, 
+            $sql = 'UPDATE tbl_user SET 
+                        firstname = :firstname, lastname = :lastname, mobile_no = :mobileNo, 
                         email = :email, password = :password, role_id = :roleId
                     WHERE id = :id';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue('id', $id);
-            $stmt->bindValue('name', $newData['name']);
-            $stmt->bindValue('surname', $newData['surname']);
+            $stmt->bindValue('firstname', $newData['firstname']);
+            $stmt->bindValue('lastname', $newData['lastname']);
             $stmt->bindValue('mobileNo', $newData['mobileNo']);
             $stmt->bindValue('email', $newData['email']);
             $stmt->bindValue('password', $newData['password']);
@@ -136,7 +137,7 @@ class UserModel
             $affectedRowsCount = $stmt->executeStatement();
 
             return ($affectedRowsCount > 0) ? true : false;
-        } catch (\Exception $error) {
+        } catch (Exception $error) {
             $this->logger->log(500, $error);
 
             return false;
@@ -151,13 +152,13 @@ class UserModel
     public function remove(int $id): bool
     {
         try {
-            $sql = 'DELETE FROM user WHERE id = :id';
+            $sql = 'DELETE FROM tbl_user WHERE id = :id';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue('id', $id);
             $affectedRowsCount = $stmt->executeStatement();
 
             return ($affectedRowsCount > 0) ? true : false;
-        } catch (\Exception $error) {
+        } catch (Exception $error) {
             $this->logger->log(500, $error);
 
             return false;

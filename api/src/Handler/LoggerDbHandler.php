@@ -41,7 +41,7 @@ class LoggerDbHandler extends AbstractProcessingHandler
         $logData = $record->toArray();
 
         $this->logger->log([
-            'level' => $logData['level'],
+            'levelCode' => $logData['level'],
             'levelName' => $logData['level_name'],
             'channel' => $logData['channel'],
             'message' => $logData['message'],

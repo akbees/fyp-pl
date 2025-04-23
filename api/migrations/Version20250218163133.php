@@ -14,21 +14,21 @@ final class Version20250218163133 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return 'create table role and add user roles';
+        return 'migration for table tbl_role';
     }
 
     public function up(Schema $schema): void
     {
         $this->addSql(
-            'CREATE TABLE role (
+            'CREATE TABLE IF NOT EXISTS tbl_role (
                     id int NOT NULL AUTO_INCREMENT,
-                    role_ref varchar(25) NOT NULL,
-                    role_desc varchar(50) NOT NULL,
+                    user_role varchar(20) NOT NULL,
+                    role_desc varchar(45) NOT NULL,
                 PRIMARY KEY (id)
             )'
         );
         $this->addSql(
-            'INSERT INTO role (role_ref, role_desc)
+            'INSERT INTO tbl_role (user_role, role_desc)
                 VALUES 
                 ("ROLE_ADMIN", "System Admin User"),
                 ("ROLE_ORGANIZER", "Event Organizer"),
@@ -38,7 +38,7 @@ final class Version20250218163133 extends AbstractMigration
 
     public function down(Schema $schema): void
     {
-        $this->addSql('TRUNCATE TABLE role');
-        $this->addSql('DROP TABLE role');
+        $this->addSql('TRUNCATE TABLE tbl_role');
+        $this->addSql('DROP TABLE tbl_role');
     }
 }

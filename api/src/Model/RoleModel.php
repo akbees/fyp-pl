@@ -2,6 +2,7 @@
 
 namespace App\Model;
 
+use Exception;
 use Doctrine\DBAL\Connection;
 use Psr\Log\LoggerInterface;
 
@@ -21,12 +22,12 @@ class RoleModel
     public function getAll(): array | int
     {
         try {
-            $sql = "SELECT * FROM role";
+            $sql = "SELECT * FROM tbl_role";
             $stmt = $this->connection->prepare($sql);
             $result = $stmt->executeQuery();
 
             return $result->fetchAllAssociative();
-        } catch (\Exception $error) {
+        } catch (Exception $error) {
             $this->logger->log(500, $error);
 
             return 0;
@@ -34,7 +35,7 @@ class RoleModel
     }
 
     /**
-     * fetch role by role id
+     * fetch role by id
      * @param int $id the id of the role to be fetch
      * @return array|int
      * on success return array
@@ -43,13 +44,13 @@ class RoleModel
     public function getById(int $id): array | int
     {
         try {
-            $sql = 'SELECT * FROM role WHERE id = :id';
+            $sql = 'SELECT * FROM tbl_role WHERE id = :id';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue("id", $id);
             $result = $stmt->executeQuery();
 
             return $result->fetchAssociative();
-        } catch (\Exception $error) {
+        } catch (Exception $error) {
             $this->logger->log(500, $error);
 
             return 0;
@@ -64,15 +65,15 @@ class RoleModel
     public function add(array $newRole): bool
     {
         try {
-            $sql = 'INSERT INTO role (role, role_desc)
-                VALUES (:role, :roleDesc)';
+            $sql = 'INSERT INTO tbl_role (user_role, role_desc)
+                VALUES (:userRole, :roleDesc)';
             $stmt = $this->connection->prepare($sql);
-            $stmt->bindValue('role', $newRole['role']);
+            $stmt->bindValue('userRole', $newRole['role']);
             $stmt->bindValue('roleDesc', $newRole['roleDesc']);
             $affectedRowsCount = $stmt->executeStatement();
 
             return ($affectedRowsCount > 0) ? true : false;
-        } catch (\Exception $error) {
+        } catch (Exception $error) {
             $this->logger->log(500, $error);
 
             return false;
@@ -88,18 +89,18 @@ class RoleModel
     public function update(int $id, array $newData): bool
     {
         try {
-            $sql = 'UPDATE role SET 
-                    role = :role, 
+            $sql = 'UPDATE tbl_role SET 
+                    user_role = :userRole, 
                     role_desc = :roleDesc
                 WHERE id = :id';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue('id', $id);
-            $stmt->bindValue('role', $newData['role']);
+            $stmt->bindValue('userRole', $newData['role']);
             $stmt->bindValue('roleDesc', $newData['roleDesc']);
             $affectedRowsCount = $stmt->executeStatement();
 
             return ($affectedRowsCount > 0) ? true : false;
-        } catch (\Exception $error) {
+        } catch (Exception $error) {
             $this->logger->log(500, $error);
 
             return false;
@@ -114,13 +115,13 @@ class RoleModel
     public function remove(int $id): bool
     {
         try {
-            $sql = 'DELETE FROM role WHERE id = :id';
+            $sql = 'DELETE FROM tbl_role WHERE id = :id';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue('id', $id);
             $affectedRowsCount = $stmt->executeStatement();
 
             return ($affectedRowsCount > 0) ? true : false;
-        } catch (\Exception $error) {
+        } catch (Exception $error) {
             $this->logger->log(500, $error);
 
             return false;
