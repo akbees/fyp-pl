@@ -13,13 +13,13 @@ class LogModel
      */
     public function log(array $logData): int
     {
-        $sql = 'INSERT INTO syslog (level, level_name, channel, message, occur_at)
-                VALUES (:level, :levelName, :channel, :message, :occurAt)';
+        $sql = 'INSERT INTO tbl_syslog (level_code, level_name, channel, error_msg, occur_at)
+                VALUES (:levelCode, :levelName, :channel, :errorMsg, :occurAt)';
         $stmt = $this->connection->prepare($sql);
-        $stmt->bindValue('level', $logData['level']);
+        $stmt->bindValue('levelCode', $logData['levelCode']);
         $stmt->bindValue('levelName', $logData['levelName']);
         $stmt->bindValue('channel', $logData['channel']);
-        $stmt->bindValue('message', $logData['message']);
+        $stmt->bindValue('errorMsg', $logData['message']);
         $stmt->bindValue('occurAt', $logData['occurAt']);
         $affectedRowsCount = $stmt->executeStatement();
 
