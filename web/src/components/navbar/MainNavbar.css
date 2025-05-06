@@ -1,0 +1,91 @@
+.navbar {
+  width: 100%;
+  height: 80px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-image: linear-gradient(
+    175deg,
+    rgb(220, 156, 254),
+    rgb(0, 128, 128)
+  );
+  border-bottom: 2px solid rgb(36, 36, 36);
+}
+
+.navLogo {
+  display: flex;
+  width: 75px;
+}
+
+.navButton {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  color: #c67cec;
+  cursor: pointer;
+}
+
+.btnUserDropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+  padding: 10px 20px;
+  color: rgb(235, 211, 248, 0.8);
+}
+
+.btnUserDropdown:hover {
+  color: rgb(235, 211, 248, 0.3);
+}
+
+.userDropdown {
+  position: absolute;
+  top: 35px;
+  right: 0;
+  list-style-type: none;
+  min-width: 140px;
+  padding: 5px 15px;
+  margin: 0;
+  border-radius: 8px;
+  border: 1px solid rgb(235, 211, 248, 0.8);
+}
+
+.userDropdownList {
+  font-size: 0.8rem;
+  color: rgb(235, 211, 248, 0.8);
+  padding: 0 auto;
+  text-align: left;
+  text-transform: capitalize;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.userDropdownList:hover {
+  color: rgb(235, 211, 248, 0.3);
+  text-decoration: none;
+}
+
+.linkList {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.linkList > li {
+  float: left;
+}
+
+.navLink {
+  text-align: center;
+  padding: 5px 15px;
+  margin: 0 3px;
+  font-size: 1rem;
+  color: rgb(235, 211, 248, 0.8);
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+.navLink:hover {
+  color: rgb(235, 211, 248, 0.3);
+  text-decoration: none;
+}
