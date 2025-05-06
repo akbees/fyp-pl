@@ -1,19 +1,18 @@
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
 
 :root {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  color: #ffffff;
-  background-color: #191919;
+  background-color: rgb(37, 37, 37);
+  color: rgb(235, 211, 248);
   font-family: "Open Sans", Helvetica, Arial, sans-serif;
-  font-size: 16pt;
+  font-size: 14pt;
   font-weight: 400;
   line-height: 1.5;
 }
 
-#root {
-  display: flex;
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
   flex-direction: column;
   min-width: 700px;
   min-height: 100vh;
@@ -21,12 +20,13 @@
 
 a {
   font-weight: 500;
-  color: rgb(0, 128, 128);
+  color: rgb(102, 255, 255);
   text-decoration: underline;
 }
 
 a:hover {
   color: #cdf253;
+  text-decoration: underline;
 }
 
 button {
@@ -37,7 +37,6 @@ button {
   border: 2px solid transparent;
   border-radius: 8px;
   cursor: pointer;
-  color: #191919;
   transition: border-color 0.25s;
 }
 
@@ -50,24 +49,28 @@ h1 {
   line-height: 1.1;
   margin-block-start: 3rem;
   margin-block-end: 1.5rem;
+  margin-inline-start: 10px;
 }
 h2 {
   font-size: 2.5rem;
   line-height: 1.1;
   margin-block-start: 2.5rem;
   margin-block-end: 1.5rem;
+  margin-inline-start: 10px;
 }
 h3 {
   font-size: 2rem;
   line-height: 1.1;
   margin-block-start: 2rem;
   margin-block-end: 1.2rem;
+  margin-inline-start: 10px;
 }
 h4 {
   font-size: 1.5rem;
   line-height: 1.1;
   margin-block-start: 1.5rem;
   margin-block-end: 1.2rem;
+  margin-inline-start: 10px;
 }
 
 .textCenter {
@@ -78,16 +81,20 @@ h4 {
   text-align: justify;
 }
 
+.textBold {
+  font-weight: 800;
+}
+
 .primaryColor {
-  color: #ebd3f8;
+  color: rgb(220, 156, 254);
 }
 
 .secondaryColor {
-  color: #abebc6;
+  color: rgb(0, 128, 128);
 }
 
 .alternateColor {
-  color: #566573;
+  color: rgb(0, 0, 0);
 }
 
 .successColor {
@@ -102,16 +109,24 @@ h4 {
   color: #ff0000;
 }
 
-.primaryBgColor {
-  background-color: #ebd3f8;
+.primaryBg {
+  background-color: rgb(220, 156, 254);
 }
 
-.secondaryBgColor {
-  background-color: #abebc6;
+.secondaryBg {
+  background-color: rgb(0, 128, 128);
 }
 
-.alternateBgColor {
-  background-color: #566573;
+.alternateBg {
+  background-color: rgba(100, 100, 100, 0.8);
+}
+
+.darkBg {
+  background-color: rgb(46, 46, 46);
+}
+
+.darkerBg {
+  background-color: rgb(37, 37, 37);
 }
 
 .successBgColor {
@@ -121,15 +136,28 @@ h4 {
 .warningBgColor {
   background-color: #ffd900;
 }
-
+ 
 .criticalBgColor {
   background-color: #ff0000;
 }
 
-.container {
+.content {
+  height: 92vh;
   display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  display: flex;
+}
+
+.cols {
   flex-direction: row;
-  border: 2px solid magenta;
+}
+
+.rows {
+  flex-direction: column;
 }
 
 .justifyContentCenter {
@@ -157,8 +185,8 @@ h4 {
 }
 
 /* when the screen is less than 700px, change layout */
-@media screen and (max-width: 800px) {
+/* @media screen and (max-width: 800px) {
   .container {
     flex-direction: column;
   }
-}
+} */

@@ -1,13 +1,12 @@
-import React from "react";
 import { NavLink } from "react-router";
 
-const MyEvent = () => {
+const UpdateMyEvent = () => {
   return (
     <>
-      <div>Organizer's list of events</div>
+      <div>Organizer's event update</div>
       <NavLink to="/event">Back to Events</NavLink>
     </>
   );
 };
 
-export default MyEvent;
+export default UpdateMyEvent;

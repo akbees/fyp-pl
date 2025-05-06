@@ -1,9 +1,7 @@
-import React from "react";
-
 const UserList = () => {
   return (
     <>
-      <div>User List page</div>
+      <h1>Admin View User page</h1>
     </>
   );
 };

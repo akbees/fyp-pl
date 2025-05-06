@@ -1,9 +1,7 @@
-import React from "react";
-
 const MyBooking = () => {
   return (
     <>
-      <div>Booking page</div>
+      <div>Members List of Bookings page</div>
     </>
   );
 };

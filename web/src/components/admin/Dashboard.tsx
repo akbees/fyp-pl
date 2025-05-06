@@ -1,10 +1,7 @@
-import React from "react";
-import { NavLink } from "react-router";
-
 const Dashboard = () => {
   return (
     <>
-      <div>Admin Dashboard</div>
+      <h1>Admin Dashboard</h1>
     </>
   );
 };

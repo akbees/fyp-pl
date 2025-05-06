@@ -1,0 +1,36 @@
+.footerBlock {
+  margin: 40px 50px 20px;
+}
+
+.footerBlockTitle {
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin: 0 auto;
+}
+
+.footerList {
+  list-style-type: none;
+}
+
+.footerList > li {
+  margin: 20px 10px;
+  text-align: center;
+}
+
+.topBorder {
+  border-top: 2px solid rgb(36, 36, 36);
+}
+
+.socialIcons {
+  width: 200px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  font-size: 2rem;
+}
+
+.copyrightText {
+  font-size: 0.8rem;
+  line-height: 1;
+}
