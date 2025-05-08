@@ -1,21 +1,21 @@
 import React from 'react';
 import {createDrawerNavigator} from '@react-navigation/drawer';
-import EventBookingScreen from '../screen/Event/EventBookingScreen';
-import MyEventsScreen from '../screen/MyEvent/MyEventsScreen';
-import MyAccountScreen from '../screen/MyAccount/MyAccountScreen';
-
 import {DrawerContentScrollView, DrawerItemList} from '@react-navigation/drawer';
 import {StyleSheet, Text, View} from 'react-native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import MyAccountScreen from '../screen/MyAccount/MyAccountScreen';
+import UpdateAccountScreen from '../screen/MyAccount/UpdateAccountScreen';
+import DeleteAccountScreen from '../screen/MyAccount/DeleteAccountScreen';
 
-export type MainDrawerNavParamList = {
-  EventBooking: undefined;
-  MyEvents: undefined;
+export type AccountDrawerNavParamList = {
   MyAccount: undefined;
+  UpdateAccount: undefined;
+  DeleteAccount: undefined;
 };
 
-// props = {state, navigation, descriptors}
 const CustomDrawerContent = (props: any) => {
+  // props = {state, navigation, descriptors}
+
   return (
     <View style={styles.drawerContainer}>
       <View style={styles.drawerHeader}>
@@ -36,7 +36,7 @@ const CustomDrawerContent = (props: any) => {
 };
 
 function AccountDrawerNavigator() {
-  const Drawer = createDrawerNavigator<MainDrawerNavParamList>();
+  const Drawer = createDrawerNavigator<AccountDrawerNavParamList>();
   return (
     <Drawer.Navigator
       initialRouteName="MyAccount"
@@ -55,9 +55,27 @@ function AccountDrawerNavigator() {
           fontSize: 20,
         },
       }}>
-      <Drawer.Screen name="MyAccount" component={MyAccountScreen} />
-      <Drawer.Screen name="EventBooking" component={EventBookingScreen} />
-      <Drawer.Screen name="MyEvents" component={MyEventsScreen} />
+      <Drawer.Screen
+        name="MyAccount"
+        component={MyAccountScreen}
+        options={{
+          title: 'My Account',
+        }}
+      />
+      <Drawer.Screen
+        name="UpdateAccount"
+        component={UpdateAccountScreen}
+        options={{
+          title: 'Update Account',
+        }}
+      />
+      <Drawer.Screen
+        name="DeleteAccount"
+        component={DeleteAccountScreen}
+        options={{
+          title: 'Delete Account',
+        }}
+      />
     </Drawer.Navigator>
   );
 }

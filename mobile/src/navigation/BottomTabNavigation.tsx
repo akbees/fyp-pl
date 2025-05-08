@@ -1,10 +1,10 @@
 import React from 'react';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import MyBookingScreen from '../screen/MyBooking/MyBookingScreen';
-import MainStackNavigation from './MainStackNavigation';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import AccountDrawerNavigator from './AccountDrawerNavigator';
+import MainDrawerNavigator from './MainDrawerNavigator';
 
 const bookIcon = ({focused, color, size}: any) => {
   return <AntDesign name="book" size={size} color={focused ? color : '#333333'} />;
@@ -52,7 +52,7 @@ function BottomTabNavigation() {
       />
       <Tab.Screen
         name="Home"
-        component={MainStackNavigation}
+        component={MainDrawerNavigator}
         options={{
           tabBarIcon: ({focused, color, size}) => homeIcon({focused, color, size}),
         }}
