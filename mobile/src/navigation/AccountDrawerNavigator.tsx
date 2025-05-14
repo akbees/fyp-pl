@@ -1,8 +1,7 @@
 import React from 'react';
 import {createDrawerNavigator} from '@react-navigation/drawer';
-import {DrawerContentScrollView, DrawerItemList} from '@react-navigation/drawer';
-import {StyleSheet, Text, View} from 'react-native';
-import AntDesign from 'react-native-vector-icons/AntDesign';
+import CustomDrawerLayout from './CustomDrawerLayout';
+import {StyleSheet} from 'react-native';
 import MyAccountScreen from '../screen/MyAccount/MyAccountScreen';
 import UpdateAccountScreen from '../screen/MyAccount/UpdateAccountScreen';
 import DeleteAccountScreen from '../screen/MyAccount/DeleteAccountScreen';
@@ -13,28 +12,6 @@ export type AccountDrawerNavParamList = {
   DeleteAccount: undefined;
 };
 
-const CustomDrawerContent = (props: any) => {
-  // props = {state, navigation, descriptors}
-
-  return (
-    <View style={styles.drawerContainer}>
-      <View style={styles.drawerHeader}>
-        <Text style={styles.headerText}>
-          <AntDesign name="user" size={30} color="#d7a6f2" /> Akshaye Kumar Beeso
-        </Text>
-      </View>
-      <View style={styles.drawerContent}>
-        <DrawerContentScrollView {...props}>
-          <DrawerItemList {...props} />
-        </DrawerContentScrollView>
-      </View>
-      <View style={styles.drawerFooter}>
-        <Text style={styles.text}>Sign Out</Text>
-      </View>
-    </View>
-  );
-};
-
 function AccountDrawerNavigator() {
   const Drawer = createDrawerNavigator<AccountDrawerNavParamList>();
   return (
@@ -42,7 +19,7 @@ function AccountDrawerNavigator() {
       initialRouteName="MyAccount"
       defaultStatus="closed"
       backBehavior="none"
-      drawerContent={props => CustomDrawerContent({...props})}
+      drawerContent={props => CustomDrawerLayout({...props})}
       screenOptions={{
         headerTitleStyle: {fontSize: 23, color: '#d7a6f2'},
         headerStyle: {

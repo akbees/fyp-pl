@@ -1,11 +1,12 @@
 import React from 'react';
 import {View, Text, StyleSheet, Button} from 'react-native';
 
-const MyEventsScreen = ({navigation}: any) => {
+const MyBookingScreen = ({navigation}: any) => {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>MyEventsScreen</Text>
-      <Button title="Login" color={'#cd90ee'} onPress={() => navigation.replace('Login')} />
+      <Text style={styles.text}>My Booked Event details</Text>
+      <Button title="Cancel Booking" color={'#cd90ee'} />
+      <Button title="back" color={'#cd90ee'} onPress={() => navigation.navigate('ListMyBooking')} />
     </View>
   );
 };
@@ -22,4 +23,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default MyEventsScreen;
+export default MyBookingScreen;

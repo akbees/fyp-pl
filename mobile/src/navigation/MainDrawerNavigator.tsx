@@ -1,38 +1,17 @@
 import React from 'react';
 import {createDrawerNavigator} from '@react-navigation/drawer';
-import {DrawerContentScrollView, DrawerItemList} from '@react-navigation/drawer';
-import {StyleSheet, Text, View} from 'react-native';
-import AntDesign from 'react-native-vector-icons/AntDesign';
+import CustomDrawerLayout from './CustomDrawerLayout';
+import {StyleSheet} from 'react-native';
 import HomeScreen from '../screen/HomeScreen';
 import ContactUsScreen from '../screen/ContactUsScreen';
 import AboutUsScreen from '../screen/AboutUsScreen';
+import EventStackNavigation from './EventStackNavigation';
 
 export type MainDrawerNavParamList = {
   Home: undefined;
+  EventScreens: undefined;
   ContactUs: undefined;
   AboutUs: undefined;
-};
-
-const CustomDrawerContent = (props: any) => {
-  // props = {state, navigation, descriptors}
-
-  return (
-    <View style={styles.drawerContainer}>
-      <View style={styles.drawerHeader}>
-        <Text style={styles.headerText}>
-          <AntDesign name="user" size={30} color="#d7a6f2" /> Akshaye Kumar Beeso
-        </Text>
-      </View>
-      <View style={styles.drawerContent}>
-        <DrawerContentScrollView {...props}>
-          <DrawerItemList {...props} />
-        </DrawerContentScrollView>
-      </View>
-      <View style={styles.drawerFooter}>
-        <Text style={styles.text}>Sign Out</Text>
-      </View>
-    </View>
-  );
 };
 
 function MainDrawerNavigator() {
@@ -42,7 +21,7 @@ function MainDrawerNavigator() {
       initialRouteName="Home"
       defaultStatus="closed"
       backBehavior="none"
-      drawerContent={props => CustomDrawerContent({...props})}
+      drawerContent={props => CustomDrawerLayout({...props})}
       screenOptions={{
         headerTitleStyle: {fontSize: 23, color: '#d7a6f2'},
         headerStyle: {
@@ -56,6 +35,13 @@ function MainDrawerNavigator() {
         },
       }}>
       <Drawer.Screen name="Home" component={HomeScreen} />
+      <Drawer.Screen
+        name="EventScreens"
+        component={EventStackNavigation}
+        options={{
+          title: 'Events',
+        }}
+      />
       <Drawer.Screen
         name="ContactUs"
         component={ContactUsScreen}
