@@ -1,16 +1,7 @@
 import React from 'react';
-import {View, Text, StyleSheet, Button} from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-// import {BottomTabScreenProps} from '@react-navigation/bottom-tabs';
-// import {BottomTabNavParamList} from '../navigation/BottomTabNavigation';
-import {NativeStackNavigationProp} from '@react-navigation/native-stack';
-import {MainStackNativeNavParamList} from '../navigation/MainStackNavigation';
-
-// type HomeScreenProps = BottomTabScreenProps<BottomTabNavParamList, 'Home'>;
+import {View, Text, StyleSheet} from 'react-native';
 
 const HomeScreen = () => {
-  const mainNavigation = useNavigation<NativeStackNavigationProp<MainStackNativeNavParamList>>();
-
   return (
     <View style={styles.container}>
       <Text style={[styles.text, styles.textBold]}>HomeScreen</Text>
@@ -19,11 +10,6 @@ const HomeScreen = () => {
       <Text style={styles.text}>Browse By Category</Text>
       <Text style={styles.text}>Why Choose Program Locale</Text>
       <Text style={styles.text}>Our Partners</Text>
-      <Button
-        title="Event List"
-        color={'#cd90ee'}
-        onPress={() => mainNavigation.navigate('Events')}
-      />
     </View>
   );
 };
