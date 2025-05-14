@@ -1,27 +1,21 @@
 import React from 'react';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import MyBookingScreen from '../screen/MyBooking/MyBookingScreen';
-import MainStackNavigation from './MainStackNavigation';
+import MyBookingScreen from '../screen/MyBooking/ListMyBookingScreen';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import FontAwesome from 'react-native-vector-icons/FontAwesome6';
 import AccountDrawerNavigator from './AccountDrawerNavigator';
-
-const bookIcon = ({focused, color, size}: any) => {
-  return <AntDesign name="book" size={size} color={focused ? color : '#333333'} />;
-};
-
-const homeIcon = ({focused, color, size}: any) => {
-  return <Ionicons name="home-outline" size={size} color={focused ? color : '#333333'} />;
-};
-
-const userIcon = ({focused, color, size}: any) => {
-  return <AntDesign name="user" size={size} color={focused ? color : '#333333'} />;
-};
+import MainDrawerNavigator from './MainDrawerNavigator';
+import MyEventStackNavigation, {MyEventStackNavParamList} from './MyEventStackNavigation';
+import {useNavigation} from '@react-navigation/native';
+import {NativeStackNavigationProp} from '@react-navigation/native-stack';
+import MyBookingStackNavigation from './MyBookingStackNavigation';
 
 export type BottomTabNavParamList = {
-  MyBooking: undefined;
-  Home: undefined;
+  Main: undefined;
   Account: undefined;
+  MyBooking: undefined;
+  MyEventScreens: undefined;
 };
 
 function BottomTabNavigation() {
@@ -29,7 +23,7 @@ function BottomTabNavigation() {
 
   return (
     <Tab.Navigator
-      initialRouteName="Home"
+      initialRouteName="Main"
       backBehavior="none"
       screenOptions={{
         headerShown: false,
@@ -43,23 +37,49 @@ function BottomTabNavigation() {
         tabBarStyle: {backgroundColor: '#0d0d0d'},
         animation: 'none',
       }}>
+      {1 + 1 == 2 ? (
+        <Tab.Screen
+          name="MyBooking"
+          component={MyBookingStackNavigation}
+          options={{
+            title: 'My Booking',
+            // goto initial route of nested navigation on blur
+            popToTopOnBlur: true,
+            tabBarIcon: ({focused, color, size}) => {
+              return (
+                <FontAwesome name="bookmark" size={size} color={focused ? color : '#333333'} />
+              );
+            },
+          }}
+        />
+      ) : (
+        <Tab.Screen
+          name="MyEventScreens"
+          component={MyEventStackNavigation}
+          options={{
+            title: 'My Events',
+            // goto initial route of nested navigation on blur
+            popToTopOnBlur: true,
+            tabBarIcon: ({focused, color, size}) => {
+              return <FontAwesome name="list" size={size} color={focused ? color : '#333333'} />;
+            },
+          }}
+        />
+      )}
+
       <Tab.Screen
-        name="MyBooking"
-        component={MyBookingScreen}
+        name="Main"
+        component={MainDrawerNavigator}
         options={{
-          tabBarIcon: ({focused, color, size}) => bookIcon({focused, color, size}),
-        }}
-      />
-      <Tab.Screen
-        name="Home"
-        component={MainStackNavigation}
-        options={{
-          tabBarIcon: ({focused, color, size}) => homeIcon({focused, color, size}),
+          title: 'Home',
+          tabBarIcon: ({focused, color, size}) => {
+            return <Ionicons name="home-outline" size={size} color={focused ? color : '#333333'} />;
+          },
         }}
         listeners={({navigation}) => ({
           tabPress: e => {
             e.preventDefault();
-            navigation.reset({routes: [{name: 'Home'}]});
+            navigation.reset({routes: [{name: 'Main'}]});
           },
         })}
       />
@@ -67,7 +87,9 @@ function BottomTabNavigation() {
         name="Account"
         component={AccountDrawerNavigator}
         options={{
-          tabBarIcon: ({focused, color, size}) => userIcon({focused, color, size}),
+          tabBarIcon: ({focused, color, size}) => {
+            return <AntDesign name="user" size={size} color={focused ? color : '#333333'} />;
+          },
         }}
       />
     </Tab.Navigator>

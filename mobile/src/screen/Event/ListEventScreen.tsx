@@ -1,7 +1,7 @@
 import React from 'react';
-import {View, Text, StyleSheet, Button, FlatList, Pressable} from 'react-native';
+import {View, Text, StyleSheet, FlatList, Pressable} from 'react-native';
 
-const EventListScreen = ({navigation}: any) => {
+const ListEventScreen = () => {
   const DATA = [
     {
       id: '1',
@@ -21,11 +21,11 @@ const EventListScreen = ({navigation}: any) => {
     return (
       <>
         <View>
-          <Pressable onPress={() => navigation.navigate('EventDetails')}>
-            <Text style={[styles.title, styles.listItem]}>
-              Event {prop.id} - {prop.title}
-            </Text>
-          </Pressable>
+          {/* <Pressable onPress={() => navigation.navigate('ViewEvent')}> */}
+          <Text style={[styles.title, styles.listItem]}>
+            Event {prop.id} - {prop.title}
+          </Text>
+          {/* </Pressable> */}
         </View>
       </>
     );
@@ -61,4 +61,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default EventListScreen;
+export default ListEventScreen;

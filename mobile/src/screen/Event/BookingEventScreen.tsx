@@ -1,11 +1,12 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 
-const EventBookingScreen = () => {
+const BookingEventScreen = () => {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Event Booking Screen</Text>
+      <Text style={styles.text}>Booking Event Screen</Text>
       <Text style={styles.text}>Event booking form</Text>
+      <Text style={styles.text}>Payment Form</Text>
     </View>
   );
 };
@@ -22,4 +23,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default EventBookingScreen;
+export default BookingEventScreen;

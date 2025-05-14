@@ -1,11 +1,10 @@
 import React from 'react';
 import {View, Text, StyleSheet, Button} from 'react-native';
 
-const MyBookingScreen = ({navigation}: any) => {
+const DeleteAccountScreen = ({navigation}: any) => {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>MyBookingScreen</Text>
-      <Button title="Login" color={'#cd90ee'} onPress={() => navigation.replace('Login')} />
+      <Text style={styles.text}>Delete Account Screen</Text>
     </View>
   );
 };
@@ -22,4 +21,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default MyBookingScreen;
+export default DeleteAccountScreen;
