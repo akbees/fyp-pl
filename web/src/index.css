@@ -1,9 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+/* @import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"); */
 
 :root {
   background-color: rgb(37, 37, 37);
   color: rgb(235, 211, 248);
-  font-family: "Open Sans", Helvetica, Arial, sans-serif;
+  font-family: "Open Sans", "Helvetica", Arial, sans-serif;
   font-size: 14pt;
   font-weight: 400;
   line-height: 1.5;
@@ -25,7 +25,7 @@ a {
 }
 
 a:hover {
-  color: #cdf253;
+  color: rgb(205, 242, 83);
   text-decoration: underline;
 }
 
@@ -86,6 +86,7 @@ h4 {
 }
 
 .primaryColor {
+  color: #dc9cfe;
   color: rgb(220, 156, 254);
 }
 
@@ -136,13 +137,13 @@ h4 {
 .warningBgColor {
   background-color: #ffd900;
 }
- 
+
 .criticalBgColor {
   background-color: #ff0000;
 }
 
 .content {
-  height: 92vh;
+  min-height: 50vh;
   display: flex;
   flex-direction: column;
 }
@@ -172,6 +173,14 @@ h4 {
   justify-content: flex-end;
 }
 
+.justifyContentSpaceBetween {
+  justify-content: space-between;
+}
+
+.justifyContentSpaceAround {
+  justify-content: space-around;
+}
+
 .alignItemsCenter {
   align-items: center;
 }
@@ -185,8 +194,9 @@ h4 {
 }
 
 /* when the screen is less than 700px, change layout */
-/* @media screen and (max-width: 800px) {
-  .container {
+@media screen and (max-width: 800px) {
+  .cols {
     flex-direction: column;
   }
-} */
+
+}

@@ -8,7 +8,7 @@ import {
 const Footer = () => {
   return (
     <>
-      <div className="container justifyContentCenter darkBg topBorder">
+      <div className="footer container justifyContentCenter darkBg topBorder">
         <div className="footerBlock">
           <p className="footerBlockTitle">Customer</p>
           <ul className="footerList primaryColor">
