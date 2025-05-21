@@ -21,6 +21,11 @@ const MainNavbar = () => {
 
         <ul className="linkList">
           <li>
+            <NavLink to="/theme" className="navLink">
+              theme
+            </NavLink>
+          </li>
+          <li>
             <NavLink to="/event" className="navLink">
               event
             </NavLink>

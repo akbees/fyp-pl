@@ -32,6 +32,7 @@ import ViewAdminEventList from "../components/admin/event/ViewAdminEventList";
 import CancelledBookingList from "../components/admin/cancelledBooking/CancelledBookingList";
 import ViewCancelledBooking from "../components/admin/cancelledBooking/ViewCancelledBooking";
 import SystemLogList from "../components/admin/systemLog/SystemLogList";
+import MuiTheme from "../components/home/MuiTheme";
 
 export const Routes = createBrowserRouter([
   {
@@ -41,6 +42,10 @@ export const Routes = createBrowserRouter([
       {
         path: "/",
         Component: Home,
+      },
+      {
+        path: "/theme",
+        Component: MuiTheme,
       },
       {
         path: "/contact-us",
