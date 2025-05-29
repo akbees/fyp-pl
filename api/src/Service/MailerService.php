@@ -24,7 +24,7 @@ class MailerService
 
         $contextData = [
             'expiration_date' => new \DateTime('+7 days'),
-            'username' => 'tiparess17',
+            'username' => 'user1702',
         ];
 
         // MailJet version
@@ -37,13 +37,6 @@ class MailerService
             ->context([
                 'data' => $contextData
             ]);
-
-        // echo "<pre>";
-        // echo "from: " . $fromAddress;
-        // echo "<br>";
-        // echo "reply-to: " . $replyTo;
-        // echo "</pre>";
-        // die();
 
         $this->mailer->send($email);
     }
