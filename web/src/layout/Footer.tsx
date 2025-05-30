@@ -1,4 +1,5 @@
 import "./footer.css";
+import "../index.css";
 import {
   FaSquareInstagram,
   FaSquareFacebook,
@@ -8,7 +9,7 @@ import {
 const Footer = () => {
   return (
     <>
-      <div className="footer container justifyContentCenter darkBg topBorder">
+      <div className="footer container justifyContentSpaceAround darkBg topBorder">
         <div className="footerBlock">
           <p className="footerBlockTitle">Customer</p>
           <ul className="footerList primaryColor">
