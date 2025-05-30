@@ -6,14 +6,16 @@ use Doctrine\DBAL\Connection;
 
 class LogModel
 {
-    public function __construct(private Connection $connection) {}
+    public function __construct(private Connection $connection)
+    {
+    }
 
     /**
      * add new role record
      */
     public function log(array $logData): int
     {
-        $sql = 'INSERT INTO tbl_syslog (level_code, level_name, channel, error_msg, occur_at)
+        $sql = 'INSERT INTO tbl_system_log (level_code, level_name, channel, error_msg, occur_at)
                 VALUES (:levelCode, :levelName, :channel, :errorMsg, :occurAt)';
         $stmt = $this->connection->prepare($sql);
         $stmt->bindValue('levelCode', $logData['levelCode']);
