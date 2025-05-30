@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Service;
+
+use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Email;
+use Symfony\Bridge\Twig\Mime\TemplatedEmail;
+
+class MailerService
+{
+    public function __construct(private MailerInterface $mailer)
+    {
+    }
+
+    /**
+     * sending email from MailJet
+     */
+    function sendMail()
+    {
+        $receiver = '';
+
+        $sender = $_ENV['MAILTRAP_SENDER'];
+        $replyTo = $_ENV['MAILTRAP_REPLY'];
+
+        $contextData = [
+            'expiration_date' => new \DateTime('+7 days'),
+            'username' => 'user1702',
+        ];
+
+        $email = (new TemplatedEmail())
+            ->from($sender)
+            ->to($receiver)
+            ->subject('User Registration')
+            ->priority(Email::PRIORITY_HIGH)
+            ->htmlTemplate('/email/registration.html.twig')
+            ->context([
+                'data' => $contextData
+            ]);
+
+        $this->mailer->send($email);
+    }
+}
