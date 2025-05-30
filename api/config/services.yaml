@@ -24,3 +24,19 @@ services:
     # please note that last definitions always *replace* previous ones
 
     monolog.db.logger: '@App\Handler\LoggerDbHandler'
+
+    Infobip.TransportFactory:
+        class: 'Symfony\Component\Notifier\Bridge\Infobip\InfobipTransportFactory'
+
+    Infobip.SmsMessage:
+        class: 'Symfony\Component\Notifier\Message\SmsMessage'
+        arguments:
+            $phone: string
+            $subject: string
+            $from: string
+
+    App\Service\SmsService:
+        arguments:
+            $transportFactory: '@Infobip.TransportFactory'
+            $message: '@Infobip.SmsMessage'
+            $logger: '@Psr\Log\LoggerInterface'
