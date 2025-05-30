@@ -1,83 +1,189 @@
+import "./MainNavbar.css";
 import { NavLink } from "react-router";
 import logo from "./../../assets/images/logo.png";
-import "./MainNavbar.css";
-import { FaCircleUser } from "react-icons/fa6";
-import { useState } from "react";
+import MenuIcon from "@mui/icons-material/Menu";
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import { useState, MouseEvent } from "react";
+import AppBar from "@mui/material/AppBar";
+import Container from "@mui/material/Container";
+import Toolbar from "@mui/material/Toolbar";
+import Box from "@mui/material/Box";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
+import Divider from "@mui/material/Divider";
+import IconButton from "@mui/material/IconButton";
+import { useMediaQuery, useTheme } from "@mui/material";
+
+const pages = [
+  { id: 1, label: "theme", path: "theme" },
+  { id: 2, label: "my booking", path: "my-booking" },
+  { id: 3, label: "my event", path: "my-event" },
+  { id: 4, label: "contact us", path: "contact-us" },
+  { id: 5, label: "about us", path: "about-us" },
+];
+const userLinks = [
+  { id: 1, label: "account", path: "account" },
+  { id: 2, label: "log out", path: "logout" },
+];
 
 const MainNavbar = () => {
-  const [isVisible, setIsVisible] = useState(false);
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
-  const dropdownHandler = () => {
-    setIsVisible((prev: boolean) => !prev);
+  const [anchorElNav, setAnchorElNav] = useState<null | HTMLElement>(null);
+  const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
+
+  const handleOpenNavMenu = (event: MouseEvent<HTMLElement>) => {
+    setAnchorElNav(event.currentTarget);
+  };
+
+  const handleCloseNavMenu = () => {
+    setAnchorElNav(null);
+  };
+
+  const handleOpenUserMenu = (event: MouseEvent<HTMLElement>) => {
+    setAnchorElUser(event.currentTarget);
+  };
+
+  const handleCloseUserMenu = () => {
+    setAnchorElUser(null);
   };
 
   return (
-    <>
-      <nav className="navbar">
-        {/* <nav className="navbar darkerBg"> */}
-        <NavLink to="/">
-          <img src={logo} alt="Logo" className="navLogo" />
-        </NavLink>
-
-        <ul className="linkList">
-          <li>
-            <NavLink to="/theme" className="navLink">
-              theme
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/event" className="navLink">
-              event
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/my-booking" className="navLink">
-              my booking
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/my-event" className="navLink">
-              my event
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/contact-us" className="navLink">
-              contact us
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/about-us" className="navLink">
-              about us
-            </NavLink>
-          </li>
-        </ul>
-
-        <div className="navButton">
-          <div
-            className="btnUserDropdown"
-            onMouseEnter={dropdownHandler}
-            // mouse hover events by onMouseEnter and onMouseLeave
-            onMouseLeave={dropdownHandler}
+    <AppBar
+      position="sticky"
+      elevation={4}
+      style={{
+        backgroundImage:
+          "linear-gradient(177deg,rgb(220, 156, 254),rgb(0, 128, 128))",
+      }}
+    >
+      <Container maxWidth="xl">
+        <Toolbar disableGutters>
+          <Box
+            sx={{
+              ml: 2,
+              flexGrow: isMobile ? 1 : 0,
+            }}
           >
-            <FaCircleUser />
-            {isVisible ? (
-              <ul className="userDropdown darkBg">
-                <li>
-                  <NavLink to="/account" className="userDropdownList">
-                    My Account
+            <NavLink to="/">
+              <img src={logo} alt="Logo" className="navLogo" />
+            </NavLink>
+          </Box>
+
+          <Box
+            sx={{
+              flexGrow: 1,
+              justifyContent: "center",
+              display: { xs: "none", md: "flex" },
+            }}
+          >
+            {pages.map((page) => {
+              return (
+                <li key={page.id.toString()} className="navLinkList">
+                  <NavLink to={page.path} className="navLink">
+                    {page.label}
                   </NavLink>
                 </li>
-                <li>
-                  <NavLink to="/login" className="userDropdownList">
-                    Login
+              );
+            })}
+          </Box>
+
+          <Box
+            sx={{
+              justifyContent: "center",
+              display: { xs: "none", md: "flex" },
+            }}
+          >
+            <IconButton
+              onClick={handleOpenUserMenu}
+              sx={{ p: 0, mr: 8, color: "#edcdfe" }}
+            >
+              <AccountCircleIcon />
+            </IconButton>
+            <Menu
+              disableScrollLock={true}
+              elevation={1}
+              sx={{
+                mt: "30px",
+                p: 0,
+              }}
+              id="menu-appbar"
+              anchorEl={anchorElUser}
+              anchorOrigin={{
+                vertical: "top",
+                horizontal: "right",
+              }}
+              keepMounted
+              transformOrigin={{
+                vertical: "top",
+                horizontal: "right",
+              }}
+              open={Boolean(anchorElUser)}
+              onClose={handleCloseUserMenu}
+            >
+              {userLinks.map((link) => (
+                <MenuItem key={link.id} onClick={handleCloseUserMenu}>
+                  <NavLink to={link.path} className="dropdownLink">
+                    {link.label}
                   </NavLink>
-                </li>
-              </ul>
-            ) : null}
-          </div>
-        </div>
-      </nav>
-    </>
+                </MenuItem>
+              ))}
+            </Menu>
+          </Box>
+
+          <Box
+            sx={{
+              flexGrow: 0,
+              display: { xs: "flex", md: "none" },
+            }}
+          >
+            <IconButton
+              onClick={handleOpenNavMenu}
+              sx={{ p: 0, mr: 8, color: "#edcdfe" }}
+            >
+              <MenuIcon />
+            </IconButton>
+            <Menu
+              disableScrollLock={true}
+              elevation={1}
+              sx={{
+                mt: "30px",
+              }}
+              id="menu-appbar"
+              anchorEl={anchorElNav}
+              anchorOrigin={{
+                vertical: "top",
+                horizontal: "right",
+              }}
+              keepMounted
+              transformOrigin={{
+                vertical: "top",
+                horizontal: "right",
+              }}
+              open={Boolean(anchorElNav)}
+              onClose={handleCloseNavMenu}
+            >
+              {pages.map((link) => (
+                <MenuItem key={link.id} onClick={handleCloseNavMenu}>
+                  <NavLink to={link.path} className="dropdownLink">
+                    {link.label}
+                  </NavLink>
+                </MenuItem>
+              ))}
+              <Divider />
+              {userLinks.map((link) => (
+                <MenuItem key={link.id} onClick={handleCloseNavMenu}>
+                  <NavLink to={link.path} className="dropdownLink">
+                    {link.label}
+                  </NavLink>
+                </MenuItem>
+              ))}
+            </Menu>
+          </Box>
+        </Toolbar>
+      </Container>
+    </AppBar>
   );
 };
 
