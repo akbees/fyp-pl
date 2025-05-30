@@ -48,10 +48,10 @@ const Theme = createTheme({
       dark: "#cc0000",
       contrastText: "#141414",
     },
-    divider: "#242424",
+    divider: "#323232",
     background: {
       default: "#252525",
-      paper: "rgba(200, 200, 200, 0.2)",
+      paper: "#252525",
     },
     action: {
       active: "rgba(102, 255, 255, 0.54)",
@@ -59,7 +59,7 @@ const Theme = createTheme({
       hoverOpacity: 0.04,
       selected: "rgba(0, 0, 0, 0.08)",
       selectedOpacity: 0.08,
-      disabled: "rgba(200, 200, 200, 0.26)",
+      disabled: "rgba(200, 200, 200, 0.4)",
       disabledBackground: "rgba(0, 0, 0, 0.3 )",
       disabledOpacity: 0.38,
       focus: "rgba(0, 0, 0, 0.12)",
