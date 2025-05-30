@@ -13,11 +13,11 @@ class MailerService
     }
 
     /**
-     * sending email from mailtrap
+     * sending email from MailJet
      */
     function sendMail()
     {
-        $receiver = 'akbees11@gmail.com';
+        $receiver = '';
 
         $sender = $_ENV['MAILTRAP_SENDER'];
         $replyTo = $_ENV['MAILTRAP_REPLY'];
@@ -27,11 +27,10 @@ class MailerService
             'username' => 'user1702',
         ];
 
-        // MailJet version
         $email = (new TemplatedEmail())
             ->from($sender)
             ->to($receiver)
-            ->subject('Password Reset')
+            ->subject('User Registration')
             ->priority(Email::PRIORITY_HIGH)
             ->htmlTemplate('/email/registration.html.twig')
             ->context([

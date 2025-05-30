@@ -13,7 +13,7 @@ final class MailerController extends AbstractController
     {
     }
 
-    #[Route('/mailtrap', methods: ['GET'], name: 'test_mailer')]
+    #[Route('/testmailer', methods: ['GET'], name: 'test_mailer')]
     public function index(): JsonResponse
     {
         $this->mailerService->sendMail();
