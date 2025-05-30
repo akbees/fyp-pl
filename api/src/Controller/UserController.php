@@ -10,14 +10,17 @@ use App\Service\UserService;
 
 final class UserController extends AbstractController
 {
-    public function __construct(private UserService $userService) {}
+    public function __construct(private UserService $userService)
+    {
+    }
 
     #[Route('/user', methods: ['GET'], name: 'user_list')]
     public function index(): JsonResponse
     {
         $result = $this->userService->getAllUser();
 
-        if ($result['error']) {
+        if ($result['error'])
+        {
             return $this->json(
                 ['message' => $result['message']],
                 500
@@ -35,7 +38,8 @@ final class UserController extends AbstractController
     {
         $result = $this->userService->getUserById($id);
 
-        if ($result['error']) {
+        if ($result['error'])
+        {
             return $this->json(
                 ['message' => $result['message']],
                 500
