@@ -1,15 +1,15 @@
 import React from 'react';
 import {View, Text, StyleSheet, Pressable} from 'react-native';
 
-const ViewEventScreen = () => {
+const ViewEventScreen = ({navigation}: any) => {
   return (
     <View style={styles.container}>
       <Text style={styles.text}>View Event Screen</Text>
       <Text style={styles.text}>Event Description</Text>
 
-      {/* <Pressable onPress={() => navigation.navigate('BookingEvent')}> */}
-      <Text style={styles.btn}>Book Event</Text>
-      {/* </Pressable> */}
+      <Pressable onPress={() => navigation.navigate('BookingEvent')}>
+        <Text style={styles.btn}>Book Event</Text>
+      </Pressable>
     </View>
   );
 };

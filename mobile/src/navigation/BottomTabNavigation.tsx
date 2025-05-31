@@ -37,35 +37,33 @@ function BottomTabNavigation() {
         tabBarStyle: {backgroundColor: '#0d0d0d'},
         animation: 'none',
       }}>
-      {1 + 1 == 2 ? (
-        <Tab.Screen
-          name="MyBooking"
-          component={MyBookingStackNavigation}
-          options={{
-            title: 'My Booking',
-            // goto initial route of nested navigation on blur
-            popToTopOnBlur: true,
-            tabBarIcon: ({focused, color, size}) => {
-              return (
-                <FontAwesome name="bookmark" size={size} color={focused ? color : '#333333'} />
-              );
-            },
-          }}
-        />
-      ) : (
-        <Tab.Screen
-          name="MyEventScreens"
-          component={MyEventStackNavigation}
-          options={{
-            title: 'My Events',
-            // goto initial route of nested navigation on blur
-            popToTopOnBlur: true,
-            tabBarIcon: ({focused, color, size}) => {
-              return <FontAwesome name="list" size={size} color={focused ? color : '#333333'} />;
-            },
-          }}
-        />
-      )}
+      {/* {1 + 1 == 2 ? ( */}
+      <Tab.Screen
+        name="MyBooking"
+        component={MyBookingStackNavigation}
+        options={{
+          title: 'My Booking',
+          // goto initial route of nested navigation on blur
+          popToTopOnBlur: true,
+          tabBarIcon: ({focused, color, size}) => {
+            return <FontAwesome name="bookmark" size={size} color={focused ? color : '#333333'} />;
+          },
+        }}
+      />
+      {/* ) : ( */}
+      <Tab.Screen
+        name="MyEventScreens"
+        component={MyEventStackNavigation}
+        options={{
+          title: 'My Events',
+          // goto initial route of nested navigation on blur
+          popToTopOnBlur: true,
+          tabBarIcon: ({focused, color, size}) => {
+            return <FontAwesome name="list" size={size} color={focused ? color : '#333333'} />;
+          },
+        }}
+      />
+      {/* )} */}
 
       <Tab.Screen
         name="Main"
