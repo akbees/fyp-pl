@@ -28,7 +28,7 @@ const LoginScreen = () => {
         color={'#cd90ee'}
         onPress={() => navigation.replace('OrganizerRegister')}
       />
-      <Button title="Home" color={'#cd90ee'} onPress={() => navigation.replace('Main')} />
+      <Button title="Home" color={'#cd90ee'} onPress={() => navigation.replace('MainBottomTab')} />
     </View>
   );
 };

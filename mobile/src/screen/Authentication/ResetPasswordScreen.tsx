@@ -5,8 +5,18 @@ const ResetPasswordScreen = ({navigation}: any) => {
   return (
     <View style={styles.container}>
       <Text style={styles.text}>ResetPasswordScreen</Text>
-      <Button title="Register" onPress={() => navigation.navigate('Register')} />
-      <Button title="Home" color={'#cd90ee'} onPress={() => navigation.navigate('Home')} />
+
+      <Button
+        title="Member Registration"
+        color={'#cd90ee'}
+        onPress={() => navigation.replace('MemberRegister')}
+      />
+      <Button
+        title="Organizer Registration"
+        color={'#cd90ee'}
+        onPress={() => navigation.replace('OrganizerRegister')}
+      />
+      <Button title="Home" color={'#cd90ee'} onPress={() => navigation.navigate('MainBottomTab')} />
     </View>
   );
 };
