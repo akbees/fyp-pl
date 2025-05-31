@@ -20,6 +20,7 @@ const pages = [
   { id: 3, label: "my event", path: "my-event" },
   { id: 4, label: "contact us", path: "contact-us" },
   { id: 5, label: "about us", path: "about-us" },
+  { id: 6, label: "admin", path: "admin" },
 ];
 const userLinks = [
   { id: 1, label: "account", path: "account" },

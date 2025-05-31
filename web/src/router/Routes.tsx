@@ -29,10 +29,10 @@ import ViewUser from "../components/admin/user/ViewUser";
 import UpdateUser from "../components/admin/user/UpdateUser";
 import AdminEventList from "../components/admin/event/AdminEventList";
 import ViewAdminEventList from "../components/admin/event/ViewAdminEventList";
-import CancelledBookingList from "../components/admin/cancelledBooking/CancelledBookingList";
-import ViewCancelledBooking from "../components/admin/cancelledBooking/ViewCancelledBooking";
 import SystemLogList from "../components/admin/systemLog/SystemLogList";
 import MuiTheme from "../components/home/MuiTheme";
+import RefundRequestList from "../components/admin/refund/RefundRequestList";
+import ViewRefundRequest from "../components/admin/refund/ViewRefundRequest";
 
 export const Routes = createBrowserRouter([
   {
@@ -115,12 +115,12 @@ export const Routes = createBrowserRouter([
             ],
           },
           {
-            path: "/admin/cancelled-booking",
+            path: "/admin/refund",
             children: [
-              { index: true, Component: CancelledBookingList },
+              { index: true, Component: RefundRequestList },
               {
-                path: "/admin/cancelled-booking/view",
-                Component: ViewCancelledBooking,
+                path: "/admin/refund/view",
+                Component: ViewRefundRequest,
               },
             ],
           },

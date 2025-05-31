@@ -5,7 +5,7 @@ const OrganizerRegisterScreen = ({navigation}: any) => {
   return (
     <View style={styles.container}>
       <Text style={styles.text}>Organizer Register Screen</Text>
-      <Button title="Home" color={'#cd90ee'} onPress={() => navigation.replace('Main')} />
+      <Button title="Home" color={'#cd90ee'} onPress={() => navigation.replace('MainBottomTab')} />
     </View>
   );
 };
