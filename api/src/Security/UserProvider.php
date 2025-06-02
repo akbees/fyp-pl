@@ -14,7 +14,9 @@ use App\Security\User;
 class UserProvider implements UserProviderInterface, PasswordUpgraderInterface
 {
 
-    public function __construct(private UserService $userService, private User $user) {}
+    public function __construct(private UserService $userService, private User $user)
+    {
+    }
 
     /**
      * Symfony calls this method if you use features like switch_user
@@ -33,12 +35,13 @@ class UserProvider implements UserProviderInterface, PasswordUpgraderInterface
 
         $result = $this->userService->getUserByEmail($identifier);
 
-        if ($result['error']) {
+        if ($result['error'])
+        {
             throw new UserNotFoundException('User by identifier(' . $identifier . ') not found inside: ' . __FILE__);
         }
 
-        $this->user->setFirstname($result['data']['name']);
-        $this->user->setLastname($result['data']['surname']);
+        $this->user->setFirstname($result['data']['firstname']);
+        $this->user->setLastname($result['data']['lastname']);
         $this->user->setMobileNo($result['data']['mobile_no']);
         $this->user->setRoleId($result['data']['role_id']);
         $this->user->setEmail($result['data']['email']);
@@ -69,7 +72,8 @@ class UserProvider implements UserProviderInterface, PasswordUpgraderInterface
      */
     public function refreshUser(UserInterface $user): UserInterface
     {
-        if (!$user instanceof User) {
+        if (!$user instanceof User)
+        {
             throw new UnsupportedUserException(sprintf('Invalid user class "%s".', $user::class));
         }
 

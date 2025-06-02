@@ -26,9 +26,17 @@ final class Version20250423124442 extends AbstractMigration
                     user_id INT NOT NULL,
                     ticket_id INT NOT NULL,
                     qty INT NOT NULL,
-                    payment_detail_id INT NOT NULL,
+                    total_cost VARCHAR(45),
+                    stripe_payment_id INT NOT NULL,
                 PRIMARY KEY (id)
             )'
+        );
+
+        // add constraint on tbl_user for unique stripe_payment_id
+        $this->addSql(
+            'ALTER TABLE tbl_booking
+                ADD CONSTRAINT stripe_payment_id_UNIQUE
+                UNIQUE INDEX (stripe_payment_id)'
         );
 
         // make user_id foreign key on tbl_booking referencing table tbl_user
@@ -48,23 +56,14 @@ final class Version20250423124442 extends AbstractMigration
                 REFERENCES tbl_ticket_type (id)
                 ON DELETE CASCADE'
         );
-
-        // make payment_detail_id foreign key on tbl_booking referencing table tbl_payment_detail
-        $this->addSql(
-            'ALTER TABLE tbl_booking
-                ADD CONSTRAINT FK_payment_id_booking
-                FOREIGN KEY (payment_detail_id)
-                REFERENCES tbl_payment_detail (id)
-                ON DELETE RESTRICT'
-        );
     }
 
     // reverse mysql commands from method up
     public function down(Schema $schema): void
     {
+        $this->addSql('ALTER TABLE tbl_booking DROP FOREIGN KEY stripe_payment_id_UNIQUE');
         $this->addSql('ALTER TABLE tbl_booking DROP FOREIGN KEY FK_user_id_booking');
         $this->addSql('ALTER TABLE tbl_booking DROP FOREIGN KEY FK_ticket_id_booking');
-        $this->addSql('ALTER TABLE tbl_booking DROP FOREIGN KEY FK_payment_id_booking');
         $this->addSql('DROP TABLE tbl_booking');
     }
 }
