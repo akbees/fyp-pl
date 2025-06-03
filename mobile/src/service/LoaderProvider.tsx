@@ -2,29 +2,33 @@ import {createContext, useState, PropsWithChildren, FC} from 'react';
 import Loader from '../component/Loader';
 
 type LoaderContextType = {
-  isLoaderDisplay: boolean;
-  toggleLoader: (isLoggedIn: boolean) => void;
+  isLoaderOn: boolean;
+  switchLoader: (value: boolean) => void;
 };
 
 const LoaderContextDefault = {
-  isLoaderDisplay: false,
-  toggleLoader: (isLoggedIn: boolean) => {},
+  isLoaderOn: false,
+  switchLoader: (value: boolean) => {},
 };
 
 export const LoaderContext = createContext<LoaderContextType>(LoaderContextDefault);
 
 const LoaderProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
-  const [isLoaderDisplay, toggleLoader] = useState(false);
+  const [isLoaderOn, setLoader] = useState(false);
 
-  const LoaderContextValue = {
-    isLoaderDisplay: isLoaderDisplay,
-    toggleLoader: toggleLoader,
+  const switchLoader = (value: boolean) => {
+    setLoader(value);
+  };
+
+  const LoaderContextValue: LoaderContextType = {
+    isLoaderOn: isLoaderOn,
+    switchLoader: switchLoader,
   };
 
   return (
     <LoaderContext.Provider value={LoaderContextValue}>
+      {isLoaderOn ? <Loader /> : null}
       {children}
-      {isLoaderDisplay ? <Loader /> : null}
     </LoaderContext.Provider>
   );
 };
