@@ -1,12 +1,36 @@
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import { Card, Box, Stack, Divider, Chip } from "@mui/material";
+import { useContext } from "react";
+import { LoaderContext } from "../../service/LoaderProvider";
 
 const MuiTheme = () => {
+  const { switchLoader } = useContext(LoaderContext);
   return (
     <>
       <div className="container">
         <h1>Homepage</h1>
+      </div>
+      <p>primary:purple, secondary:white</p>
+      <div className="container justifyContentCenter">
+        <Button
+          variant="contained"
+          color="info"
+          onClick={() => {
+            switchLoader(true);
+          }}
+        >
+          show loader
+        </Button>
+        <Button
+          variant="contained"
+          color="info"
+          onClick={() => {
+            switchLoader(false);
+          }}
+        >
+          hide loader
+        </Button>
       </div>
 
       <p className="textCenter">colors</p>

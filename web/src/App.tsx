@@ -1,13 +1,16 @@
 import Router from "./router/Router";
 import { ThemeProvider } from "@mui/material";
 import Theme from "./theme/MUICustomTheme";
+import LoaderProvider from "./service/LoaderProvider";
 
 function App() {
   return (
     <>
-      <ThemeProvider theme={Theme}>
-        <Router />
-      </ThemeProvider>
+      <LoaderProvider>
+        <ThemeProvider theme={Theme}>
+          <Router />
+        </ThemeProvider>
+      </LoaderProvider>
     </>
   );
 }

@@ -4,15 +4,15 @@ import CustomAlert from '../component/CustomAlert';
 import {LoaderContext} from '../service/LoaderProvider';
 
 const HomeScreen = () => {
-  const {toggleLoader} = useContext(LoaderContext);
+  const {switchLoader} = useContext(LoaderContext);
   const [isAlertVisible, setAlertVisible] = useState(false);
   const [title, setTitle] = useState('');
   const [message, setMessage] = useState('');
 
   const showLoader = (val: boolean) => {
-    toggleLoader(val);
+    switchLoader(val);
     setTimeout(() => {
-      toggleLoader(!val);
+      switchLoader(!val);
     }, 5000);
   };
 

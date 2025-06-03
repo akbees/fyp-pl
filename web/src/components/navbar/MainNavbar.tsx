@@ -3,7 +3,7 @@ import { NavLink } from "react-router";
 import logo from "./../../assets/images/logo.png";
 import MenuIcon from "@mui/icons-material/Menu";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-import { useState, MouseEvent } from "react";
+import { useState, MouseEvent, useContext } from "react";
 import AppBar from "@mui/material/AppBar";
 import Container from "@mui/material/Container";
 import Toolbar from "@mui/material/Toolbar";
@@ -13,6 +13,8 @@ import MenuItem from "@mui/material/MenuItem";
 import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
 import { useMediaQuery, useTheme } from "@mui/material";
+import { LoaderContext } from "../../service/LoaderProvider";
+import Loader from "../Loader";
 
 const pages = [
   { id: 1, label: "theme", path: "theme" },
@@ -33,6 +35,8 @@ const MainNavbar = () => {
 
   const [anchorElNav, setAnchorElNav] = useState<null | HTMLElement>(null);
   const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
+
+  const { isLoaderOn } = useContext(LoaderContext);
 
   const handleOpenNavMenu = (event: MouseEvent<HTMLElement>) => {
     setAnchorElNav(event.currentTarget);
@@ -59,10 +63,12 @@ const MainNavbar = () => {
           "linear-gradient(177deg,rgb(220, 156, 254),rgb(0, 128, 128))",
       }}
     >
+      {isLoaderOn ? <Loader /> : null}
       <Container maxWidth="xl">
         <Toolbar disableGutters>
           <Box
             sx={{
+              pt: 1,
               ml: 2,
               flexGrow: isMobile ? 1 : 0,
             }}
