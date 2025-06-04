@@ -1,15 +1,16 @@
 import { Outlet } from "react-router";
 import Footer from "../components/footer/Footer";
 import MainNavbar from "../components/navbar/MainNavbar";
+import StyledContent from "../theme/StyledContent";
 
 const MainLayout = () => {
   return (
     <>
       <MainNavbar />
 
-      <div className="content">
+      <StyledContent>
         <Outlet />
-      </div>
+      </StyledContent>
 
       <Footer />
     </>
