@@ -1,9 +1,9 @@
-import "./MainNavbar.css";
+import "./Navbar.css";
 import { NavLink } from "react-router";
 import logo from "./../../assets/images/logo.png";
 import MenuIcon from "@mui/icons-material/Menu";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-import { useState, MouseEvent } from "react";
+import { useState, MouseEvent, useContext } from "react";
 import AppBar from "@mui/material/AppBar";
 import Container from "@mui/material/Container";
 import Toolbar from "@mui/material/Toolbar";
@@ -12,7 +12,10 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
-import { useMediaQuery, useTheme } from "@mui/material";
+import { Stack, useMediaQuery, useTheme } from "@mui/material";
+import { LoaderContext } from "../../service/LoaderProvider";
+import Loader from "../Loader";
+import StyledNavLink, { StyledMenuLink } from "../../theme/StyledNavLink";
 
 const pages = [
   { id: 1, label: "admin", path: "admin" },
@@ -32,6 +35,8 @@ const MainNavbar = () => {
 
   const [anchorElNav, setAnchorElNav] = useState<null | HTMLElement>(null);
   const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
+
+  const { isLoaderOn } = useContext(LoaderContext);
 
   const handleOpenNavMenu = (event: MouseEvent<HTMLElement>) => {
     setAnchorElNav(event.currentTarget);
@@ -54,51 +59,49 @@ const MainNavbar = () => {
       position="sticky"
       elevation={4}
       style={{
+        backgroundColor: "rgb(233, 117, 168)",
         backgroundImage:
-          "linear-gradient(177deg,rgb(220, 156, 254),rgb(0, 128, 128))",
+          "linear-gradient(177deg,rgb(114, 108, 248),rgb(233, 117, 168))",
       }}
     >
+      {isLoaderOn ? <Loader /> : null}
       <Container maxWidth="xl">
-        <Toolbar disableGutters>
+        <Toolbar disableGutters sx={{ justifyContent: "center" }}>
           <Box
             sx={{
-              ml: 2,
+              pt: 1,
               flexGrow: isMobile ? 1 : 0,
             }}
           >
-            <NavLink to="/admin">
+            <NavLink to="/">
               <img src={logo} alt="Logo" className="navLogo" />
             </NavLink>
           </Box>
 
           <Box
             sx={{
-              flexGrow: 1,
+              width: "75%",
               justifyContent: "center",
               display: { xs: "none", md: "flex" },
             }}
           >
-            {pages.map((page) => {
-              return (
-                <li key={page.id.toString()} className="navLinkList">
-                  <NavLink to={page.path} className="navLink">
+            <Stack direction="row" spacing={2}>
+              {pages.map((page) => {
+                return (
+                  <StyledNavLink to={page.path} key={page.id.toString()}>
                     {page.label}
-                  </NavLink>
-                </li>
-              );
-            })}
+                  </StyledNavLink>
+                );
+              })}
+            </Stack>
           </Box>
 
           <Box
             sx={{
-              justifyContent: "center",
               display: { xs: "none", md: "flex" },
             }}
           >
-            <IconButton
-              onClick={handleOpenUserMenu}
-              sx={{ p: 0, mr: 8, color: "#edcdfe" }}
-            >
+            <IconButton onClick={handleOpenUserMenu} sx={{ color: "#edcdfe" }}>
               <AccountCircleIcon />
             </IconButton>
             <Menu
@@ -106,7 +109,6 @@ const MainNavbar = () => {
               elevation={1}
               sx={{
                 mt: "30px",
-                p: 0,
               }}
               id="menu-appbar"
               anchorEl={anchorElUser}
@@ -124,9 +126,7 @@ const MainNavbar = () => {
             >
               {userLinks.map((link) => (
                 <MenuItem key={link.id} onClick={handleCloseUserMenu}>
-                  <NavLink to={link.path} className="dropdownLink">
-                    {link.label}
-                  </NavLink>
+                  <StyledMenuLink to={link.path}>{link.label}</StyledMenuLink>
                 </MenuItem>
               ))}
             </Menu>
@@ -134,14 +134,10 @@ const MainNavbar = () => {
 
           <Box
             sx={{
-              flexGrow: 0,
               display: { xs: "flex", md: "none" },
             }}
           >
-            <IconButton
-              onClick={handleOpenNavMenu}
-              sx={{ p: 0, mr: 8, color: "#edcdfe" }}
-            >
+            <IconButton onClick={handleOpenNavMenu} sx={{ color: "#edcdfe" }}>
               <MenuIcon />
             </IconButton>
             <Menu
@@ -166,17 +162,13 @@ const MainNavbar = () => {
             >
               {pages.map((link) => (
                 <MenuItem key={link.id} onClick={handleCloseNavMenu}>
-                  <NavLink to={link.path} className="dropdownLink">
-                    {link.label}
-                  </NavLink>
+                  <StyledMenuLink to={link.path}>{link.label}</StyledMenuLink>
                 </MenuItem>
               ))}
               <Divider />
               {userLinks.map((link) => (
                 <MenuItem key={link.id} onClick={handleCloseNavMenu}>
-                  <NavLink to={link.path} className="dropdownLink">
-                    {link.label}
-                  </NavLink>
+                  <StyledMenuLink to={link.path}>{link.label}</StyledMenuLink>
                 </MenuItem>
               ))}
             </Menu>

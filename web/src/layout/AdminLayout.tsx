@@ -1,14 +1,15 @@
 import AdminNavbar from "../components/navbar/AdminNavbar";
 import { Outlet } from "react-router";
+import StyledContent from "../theme/StyledContent";
 
 const AdminLayout = () => {
   return (
     <>
       <AdminNavbar />
 
-      <div className="content">
+      <StyledContent>
         <Outlet />
-      </div>
+      </StyledContent>
     </>
   );
 };

@@ -13,16 +13,16 @@ const Theme = createTheme({
   },
   palette: {
     primary: {
-      main: "#dc9cfe",
-      light: "#edcdfe",
-      dark: "#c968fd",
-      contrastText: "#141414",
+      main: "#754ccd",
+      light: "#c2afe9",
+      dark: "#47288c",
+      contrastText: "#f0f0f0",
     },
     secondary: {
-      main: "#008080",
-      light: "#00b3b3",
-      dark: "#006666",
-      contrastText: "#000000",
+      main: "#bb449d",
+      light: "#e4b4d8",
+      dark: "#853070",
+      contrastText: "#f0f0f0",
     },
     info: {
       main: "#00bfff",
@@ -48,19 +48,20 @@ const Theme = createTheme({
       dark: "#cc0000",
       contrastText: "#141414",
     },
-    divider: "#323232",
+    divider: "#4d4d4d",
     background: {
       default: "#252525",
+      alternate: "#2e2e2e",
       paper: "#252525",
     },
     action: {
-      active: "rgba(102, 255, 255, 0.54)",
-      hover: "rgba(0, 0, 0, 0.04)",
+      active: "rgb(102, 255, 255)",
+      hover: "rgb(205, 242, 83)",
       hoverOpacity: 0.04,
-      selected: "rgba(0, 0, 0, 0.08)",
-      selectedOpacity: 0.08,
-      disabled: "rgba(200, 200, 200, 0.4)",
-      disabledBackground: "rgba(0, 0, 0, 0.3 )",
+      selected: "rgb(255,255,255)",
+      selectedOpacity: 0.8,
+      disabled: "rgba(179, 179, 179, 0.4)",
+      disabledBackground: "rgba(200, 200, 200, 0.3 )",
       disabledOpacity: 0.38,
       focus: "rgba(0, 0, 0, 0.12)",
       focusOpacity: 0.12,
@@ -106,7 +107,7 @@ const Theme = createTheme({
     fontWeightMedium: 500,
     fontWeightBold: 700,
     allVariants: {
-      color: "#ffffff",
+      color: "#f1daeb",
     },
     h1: {
       fontFamily: "Open Sans, Helvetica, Arial, sans-serif",
@@ -164,7 +165,7 @@ const Theme = createTheme({
     },
     body2: {
       fontFamily: "Open Sans, Helvetica, Arial, sans-serif",
-      fontWeight: 400,
+      fontWeight: 300,
       fontSize: "0.9rem",
       lineHeight: 1.1,
     },
@@ -173,6 +174,16 @@ const Theme = createTheme({
       fontWeight: 500,
       fontSize: "0.8rem",
       lineHeight: 1.5,
+    },
+  },
+  breakpoints: {
+    values: {
+      // max screen size
+      xs: 0,
+      sm: 786,
+      md: 900,
+      lg: 1200,
+      xl: 1536,
     },
   },
 });
