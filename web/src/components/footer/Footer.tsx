@@ -6,7 +6,7 @@ import {
   FaSquareXTwitter,
 } from "react-icons/fa6";
 import { Box, Container, Divider, Stack, Typography } from "@mui/material";
-import StyledNavLink, { StyledIconLink } from "../../theme/StyledNavLink";
+import StyledLinkNav, { StyledLinkIcon } from "../../theme/StyledLinkNav";
 
 const Footer = () => {
   return (
@@ -32,9 +32,9 @@ const Footer = () => {
               Customer
             </Typography>
             <Stack spacing={2} sx={{ mt: 2, mb: 2, textAlign: "center" }}>
-              <StyledNavLink to={""}>Privacy Policy</StyledNavLink>
-              <StyledNavLink to={""}>Refund terms</StyledNavLink>
-              <StyledNavLink to={""}>Claim Refund</StyledNavLink>
+              <StyledLinkNav to={""}>Privacy Policy</StyledLinkNav>
+              <StyledLinkNav to={""}>Refund terms</StyledLinkNav>
+              <StyledLinkNav to={""}>Claim Refund</StyledLinkNav>
             </Stack>
           </Box>
 
@@ -43,9 +43,9 @@ const Footer = () => {
               Clients
             </Typography>
             <Stack spacing={2} sx={{ mt: 2, mb: 2, textAlign: "center" }}>
-              <StyledNavLink to={""}>Advertise with us</StyledNavLink>
-              <StyledNavLink to={""}>Our Pricing</StyledNavLink>
-              <StyledNavLink to={""}>Why choose us</StyledNavLink>
+              <StyledLinkNav to={""}>Advertise with us</StyledLinkNav>
+              <StyledLinkNav to={""}>Our Pricing</StyledLinkNav>
+              <StyledLinkNav to={""}>Why choose us</StyledLinkNav>
             </Stack>
           </Box>
 
@@ -54,9 +54,9 @@ const Footer = () => {
               Company
             </Typography>
             <Stack spacing={2} sx={{ mt: 2, mb: 2, textAlign: "center" }}>
-              <StyledNavLink to={""}>About Us</StyledNavLink>
-              <StyledNavLink to={""}>Our Services</StyledNavLink>
-              <StyledNavLink to={""}>Contact us</StyledNavLink>
+              <StyledLinkNav to={""}>About Us</StyledLinkNav>
+              <StyledLinkNav to={""}>Our Services</StyledLinkNav>
+              <StyledLinkNav to={""}>Contact us</StyledLinkNav>
             </Stack>
           </Box>
         </Stack>
@@ -70,19 +70,19 @@ const Footer = () => {
           sx={{ mb: "2rem", justifyContent: "center" }}
         >
           <Typography variant="h3" align="center" color="primary.light">
-            <StyledIconLink to={""}>
+            <StyledLinkIcon to={""}>
               <FaSquareFacebook />
-            </StyledIconLink>
+            </StyledLinkIcon>
           </Typography>
           <Typography variant="h3" align="center" color="primary.light">
-            <StyledIconLink to={""}>
+            <StyledLinkIcon to={""}>
               <FaSquareInstagram />
-            </StyledIconLink>
+            </StyledLinkIcon>
           </Typography>
           <Typography variant="h3" align="center" color="primary.light">
-            <StyledIconLink to={""}>
+            <StyledLinkIcon to={""}>
               <FaSquareXTwitter />
-            </StyledIconLink>
+            </StyledLinkIcon>
           </Typography>
         </Stack>
 

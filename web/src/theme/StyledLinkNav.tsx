@@ -1,7 +1,7 @@
 import { styled } from "@mui/material/styles";
 import { NavLink } from "react-router";
 
-export const StyledMenuLink = styled(NavLink)(({ theme }) => ({
+export const StyledLinkMenu = styled(NavLink)(({ theme }) => ({
   textDecoration: "none",
   textTransform: "capitalize",
   color: theme.palette.secondary.light,
@@ -16,7 +16,7 @@ export const StyledMenuLink = styled(NavLink)(({ theme }) => ({
   },
 }));
 
-export const StyledIconLink = styled(NavLink)(({ theme }) => ({
+export const StyledLinkIcon = styled(NavLink)(({ theme }) => ({
   color: theme.palette.primary.light,
   transition: "color 0.3s",
   "&:hover": {
@@ -24,7 +24,7 @@ export const StyledIconLink = styled(NavLink)(({ theme }) => ({
   },
 }));
 
-const StyledNavLink = styled(NavLink)(({ theme }) => ({
+const StyledLinkNav = styled(NavLink)(({ theme }) => ({
   textDecoration: "none",
   textTransform: "capitalize",
   color: theme.palette.secondary.light,
@@ -46,4 +46,4 @@ const StyledNavLink = styled(NavLink)(({ theme }) => ({
   },
 }));
 
-export default StyledNavLink;
+export default StyledLinkNav;

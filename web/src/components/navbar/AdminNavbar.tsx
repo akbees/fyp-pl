@@ -1,4 +1,3 @@
-import "./Navbar.css";
 import { NavLink } from "react-router";
 import logo from "./../../assets/images/logo.png";
 import MenuIcon from "@mui/icons-material/Menu";
@@ -15,7 +14,7 @@ import IconButton from "@mui/material/IconButton";
 import { Stack, useMediaQuery, useTheme } from "@mui/material";
 import { LoaderContext } from "../../service/LoaderProvider";
 import Loader from "../Loader";
-import StyledNavLink, { StyledMenuLink } from "../../theme/StyledNavLink";
+import StyledLinkNav, { StyledLinkMenu } from "../../theme/StyledLinkNav";
 
 const pages = [
   { id: 1, label: "admin", path: "admin" },
@@ -73,8 +72,8 @@ const MainNavbar = () => {
               flexGrow: isMobile ? 1 : 0,
             }}
           >
-            <NavLink to="/">
-              <img src={logo} alt="Logo" className="navLogo" />
+            <NavLink to="/admin">
+              <img src={logo} alt="Logo" style={{ width: "75px" }} />
             </NavLink>
           </Box>
 
@@ -88,9 +87,9 @@ const MainNavbar = () => {
             <Stack direction="row" spacing={2}>
               {pages.map((page) => {
                 return (
-                  <StyledNavLink to={page.path} key={page.id.toString()}>
+                  <StyledLinkNav to={page.path} key={page.id.toString()}>
                     {page.label}
-                  </StyledNavLink>
+                  </StyledLinkNav>
                 );
               })}
             </Stack>
@@ -126,7 +125,7 @@ const MainNavbar = () => {
             >
               {userLinks.map((link) => (
                 <MenuItem key={link.id} onClick={handleCloseUserMenu}>
-                  <StyledMenuLink to={link.path}>{link.label}</StyledMenuLink>
+                  <StyledLinkMenu to={link.path}>{link.label}</StyledLinkMenu>
                 </MenuItem>
               ))}
             </Menu>
@@ -162,13 +161,13 @@ const MainNavbar = () => {
             >
               {pages.map((link) => (
                 <MenuItem key={link.id} onClick={handleCloseNavMenu}>
-                  <StyledMenuLink to={link.path}>{link.label}</StyledMenuLink>
+                  <StyledLinkMenu to={link.path}>{link.label}</StyledLinkMenu>
                 </MenuItem>
               ))}
               <Divider />
               {userLinks.map((link) => (
                 <MenuItem key={link.id} onClick={handleCloseNavMenu}>
-                  <StyledMenuLink to={link.path}>{link.label}</StyledMenuLink>
+                  <StyledLinkMenu to={link.path}>{link.label}</StyledLinkMenu>
                 </MenuItem>
               ))}
             </Menu>
