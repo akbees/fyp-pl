@@ -14,7 +14,7 @@ import IconButton from "@mui/material/IconButton";
 import { Stack, useMediaQuery, useTheme } from "@mui/material";
 import { LoaderContext } from "../../service/LoaderProvider";
 import Loader from "../Loader";
-import StyledLinkNav, { StyledLinkMenu } from "../../theme/StyledLinkNav";
+import { StyledLinkNav, StyledLinkMenu } from "../../theme/StyledLink";
 
 const pages = [
   { id: 1, label: "admin", path: "admin" },
@@ -100,12 +100,12 @@ const MainNavbar = () => {
               display: { xs: "none", md: "flex" },
             }}
           >
-            <IconButton onClick={handleOpenUserMenu} sx={{ color: "#edcdfe" }}>
-              <AccountCircleIcon />
+            <IconButton onClick={handleOpenUserMenu}>
+              <AccountCircleIcon sx={{ color: "secondary.light" }} />
             </IconButton>
             <Menu
               disableScrollLock={true}
-              elevation={1}
+              elevation={2}
               sx={{
                 mt: "30px",
               }}
@@ -136,12 +136,12 @@ const MainNavbar = () => {
               display: { xs: "flex", md: "none" },
             }}
           >
-            <IconButton onClick={handleOpenNavMenu} sx={{ color: "#edcdfe" }}>
-              <MenuIcon />
+            <IconButton onClick={handleOpenNavMenu}>
+              <MenuIcon sx={{ color: "secondary.light" }} />
             </IconButton>
             <Menu
               disableScrollLock={true}
-              elevation={1}
+              elevation={2}
               sx={{
                 mt: "30px",
               }}

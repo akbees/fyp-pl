@@ -1,9 +1,9 @@
 import { createBrowserRouter } from "react-router";
 import AuthLayout from "../layout/AuthLayout";
-import Login from "../components/Auth/Login";
-import SignUpMember from "../components/Auth/SignUpOrganizer";
-import SignUpOrganizer from "../components/Auth/SignUpOrganizer";
-import ResetPassword from "../components/Auth/ResetPassword";
+import Login from "../components/auth/Login";
+import SignUpMember from "../components/auth/SignUpOrganizer";
+import SignUpOrganizer from "../components/auth/SignUpOrganizer";
+import ResetPassword from "../components/auth/ResetPassword";
 import MainLayout from "../layout/MainLayout";
 import Home from "../components/home/Home";
 import ContactUs from "../components/home/ContactUs";

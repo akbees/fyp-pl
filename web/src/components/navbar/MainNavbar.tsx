@@ -14,7 +14,7 @@ import IconButton from "@mui/material/IconButton";
 import { Stack, useMediaQuery, useTheme } from "@mui/material";
 import { LoaderContext } from "../../service/LoaderProvider";
 import Loader from "../Loader";
-import StyledLinkNav, { StyledLinkMenu } from "../../theme/StyledLinkNav";
+import { StyledLinkNav, StyledLinkMenu } from "../../theme/StyledLink";
 
 const pages = [
   { id: 1, label: "theme", path: "theme" },
@@ -26,7 +26,11 @@ const pages = [
 ];
 const userLinks = [
   { id: 1, label: "account", path: "account" },
-  { id: 2, label: "log out", path: "logout" },
+  { id: 2, label: "login", path: "login" },
+  { id: 3, label: "member signup", path: "/signup/member" },
+  { id: 4, label: "organizer signup", path: "/signup/organizer" },
+  { id: 5, label: "reset password", path: "/reset-password" },
+  { id: 6, label: "log out", path: "logout" },
 ];
 
 const MainNavbar = () => {
@@ -101,12 +105,12 @@ const MainNavbar = () => {
               display: { xs: "none", md: "flex" },
             }}
           >
-            <IconButton onClick={handleOpenUserMenu} sx={{ color: "#edcdfe" }}>
-              <AccountCircleIcon />
+            <IconButton onClick={handleOpenUserMenu}>
+              <AccountCircleIcon sx={{ color: "secondary.light" }} />
             </IconButton>
             <Menu
               disableScrollLock={true}
-              elevation={1}
+              elevation={2}
               sx={{
                 mt: "30px",
               }}
@@ -137,12 +141,12 @@ const MainNavbar = () => {
               display: { xs: "flex", md: "none" },
             }}
           >
-            <IconButton onClick={handleOpenNavMenu} sx={{ color: "#edcdfe" }}>
-              <MenuIcon />
+            <IconButton onClick={handleOpenNavMenu}>
+              <MenuIcon sx={{ color: "secondary.light" }} />
             </IconButton>
             <Menu
               disableScrollLock={true}
-              elevation={1}
+              elevation={2}
               sx={{
                 mt: "30px",
               }}
