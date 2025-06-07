@@ -54,7 +54,7 @@ const Theme = createTheme({
     error: {
       main: "#ff0000",
       light: "#ff4d4d",
-      dark: "#cc0000",
+      dark: "#800000",
       contrastText: "#141414",
     },
     divider: "#4d4d4d",

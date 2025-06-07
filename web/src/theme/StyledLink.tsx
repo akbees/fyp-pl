@@ -1,7 +1,8 @@
+import { MenuItem } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { NavLink } from "react-router";
 
-export const StyledLinkMenu = styled(NavLink)(({ theme }) => ({
+export const StyledLinkMenu = styled(MenuItem)(({ theme }) => ({
   textDecoration: "none",
   textTransform: "capitalize",
   color: theme.palette.secondary.light,

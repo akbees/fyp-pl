@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import logo from "./../../assets/images/logo.png";
 import MenuIcon from "@mui/icons-material/Menu";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
@@ -8,7 +8,6 @@ import Container from "@mui/material/Container";
 import Toolbar from "@mui/material/Toolbar";
 import Box from "@mui/material/Box";
 import Menu from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
 import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
 import { Stack, useMediaQuery, useTheme } from "@mui/material";
@@ -27,13 +26,13 @@ const pages = [
 const userLinks = [
   { id: 1, label: "account", path: "account" },
   { id: 2, label: "login", path: "login" },
-  { id: 3, label: "member signup", path: "/signup/member" },
-  { id: 4, label: "organizer signup", path: "/signup/organizer" },
-  { id: 5, label: "reset password", path: "/reset-password" },
-  { id: 6, label: "log out", path: "logout" },
+  { id: 3, label: "member signup", path: "signup/member" },
+  { id: 4, label: "organizer signup", path: "signup/organizer" },
+  { id: 5, label: "reset password", path: "reset-password" },
 ];
 
 const MainNavbar = () => {
+  const navigate = useNavigate();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
@@ -58,14 +57,26 @@ const MainNavbar = () => {
     setAnchorElUser(null);
   };
 
+  const logoutHandler = (event: MouseEvent) => {
+    event.preventDefault();
+    localStorage.removeItem("jwt_token");
+
+    if (localStorage.getItem("jwt_token") === null) {
+      navigate("login");
+    }
+  };
+
+  const navigateTo = (route: string) => {
+    navigate(route);
+  };
+
   return (
     <AppBar
       position="sticky"
       elevation={4}
       style={{
         backgroundColor: "rgb(233, 117, 168)",
-        backgroundImage:
-          "linear-gradient(177deg,rgb(114, 108, 248),rgb(233, 117, 168))",
+        backgroundImage: "linear-gradient(177deg,rgb(114, 108, 248),rgb(233, 117, 168))",
       }}
     >
       {isLoaderOn ? <Loader /> : null}
@@ -129,10 +140,11 @@ const MainNavbar = () => {
               onClose={handleCloseUserMenu}
             >
               {userLinks.map((link) => (
-                <MenuItem key={link.id} onClick={handleCloseUserMenu}>
-                  <StyledLinkMenu to={link.path}>{link.label}</StyledLinkMenu>
-                </MenuItem>
+                <StyledLinkMenu key={link.id} onClick={() => navigateTo(link.path)}>
+                  {link.label}
+                </StyledLinkMenu>
               ))}
+              <StyledLinkMenu onClick={(event) => logoutHandler(event)}>Logout</StyledLinkMenu>
             </Menu>
           </Box>
 
@@ -165,16 +177,17 @@ const MainNavbar = () => {
               onClose={handleCloseNavMenu}
             >
               {pages.map((link) => (
-                <MenuItem key={link.id} onClick={handleCloseNavMenu}>
-                  <StyledLinkMenu to={link.path}>{link.label}</StyledLinkMenu>
-                </MenuItem>
+                <StyledLinkMenu key={link.id} onClick={() => navigateTo(link.path)}>
+                  {link.label}
+                </StyledLinkMenu>
               ))}
               <Divider />
               {userLinks.map((link) => (
-                <MenuItem key={link.id} onClick={handleCloseNavMenu}>
-                  <StyledLinkMenu to={link.path}>{link.label}</StyledLinkMenu>
-                </MenuItem>
+                <StyledLinkMenu key={link.id} onClick={() => navigateTo(link.path)}>
+                  {link.label}
+                </StyledLinkMenu>
               ))}
+              <StyledLinkMenu onClick={(event) => logoutHandler(event)}>Logout</StyledLinkMenu>
             </Menu>
           </Box>
         </Toolbar>
