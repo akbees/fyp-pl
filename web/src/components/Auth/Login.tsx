@@ -1,31 +1,33 @@
-import { Box, Button, Card, TextField, Typography } from "@mui/material";
+import { Box, Button, Card, colors, TextField, Typography } from "@mui/material";
 import Container from "@mui/material/Container";
 import StyledLink from "../../theme/StyledLink";
-import { ChangeEvent, FormEvent, useState } from "react";
+import { ChangeEvent, FormEvent, useContext, useState } from "react";
 import * as YupFormValidator from "yup";
-
-type LoginFormDataType = {
-  email: string;
-  password: string;
-};
+import UserService, { UserLoginCredential } from "../../service/UserService";
+import { LoaderContext } from "../../service/LoaderProvider";
+import { useNavigate } from "react-router";
 
 type LoginFormErrorType = {
-  email: { error: boolean; message: string };
+  username: { error: boolean; message: string };
   password: { error: boolean; message: string };
+  form: { error: boolean; message: string };
 };
 
 const Login = () => {
-  const [formData, setFormData] = useState<LoginFormDataType>({
-    email: "",
-    password: "",
+  const { switchLoader } = useContext(LoaderContext);
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState<UserLoginCredential>({
+    username: "admin@mailto.com",
+    password: "secretKey",
   });
   const [formError, setFormError] = useState<LoginFormErrorType>({
-    email: { error: false, message: "" },
+    username: { error: false, message: "" },
     password: { error: false, message: "" },
+    form: { error: false, message: "" },
   });
 
   const loginValidationSchema = YupFormValidator.object({
-    email: YupFormValidator.string()
+    username: YupFormValidator.string()
       .required("Email is required")
       .matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Invalid email"),
     password: YupFormValidator.string()
@@ -39,9 +41,11 @@ const Login = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  // called when login form is submitted
   const formSubmitHandler = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
+    // validating the form input
     const validCredentials = await loginValidationSchema
       .validate(formData, { abortEarly: false })
       .catch((errors) => {
@@ -51,9 +55,41 @@ const Login = () => {
         });
       });
 
-    if (validCredentials != null) {
-      console.log(validCredentials);
+    if (validCredentials == undefined) {
+      return;
     }
+
+    switchLoader(true);
+
+    // sent login credential to user service
+    UserService.userLogin(validCredentials)
+      .then((response) => {
+        if (!response.status) {
+          setFormError((prev) => ({
+            ...prev,
+            form: { error: true, message: response.message },
+          }));
+        }
+        if (response.status) {
+          localStorage.setItem("jwt_token", response.data.token);
+          setTimeout(() => {
+            switchLoader(false), 4000;
+          });
+          navigate("/");
+        }
+      })
+      .catch((error) => {
+        if (error.status == "401") {
+          setFormError((prev) => ({
+            ...prev,
+            form: { error: true, message: "Invalid credentials" },
+          }));
+        }
+      });
+
+    setTimeout(() => {
+      switchLoader(false);
+    }, 4000);
   };
 
   return (
@@ -74,15 +110,25 @@ const Login = () => {
             <Typography variant="h4" align="center">
               Login
             </Typography>
+            {formError.form.error ? (
+              <Box sx={{ backgroundColor: "error.main", borderRadius: 8 }}>
+                <Typography
+                  variant="body1"
+                  sx={{ color: "#141414", textAlign: "center", fontWeight: "bold" }}
+                >
+                  {formError.form.message}
+                </Typography>
+              </Box>
+            ) : null}
 
             <TextField
               label="Email"
               variant="outlined"
               type="text"
-              name="email"
-              value={formData.email}
-              error={formError.email.error}
-              helperText={formError.email?.message}
+              name="username"
+              value={formData.username}
+              error={formError.username.error}
+              helperText={formError.username?.message}
               onChange={(event) => formDataHandler(event)}
             />
 

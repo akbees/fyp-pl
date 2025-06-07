@@ -12,12 +12,9 @@ const LoaderContextDefault = {
   },
 };
 
-export const LoaderContext =
-  createContext<LoaderContextType>(LoaderContextDefault);
+export const LoaderContext = createContext<LoaderContextType>(LoaderContextDefault);
 
-const LoaderProvider: FC<PropsWithChildren> = ({
-  children,
-}: PropsWithChildren) => {
+const LoaderProvider: FC<PropsWithChildren> = ({ children }: PropsWithChildren) => {
   const [isLoaderOn, setLoader] = useState(false);
 
   const switchLoader = (value: boolean) => {
@@ -29,11 +26,7 @@ const LoaderProvider: FC<PropsWithChildren> = ({
     switchLoader: switchLoader,
   };
 
-  return (
-    <LoaderContext.Provider value={LoaderContextValue}>
-      {children}
-    </LoaderContext.Provider>
-  );
+  return <LoaderContext.Provider value={LoaderContextValue}>{children}</LoaderContext.Provider>;
 };
 
 export default LoaderProvider;
