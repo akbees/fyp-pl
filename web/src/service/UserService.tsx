@@ -1,7 +1,7 @@
 import axios from "axios";
-import { useNavigate } from "react-router";
 
 const apiEndPoint = import.meta.env.VITE_API;
+
 export type UserLoginCredential = {
   username: string;
   password: string;
@@ -12,13 +12,6 @@ export interface User {
   name: string;
   email: string;
   age?: number;
-}
-
-function logout() {
-  let navigate = useNavigate();
-  localStorage.getItem("jwt_token");
-  localStorage.removeItem("jwt_token");
-  navigate("login");
 }
 
 const UserService = {

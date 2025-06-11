@@ -1,11 +1,12 @@
-import { Box, Button, Card, colors, TextField, Typography } from "@mui/material";
+import { Box, Button, Card, TextField, Typography } from "@mui/material";
 import Container from "@mui/material/Container";
 import StyledLink from "../../theme/StyledLink";
 import { ChangeEvent, FormEvent, useContext, useState } from "react";
 import * as YupFormValidator from "yup";
-import UserService, { UserLoginCredential } from "../../service/UserService";
-import { LoaderContext } from "../../service/LoaderProvider";
+import { UserLoginCredential } from "../../service/UserService";
+import { AuthContext } from "../../service/AuthProvider";
 import { useNavigate } from "react-router";
+import { LoaderContext } from "../../service/LoaderProvider";
 
 type LoginFormErrorType = {
   username: { error: boolean; message: string };
@@ -15,6 +16,7 @@ type LoginFormErrorType = {
 
 const Login = () => {
   const { switchLoader } = useContext(LoaderContext);
+  const { login } = useContext(AuthContext);
   const navigate = useNavigate();
   const [formData, setFormData] = useState<UserLoginCredential>({
     username: "admin@mailto.com",
@@ -28,11 +30,11 @@ const Login = () => {
 
   const loginValidationSchema = YupFormValidator.object({
     username: YupFormValidator.string()
-      .required("Email is required")
-      .matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Invalid email"),
+      .required("email is required")
+      .matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "invalid email"),
     password: YupFormValidator.string()
-      .required("Password is required")
-      .min(6, "password should have at least 6 characters"),
+      .required("password is required")
+      .min(6, "at least 6 characters required"),
   });
 
   // update form states on change
@@ -56,40 +58,42 @@ const Login = () => {
       });
 
     if (validCredentials == undefined) {
+      // check if credentials are valid
       return;
     }
 
-    switchLoader(true);
+    try {
+      switchLoader(true);
+      const response = await login(validCredentials);
 
-    // sent login credential to user service
-    UserService.userLogin(validCredentials)
-      .then((response) => {
-        if (!response.status) {
-          setFormError((prev) => ({
-            ...prev,
-            form: { error: true, message: response.message },
-          }));
-        }
-        if (response.status) {
-          localStorage.setItem("jwt_token", response.data.token);
-          setTimeout(() => {
-            switchLoader(false), 4000;
-          });
+      if (response.status == 200) {
+        console.log(response.role);
+
+        switchLoader(false);
+
+        if (response.role == "ROLE_ADMIN") {
+          navigate("/admin");
+        } else {
           navigate("/");
         }
-      })
-      .catch((error) => {
-        if (error.status == "401") {
-          setFormError((prev) => ({
-            ...prev,
-            form: { error: true, message: "Invalid credentials" },
-          }));
-        }
-      });
-
-    setTimeout(() => {
+      }
+    } catch (error: any) {
       switchLoader(false);
-    }, 4000);
+
+      if (error.status == 401) {
+        setFormError((prev) => ({
+          ...prev,
+          form: { error: true, message: error.response.data.message },
+        }));
+      }
+
+      if (error.status == 500) {
+        setFormError((prev) => ({
+          ...prev,
+          form: { error: true, message: error.response.data.message },
+        }));
+      }
+    }
   };
 
   return (

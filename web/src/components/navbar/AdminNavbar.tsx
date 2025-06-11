@@ -2,7 +2,7 @@ import { NavLink, useNavigate } from "react-router";
 import logo from "./../../assets/images/logo.png";
 import MenuIcon from "@mui/icons-material/Menu";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-import { useState, MouseEvent, useContext } from "react";
+import { useState, MouseEvent } from "react";
 import AppBar from "@mui/material/AppBar";
 import Container from "@mui/material/Container";
 import Toolbar from "@mui/material/Toolbar";
@@ -11,12 +11,10 @@ import Menu from "@mui/material/Menu";
 import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
 import { Stack, useMediaQuery, useTheme } from "@mui/material";
-import { LoaderContext } from "../../service/LoaderProvider";
-import Loader from "../Loader";
 import { StyledLinkNav, StyledLinkMenu } from "../../theme/StyledLink";
 
 const pages = [
-  { id: 1, label: "admin", path: "admin" },
+  { id: 1, label: "admin", path: "/admin" },
   { id: 2, label: "users", path: "/admin/user" },
   { id: 3, label: "events", path: "/admin/event" },
   { id: 4, label: "refunds", path: "/admin/refund" },
@@ -31,8 +29,6 @@ const MainNavbar = () => {
 
   const [anchorElNav, setAnchorElNav] = useState<null | HTMLElement>(null);
   const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
-
-  const { isLoaderOn } = useContext(LoaderContext);
 
   const handleOpenNavMenu = (event: MouseEvent<HTMLElement>) => {
     setAnchorElNav(event.currentTarget);
@@ -72,7 +68,6 @@ const MainNavbar = () => {
         backgroundImage: "linear-gradient(177deg,rgb(114, 108, 248),rgb(233, 117, 168))",
       }}
     >
-      {isLoaderOn ? <Loader /> : null}
       <Container maxWidth="xl">
         <Toolbar disableGutters sx={{ justifyContent: "center" }}>
           <Box
@@ -96,7 +91,11 @@ const MainNavbar = () => {
             <Stack direction="row" spacing={2}>
               {pages.map((page) => {
                 return (
-                  <StyledLinkNav to={page.path} key={page.id.toString()}>
+                  <StyledLinkNav
+                    end={page.path == "/admin" ? true : false}
+                    to={page.path}
+                    key={page.id.toString()}
+                  >
                     {page.label}
                   </StyledLinkNav>
                 );

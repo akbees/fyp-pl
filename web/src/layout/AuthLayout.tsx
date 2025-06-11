@@ -4,14 +4,9 @@ import StyledContent from "../theme/StyledContent";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import AppBar from "@mui/material/AppBar";
-import { useContext } from "react";
-import { LoaderContext } from "../service/LoaderProvider";
-import Loader from "../components/Loader";
 import Box from "@mui/material/Box";
 
 const AuthLayout = () => {
-  const { isLoaderOn } = useContext(LoaderContext);
-
   return (
     <>
       <AppBar
@@ -19,12 +14,9 @@ const AuthLayout = () => {
         elevation={4}
         style={{
           backgroundColor: "rgb(233, 117, 168)",
-          backgroundImage:
-            "linear-gradient(177deg,rgb(114, 108, 248),rgb(233, 117, 168))",
+          backgroundImage: "linear-gradient(177deg,rgb(114, 108, 248),rgb(233, 117, 168))",
         }}
       >
-        {isLoaderOn ? <Loader /> : null}
-
         <Container maxWidth="xl">
           <Box sx={{ textAlign: "center", pt: 1 }}>
             <NavLink to="/">

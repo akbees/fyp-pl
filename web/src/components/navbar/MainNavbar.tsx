@@ -2,7 +2,7 @@ import { NavLink, useNavigate } from "react-router";
 import logo from "./../../assets/images/logo.png";
 import MenuIcon from "@mui/icons-material/Menu";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-import { useState, MouseEvent, useContext } from "react";
+import { useState, MouseEvent } from "react";
 import AppBar from "@mui/material/AppBar";
 import Container from "@mui/material/Container";
 import Toolbar from "@mui/material/Toolbar";
@@ -11,24 +11,22 @@ import Menu from "@mui/material/Menu";
 import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
 import { Stack, useMediaQuery, useTheme } from "@mui/material";
-import { LoaderContext } from "../../service/LoaderProvider";
-import Loader from "../Loader";
 import { StyledLinkNav, StyledLinkMenu } from "../../theme/StyledLink";
 
 const pages = [
-  { id: 1, label: "theme", path: "theme" },
-  { id: 2, label: "my booking", path: "my-booking" },
-  { id: 3, label: "my event", path: "my-event" },
-  { id: 4, label: "contact us", path: "contact-us" },
-  { id: 5, label: "about us", path: "about-us" },
-  { id: 6, label: "admin", path: "admin" },
+  { id: 1, label: "theme", path: "/theme" },
+  { id: 2, label: "my booking", path: "/my-booking" },
+  { id: 3, label: "my event", path: "/my-event" },
+  { id: 4, label: "contact us", path: "/contact-us" },
+  { id: 5, label: "about us", path: "/about-us" },
+  { id: 6, label: "admin", path: "/admin" },
 ];
 const userLinks = [
-  { id: 1, label: "account", path: "account" },
-  { id: 2, label: "login", path: "login" },
-  { id: 3, label: "member signup", path: "signup/member" },
-  { id: 4, label: "organizer signup", path: "signup/organizer" },
-  { id: 5, label: "reset password", path: "reset-password" },
+  { id: 1, label: "account", path: "/account" },
+  { id: 2, label: "login", path: "/login" },
+  { id: 3, label: "member signup", path: "/signup/member" },
+  { id: 4, label: "organizer signup", path: "/signup/organizer" },
+  { id: 5, label: "reset password", path: "/reset-password" },
 ];
 
 const MainNavbar = () => {
@@ -38,8 +36,6 @@ const MainNavbar = () => {
 
   const [anchorElNav, setAnchorElNav] = useState<null | HTMLElement>(null);
   const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
-
-  const { isLoaderOn } = useContext(LoaderContext);
 
   const handleOpenNavMenu = (event: MouseEvent<HTMLElement>) => {
     setAnchorElNav(event.currentTarget);
@@ -79,7 +75,6 @@ const MainNavbar = () => {
         backgroundImage: "linear-gradient(177deg,rgb(114, 108, 248),rgb(233, 117, 168))",
       }}
     >
-      {isLoaderOn ? <Loader /> : null}
       <Container maxWidth="xl">
         <Toolbar disableGutters sx={{ justifyContent: "center" }}>
           <Box
