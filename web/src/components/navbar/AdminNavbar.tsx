@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import logo from "./../../assets/images/logo.png";
 import MenuIcon from "@mui/icons-material/Menu";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
@@ -8,34 +8,29 @@ import Container from "@mui/material/Container";
 import Toolbar from "@mui/material/Toolbar";
 import Box from "@mui/material/Box";
 import Menu from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
 import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
 import { Stack, useMediaQuery, useTheme } from "@mui/material";
-import { LoaderContext } from "../../service/LoaderProvider";
-import Loader from "../Loader";
-import StyledLinkNav, { StyledLinkMenu } from "../../theme/StyledLinkNav";
+import { StyledLinkNav, StyledLinkMenu } from "../../theme/StyledLink";
+import { AuthContext } from "../../service/AuthProvider";
 
 const pages = [
-  { id: 1, label: "admin", path: "admin" },
+  { id: 1, label: "admin", path: "/admin" },
   { id: 2, label: "users", path: "/admin/user" },
   { id: 3, label: "events", path: "/admin/event" },
   { id: 4, label: "refunds", path: "/admin/refund" },
   { id: 5, label: "system logs", path: "/admin/log" },
 ];
-const userLinks = [
-  { id: 1, label: "account", path: "account" },
-  { id: 2, label: "log out", path: "logout" },
-];
+const userLinks = [{ id: 1, label: "account", path: "account" }];
 
 const MainNavbar = () => {
+  const { clearUserData } = useContext(AuthContext);
+  const navigate = useNavigate();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const [anchorElNav, setAnchorElNav] = useState<null | HTMLElement>(null);
   const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
-
-  const { isLoaderOn } = useContext(LoaderContext);
 
   const handleOpenNavMenu = (event: MouseEvent<HTMLElement>) => {
     setAnchorElNav(event.currentTarget);
@@ -53,17 +48,30 @@ const MainNavbar = () => {
     setAnchorElUser(null);
   };
 
+  const logoutHandler = (event: MouseEvent) => {
+    event.preventDefault();
+
+    clearUserData();
+
+    // check is token is null before navigating to login
+    if (localStorage.getItem("jwt_token") == null) {
+      window.location.href = "/login";
+    }
+  };
+
+  const navigateTo = (route: string) => {
+    navigate(route);
+  };
+
   return (
     <AppBar
       position="sticky"
       elevation={4}
       style={{
         backgroundColor: "rgb(233, 117, 168)",
-        backgroundImage:
-          "linear-gradient(177deg,rgb(114, 108, 248),rgb(233, 117, 168))",
+        backgroundImage: "linear-gradient(177deg,rgb(114, 108, 248),rgb(233, 117, 168))",
       }}
     >
-      {isLoaderOn ? <Loader /> : null}
       <Container maxWidth="xl">
         <Toolbar disableGutters sx={{ justifyContent: "center" }}>
           <Box
@@ -87,7 +95,11 @@ const MainNavbar = () => {
             <Stack direction="row" spacing={2}>
               {pages.map((page) => {
                 return (
-                  <StyledLinkNav to={page.path} key={page.id.toString()}>
+                  <StyledLinkNav
+                    end={page.path == "/admin" ? true : false}
+                    to={page.path}
+                    key={page.id.toString()}
+                  >
                     {page.label}
                   </StyledLinkNav>
                 );
@@ -100,12 +112,12 @@ const MainNavbar = () => {
               display: { xs: "none", md: "flex" },
             }}
           >
-            <IconButton onClick={handleOpenUserMenu} sx={{ color: "#edcdfe" }}>
-              <AccountCircleIcon />
+            <IconButton onClick={handleOpenUserMenu}>
+              <AccountCircleIcon sx={{ color: "secondary.light" }} />
             </IconButton>
             <Menu
               disableScrollLock={true}
-              elevation={1}
+              elevation={2}
               sx={{
                 mt: "30px",
               }}
@@ -124,10 +136,11 @@ const MainNavbar = () => {
               onClose={handleCloseUserMenu}
             >
               {userLinks.map((link) => (
-                <MenuItem key={link.id} onClick={handleCloseUserMenu}>
-                  <StyledLinkMenu to={link.path}>{link.label}</StyledLinkMenu>
-                </MenuItem>
+                <StyledLinkMenu key={link.id} onClick={() => navigateTo(link.path)}>
+                  {link.label}
+                </StyledLinkMenu>
               ))}
+              <StyledLinkMenu onClick={(event) => logoutHandler(event)}>Logout</StyledLinkMenu>
             </Menu>
           </Box>
 
@@ -136,12 +149,12 @@ const MainNavbar = () => {
               display: { xs: "flex", md: "none" },
             }}
           >
-            <IconButton onClick={handleOpenNavMenu} sx={{ color: "#edcdfe" }}>
-              <MenuIcon />
+            <IconButton onClick={handleOpenNavMenu}>
+              <MenuIcon sx={{ color: "secondary.light" }} />
             </IconButton>
             <Menu
               disableScrollLock={true}
-              elevation={1}
+              elevation={2}
               sx={{
                 mt: "30px",
               }}
@@ -160,16 +173,17 @@ const MainNavbar = () => {
               onClose={handleCloseNavMenu}
             >
               {pages.map((link) => (
-                <MenuItem key={link.id} onClick={handleCloseNavMenu}>
-                  <StyledLinkMenu to={link.path}>{link.label}</StyledLinkMenu>
-                </MenuItem>
+                <StyledLinkMenu key={link.id} onClick={() => navigateTo(link.path)}>
+                  {link.label}
+                </StyledLinkMenu>
               ))}
               <Divider />
               {userLinks.map((link) => (
-                <MenuItem key={link.id} onClick={handleCloseNavMenu}>
-                  <StyledLinkMenu to={link.path}>{link.label}</StyledLinkMenu>
-                </MenuItem>
+                <StyledLinkMenu key={link.id} onClick={() => navigateTo(link.path)}>
+                  {link.label}
+                </StyledLinkMenu>
               ))}
+              <StyledLinkMenu onClick={(event) => logoutHandler(event)}>Logout</StyledLinkMenu>
             </Menu>
           </Box>
         </Toolbar>

@@ -40,3 +40,9 @@ services:
             $transportFactory: '@Infobip.TransportFactory'
             $message: '@Infobip.SmsMessage'
             $logger: '@Psr\Log\LoggerInterface'
+
+    Lexik_Authentication.event.handler.jwt_created_listener:
+        class: App\EventListener\JWTCreatedListener
+        arguments: [ '@request_stack', '@App\Service\UserService' ]
+        tags:
+            - { name: kernel.event_listener, event: lexik_jwt_authentication.on_jwt_created, method: onJWTCreated }

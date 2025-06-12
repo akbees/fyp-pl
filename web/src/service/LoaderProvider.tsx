@@ -1,4 +1,5 @@
 import { createContext, FC, PropsWithChildren, useState } from "react";
+import Loader from "../components/Loader";
 
 type LoaderContextType = {
   isLoaderOn: boolean;
@@ -12,16 +13,13 @@ const LoaderContextDefault = {
   },
 };
 
-export const LoaderContext =
-  createContext<LoaderContextType>(LoaderContextDefault);
+export const LoaderContext = createContext<LoaderContextType>(LoaderContextDefault);
 
-const LoaderProvider: FC<PropsWithChildren> = ({
-  children,
-}: PropsWithChildren) => {
+const LoaderProvider: FC<PropsWithChildren> = ({ children }: PropsWithChildren) => {
   const [isLoaderOn, setLoader] = useState(false);
 
   const switchLoader = (value: boolean) => {
-    setLoader(value);
+    setLoader((_prev) => value);
   };
 
   const LoaderContextValue: LoaderContextType = {
@@ -31,6 +29,7 @@ const LoaderProvider: FC<PropsWithChildren> = ({
 
   return (
     <LoaderContext.Provider value={LoaderContextValue}>
+      {isLoaderOn ? <Loader /> : null}
       {children}
     </LoaderContext.Provider>
   );

@@ -3,7 +3,7 @@ import LinearProgress from "@mui/material/LinearProgress";
 
 const Loader = () => {
   return (
-    <Box sx={{ position: "absolute", top: 0, width: "100%" }}>
+    <Box sx={{ position: "sticky", top: 0, left: 0, width: "100%", zIndex: 2000 }}>
       <LinearProgress color="secondary" />
     </Box>
   );
