@@ -6,7 +6,7 @@ import {
   FaSquareXTwitter,
 } from "react-icons/fa6";
 import { Box, Container, Divider, Stack, Typography } from "@mui/material";
-import StyledLinkNav, { StyledLinkIcon } from "../../theme/StyledLinkNav";
+import { StyledLinkNav, StyledLinkIcon } from "../../theme/StyledLink";
 
 const Footer = () => {
   return (

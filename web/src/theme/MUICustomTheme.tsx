@@ -10,6 +10,15 @@ const Theme = createTheme({
         },
       },
     },
+    MuiTextField: {
+      styleOverrides: {
+        root: {
+          input: {
+            color: "#c2afe9",
+          },
+        },
+      },
+    },
   },
   palette: {
     primary: {
@@ -45,25 +54,25 @@ const Theme = createTheme({
     error: {
       main: "#ff0000",
       light: "#ff4d4d",
-      dark: "#cc0000",
+      dark: "#800000",
       contrastText: "#141414",
     },
     divider: "#4d4d4d",
     background: {
-      default: "#252525",
+      default: "rgb(37, 37, 37)",
       alternate: "#2e2e2e",
-      paper: "#252525",
+      paper: "rgb(42, 42, 42)",
     },
     action: {
-      active: "rgb(102, 255, 255)",
-      hover: "rgb(205, 242, 83)",
+      active: "rgb(228, 180, 216)",
+      hover: "rgb(90, 90, 90)",
       hoverOpacity: 0.04,
       selected: "rgb(255,255,255)",
       selectedOpacity: 0.8,
       disabled: "rgba(179, 179, 179, 0.4)",
       disabledBackground: "rgba(200, 200, 200, 0.3 )",
       disabledOpacity: 0.38,
-      focus: "rgba(0, 0, 0, 0.12)",
+      focus: "rgba(249, 5, 5, 0.12)",
       focusOpacity: 0.12,
       activatedOpacity: 0.12,
     },
@@ -160,13 +169,13 @@ const Theme = createTheme({
     body1: {
       fontFamily: "Open Sans, Helvetica, Arial, sans-serif",
       fontWeight: 400,
-      fontSize: "0.9rem",
+      fontSize: "0.7rem",
       lineHeight: 1.5,
     },
     body2: {
       fontFamily: "Open Sans, Helvetica, Arial, sans-serif",
       fontWeight: 300,
-      fontSize: "0.9rem",
+      fontSize: "0.7rem",
       lineHeight: 1.1,
     },
     button: {
