@@ -2,7 +2,7 @@ import { NavLink, useNavigate } from "react-router";
 import logo from "./../../assets/images/logo.png";
 import MenuIcon from "@mui/icons-material/Menu";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-import { useState, MouseEvent } from "react";
+import { useState, MouseEvent, useContext } from "react";
 import AppBar from "@mui/material/AppBar";
 import Container from "@mui/material/Container";
 import Toolbar from "@mui/material/Toolbar";
@@ -12,6 +12,7 @@ import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
 import { Stack, useMediaQuery, useTheme } from "@mui/material";
 import { StyledLinkNav, StyledLinkMenu } from "../../theme/StyledLink";
+import { AuthContext } from "../../service/AuthProvider";
 
 const pages = [
   { id: 1, label: "theme", path: "/theme" },
@@ -30,6 +31,7 @@ const userLinks = [
 ];
 
 const MainNavbar = () => {
+  const { clearUserData } = useContext(AuthContext);
   const navigate = useNavigate();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
@@ -55,10 +57,12 @@ const MainNavbar = () => {
 
   const logoutHandler = (event: MouseEvent) => {
     event.preventDefault();
-    localStorage.removeItem("jwt_token");
 
-    if (localStorage.getItem("jwt_token") === null) {
-      navigate("login");
+    clearUserData();
+
+    // check is token is null before navigating to login
+    if (localStorage.getItem("jwt_token") == null) {
+      window.location.href = "/login";
     }
   };
 

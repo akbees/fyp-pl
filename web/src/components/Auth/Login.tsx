@@ -67,8 +67,6 @@ const Login = () => {
       const response = await login(validCredentials);
 
       if (response.status == 200) {
-        console.log(response.role);
-
         switchLoader(false);
 
         if (response.role == "ROLE_ADMIN") {

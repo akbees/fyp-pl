@@ -1,4 +1,4 @@
-import { createContext, FC, PropsWithChildren, useState } from "react";
+import { createContext, FC, PropsWithChildren, useEffect, useState } from "react";
 import UserService, { UserLoginCredential } from "./UserService";
 import { jwtDecode } from "jwt-decode";
 
@@ -7,7 +7,7 @@ export type AuthContextType = {
   role: string;
   username: string;
   login: (credential: UserLoginCredential) => Promise<any>;
-  clearUserData: () => boolean;
+  clearUserData: () => void;
 };
 
 const AuthContextDefault = {
@@ -17,7 +17,7 @@ const AuthContextDefault = {
   login: async (_credential: UserLoginCredential) => {
     Promise<any>;
   },
-  clearUserData: () => false,
+  clearUserData: () => {},
 };
 
 export const AuthContext = createContext<AuthContextType>(AuthContextDefault);
@@ -26,6 +26,17 @@ const AuthProvider: FC<PropsWithChildren> = ({ children }: PropsWithChildren) =>
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
   const [role, setRole] = useState<string>("");
   const [username, setUsername] = useState<string>("");
+
+  useEffect(() => {
+    const token = localStorage.getItem("jwt_token");
+    if (token != null) {
+      const decode: any = jwtDecode(token);
+
+      setIsLoggedIn(true);
+      setRole((_prev) => decode.roles[0]);
+      setUsername((_prev) => decode.username);
+    }
+  }, []);
 
   const login = async (credentials: UserLoginCredential) => {
     const response = await UserService.userLogin(credentials);
@@ -50,18 +61,14 @@ const AuthProvider: FC<PropsWithChildren> = ({ children }: PropsWithChildren) =>
   };
 
   // clear user data and token from localstorage
-  const clearUserData = (): boolean => {
-    setIsLoggedIn(false);
-    setRole((_prev) => "");
-    setUsername((_prev) => "");
+  const clearUserData = (): void => {
     localStorage.removeItem("jwt_token");
-
-    const token = localStorage.getItem("jwt_token");
-
-    return !isLoggedIn && role == "" && username == "" && token == null ? true : false;
+    setIsLoggedIn(false);
+    setRole("");
+    setUsername("");
   };
 
-  const AuthContextValue: AuthUserContextType = {
+  const AuthContextValue: AuthContextType = {
     isLoggedIn: isLoggedIn,
     username: username,
     role: role,

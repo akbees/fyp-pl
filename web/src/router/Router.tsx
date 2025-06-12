@@ -46,14 +46,7 @@ const Router = () => {
         <Route path="/" element={<MainLayout />}>
           <Route index element={<Home />} />
           <Route path="/theme" element={<MuiTheme />} />
-          <Route
-            path="/contact-us"
-            element={
-              <ProtectedRoute allowedRoles={["ROLE_ADMIN"]}>
-                <ContactUs />
-              </ProtectedRoute>
-            }
-          />
+          <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/about-us" element={<AboutUs />} />
 
           <Route path="/account">
