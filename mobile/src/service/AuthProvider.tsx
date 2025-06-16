@@ -10,6 +10,7 @@ export type AuthContextType = {
   userData: UserDataType;
   login: (credential: UserLoginCredential) => Promise<any>;
   clearUserData: () => void;
+  logout: () => boolean;
 };
 
 const AuthContextDefault = {
@@ -19,6 +20,7 @@ const AuthContextDefault = {
     Promise<any>;
   },
   clearUserData: () => {},
+  logout: () => false,
 };
 
 export const AuthContext = createContext<AuthContextType>(AuthContextDefault);
@@ -49,6 +51,16 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
     } catch (error) {
       return {status: 500, message: 'Internal Server Error Occurred!'};
     }
+  };
+
+  const logout = (): boolean => {
+    clearUserData();
+
+    if (!isLoggedIn) {
+      return true;
+    }
+
+    return false;
   };
 
   // storing jwt token in asyncStorage
@@ -94,6 +106,7 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
     userData: userData,
     login: login,
     clearUserData: clearUserData,
+    logout: logout,
   };
 
   return <AuthContext.Provider value={AuthContextValue}>{children}</AuthContext.Provider>;

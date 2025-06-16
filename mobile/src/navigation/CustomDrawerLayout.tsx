@@ -1,9 +1,30 @@
 import {DrawerContentScrollView, DrawerItemList} from '@react-navigation/drawer';
-import {StyleSheet, Text, View} from 'react-native';
+import {useContext} from 'react';
+import {Pressable, StyleSheet, Text, View} from 'react-native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import {AuthContext} from '../service/AuthProvider';
+import {RootStackNavParamList} from './RootStackNavigation';
+import {NativeStackNavigationProp} from '@react-navigation/native-stack';
+import {useNavigation} from '@react-navigation/native';
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs';
+import {BottomTabNavParamList} from './BottomTabNavigation';
 
+// props = {state, navigation, descriptors}
 const CustomDrawerLayout = (props: any) => {
-  // props = {state, navigation, descriptors}
+  const {isLoggedIn, logout} = useContext(AuthContext);
+  const bottomTabNavigation = useNavigation<BottomTabNavigationProp<BottomTabNavParamList>>();
+  const rootNavigation = useNavigation<NativeStackNavigationProp<RootStackNavParamList>>();
+
+  const logoutHandler = () => {
+    const isLogout = logout();
+
+    if (isLogout) {
+      console.log('logging out');
+
+      bottomTabNavigation.navigate('Main');
+      // remove all nav history and nav to login / home
+    }
+  };
 
   return (
     <View style={styles.drawerContainer}>
@@ -18,7 +39,15 @@ const CustomDrawerLayout = (props: any) => {
         </DrawerContentScrollView>
       </View>
       <View style={styles.drawerFooter}>
-        <Text style={styles.text}>Sign Out</Text>
+        {isLoggedIn ? (
+          <Pressable onPress={() => logoutHandler()}>
+            <Text style={styles.logout}>Logout</Text>
+          </Pressable>
+        ) : (
+          <Pressable onPress={() => rootNavigation.replace('Login')}>
+            <Text style={styles.logout}>Login</Text>
+          </Pressable>
+        )}
       </View>
     </View>
   );
@@ -49,12 +78,18 @@ const styles = StyleSheet.create({
   drawerFooter: {
     alignItems: 'center',
     justifyContent: 'center',
-    height: 40,
+    height: 70,
   },
   text: {
     color: '#EBD3F8',
     fontWeight: '700',
-    fontSize: 20,
+    fontSize: 25,
+  },
+  logout: {
+    color: '#bb449d',
+    fontWeight: '500',
+    fontSize: 23,
+    paddingVertical: 5,
   },
 });
 

@@ -144,20 +144,20 @@ const LoginScreen = () => {
           ) : null}
         </View>
         <View style={styles.formRow}>
-          <Button title="Login" color={'#cd90ee'} onPress={event => submitInput(event)} />
+          <Button title="Login" color={'#754ccd'} onPress={event => submitInput(event)} />
         </View>
 
-        <View style={styles.formRow}>
+        <View style={styles.formLink}>
           <Pressable onPress={() => navigation.navigate('ResetPassword')}>
-            <Text>Forget Password?</Text>
+            <Text style={styles.link}>Forget Password?</Text>
           </Pressable>
         </View>
 
-        <View style={styles.formRow}>
-          <Text>
-            <Pressable onPress={() => navigation.navigate('ResetPassword')}>Sign in</Pressable>
-          </Text>
-          <Text>instead</Text>
+        <View style={styles.formLink}>
+          <Pressable onPress={() => navigation.navigate('ResetPassword')}>
+            <Text style={styles.link}>Sign in</Text>
+          </Pressable>
+          <Text style={styles.linkText}> instead?</Text>
         </View>
       </View>
     </View>
@@ -227,6 +227,20 @@ const styles = StyleSheet.create({
     backgroundColor: 'red',
     borderRadius: 10,
     padding: 4,
+  },
+  formLink: {
+    flexDirection: 'row',
+    width: '80%',
+    marginHorizontal: 'auto',
+    marginBottom: 15,
+  },
+  link: {
+    color: '#bb449d',
+    fontSize: 18,
+  },
+  linkText: {
+    color: '#ffffff',
+    fontSize: 18,
   },
 });
 
