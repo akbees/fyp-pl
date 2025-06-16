@@ -1,10 +1,11 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import LoginScreen from '../screen/Authentication/LoginScreen';
 import MemberRegisterScreen from '../screen/Authentication/MemberRegisterScreen';
 import OrganizerRegisterScreen from '../screen/Authentication/OrganizerRegisterScreen';
 import BottomTabNavigation from './BottomTabNavigation';
 import ResetPasswordScreen from '../screen/Authentication/ResetPasswordScreen';
+import {AuthContext} from '../service/AuthProvider';
 
 export type RootStackNavParamList = {
   MainBottomTab: undefined;
@@ -15,6 +16,7 @@ export type RootStackNavParamList = {
 };
 
 function RootStackNavigation() {
+  const {isLoggedIn} = useContext(AuthContext);
   const Stack = createNativeStackNavigator<RootStackNavParamList>();
 
   return (
@@ -24,10 +26,14 @@ function RootStackNavigation() {
         headerShown: false,
       }}>
       <Stack.Screen name="MainBottomTab" component={BottomTabNavigation} />
-      <Stack.Screen name="Login" component={LoginScreen} />
-      <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
-      <Stack.Screen name="MemberRegister" component={MemberRegisterScreen} />
-      <Stack.Screen name="OrganizerRegister" component={OrganizerRegisterScreen} />
+      {!isLoggedIn ? (
+        <>
+          <Stack.Screen name="Login" component={LoginScreen} />
+          <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
+          <Stack.Screen name="MemberRegister" component={MemberRegisterScreen} />
+          <Stack.Screen name="OrganizerRegister" component={OrganizerRegisterScreen} />
+        </>
+      ) : null}
     </Stack.Navigator>
   );
 }

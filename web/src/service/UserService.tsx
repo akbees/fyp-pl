@@ -8,10 +8,12 @@ export type UserLoginCredential = {
 };
 
 export interface User {
-  id: number;
-  name: string;
+  id?: number;
+  firstname: string;
+  lastname: string;
   email: string;
-  age?: number;
+  mobileNo: string;
+  role: number;
 }
 
 const UserService = {

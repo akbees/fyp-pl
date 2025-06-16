@@ -2,18 +2,18 @@ import { createContext, FC, PropsWithChildren, useEffect, useState } from "react
 import UserService, { UserLoginCredential } from "./UserService";
 import { jwtDecode } from "jwt-decode";
 
+type UserDataType = { username: string; role: string };
+
 export type AuthContextType = {
   isLoggedIn: boolean;
-  role: string;
-  username: string;
+  userData: UserDataType;
   login: (credential: UserLoginCredential) => Promise<any>;
   clearUserData: () => void;
 };
 
 const AuthContextDefault = {
   isLoggedIn: false,
-  role: "",
-  username: "",
+  userData: { username: "", role: "" },
   login: async (_credential: UserLoginCredential) => {
     Promise<any>;
   },
@@ -24,8 +24,7 @@ export const AuthContext = createContext<AuthContextType>(AuthContextDefault);
 
 const AuthProvider: FC<PropsWithChildren> = ({ children }: PropsWithChildren) => {
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
-  const [role, setRole] = useState<string>("");
-  const [username, setUsername] = useState<string>("");
+  const [userData, setUserData] = useState<UserDataType>({ username: "", role: "" });
 
   useEffect(() => {
     const token = localStorage.getItem("jwt_token");
@@ -33,8 +32,7 @@ const AuthProvider: FC<PropsWithChildren> = ({ children }: PropsWithChildren) =>
       const decode: any = jwtDecode(token);
 
       setIsLoggedIn(true);
-      setRole((_prev) => decode.roles[0]);
-      setUsername((_prev) => decode.username);
+      setUserData({ username: decode.username, role: decode.roles[0] });
     }
   }, []);
 
@@ -47,8 +45,7 @@ const AuthProvider: FC<PropsWithChildren> = ({ children }: PropsWithChildren) =>
       const decode: any = jwtDecode(token);
 
       setIsLoggedIn(true);
-      setRole((_prev) => decode.roles[0]);
-      setUsername((_prev) => decode.username);
+      setUserData({ username: decode.username, role: decode.roles[0] });
 
       return { status: 200, message: "login successful", role: decode.roles[0] };
     }
@@ -64,14 +61,12 @@ const AuthProvider: FC<PropsWithChildren> = ({ children }: PropsWithChildren) =>
   const clearUserData = (): void => {
     localStorage.removeItem("jwt_token");
     setIsLoggedIn(false);
-    setRole("");
-    setUsername("");
+    setUserData({ username: "", role: "" });
   };
 
   const AuthContextValue: AuthContextType = {
     isLoggedIn: isLoggedIn,
-    username: username,
-    role: role,
+    userData: userData,
     login: login,
     clearUserData: clearUserData,
   };
