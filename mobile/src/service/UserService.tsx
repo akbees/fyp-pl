@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const apiEndPoint = 'http://192.168.100.34:8000';
+const apiEndPoint = 'http://<ip address>:8000';
 
 export type UserLoginCredential = {
   username: string;
