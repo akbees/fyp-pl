@@ -2,6 +2,9 @@ import {createContext, FC, PropsWithChildren, useEffect, useState} from 'react';
 import UserService, {UserLoginCredential} from './UserService';
 import {jwtDecode} from 'jwt-decode';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {useNavigation} from '@react-navigation/native';
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs';
+import {BottomTabNavParamList} from '../navigation/BottomTabNavigation';
 
 type UserDataType = {username: string; role: string};
 
@@ -9,8 +12,7 @@ export type AuthContextType = {
   isLoggedIn: boolean;
   userData: UserDataType;
   login: (credential: UserLoginCredential) => Promise<any>;
-  clearUserData: () => void;
-  logout: () => boolean;
+  logout: () => void;
   hasAccess: (allowedRoles: Array<string>) => boolean;
 };
 
@@ -20,8 +22,7 @@ const AuthContextDefault = {
   login: async (_credential: UserLoginCredential) => {
     Promise<any>;
   },
-  clearUserData: () => {},
-  logout: () => false,
+  logout: () => {},
   hasAccess: ([]) => false,
 };
 
@@ -31,39 +32,16 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
   const [userData, setUserData] = useState<UserDataType>({username: '', role: ''});
 
-  // call user service to make login request
-  const login = async (credentials: UserLoginCredential) => {
-    try {
-      const response = await UserService.userLogin(credentials);
+  const bottomTabNavigation = useNavigation<BottomTabNavigationProp<BottomTabNavParamList>>();
 
-      if (response.status === 200) {
-        const token = await response.data.token;
-        const decode: any = jwtDecode(token);
-
-        storeToken(token);
-        setUserData({username: decode.username, role: decode.roles[0]});
-        setIsLoggedIn(true);
-
-        return {status: 200, message: 'login successful', role: decode.roles[0]};
-      }
-
-      if (response.status === 401) {
-        return {status: 401, message: response.data.code};
-      }
-    } catch (error) {
-      return {status: 500, message: 'Internal Server Error Occurred!'};
-    }
-  };
-
-  const logout = (): boolean => {
-    clearUserData();
-
+  useEffect(() => {
     if (!isLoggedIn) {
-      return true;
+      bottomTabNavigation.reset({
+        index: 0,
+        routes: [{name: 'Main'}],
+      });
     }
-
-    return false;
-  };
+  }, [isLoggedIn]);
 
   // storing jwt token in asyncStorage
   const storeToken = async (token: string): Promise<boolean> => {
@@ -91,27 +69,50 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
     return null;
   };
 
+  // remove token from AsyncStorage
+  const removeToken = async () => {
+    await AsyncStorage.removeItem('jwt_token');
+  };
+
+  // call user service to make login request
+  const login = async (credentials: UserLoginCredential) => {
+    try {
+      const response = await UserService.userLogin(credentials);
+
+      if (response.status === 200) {
+        const token = await response.data.token;
+        const decode: any = jwtDecode(token);
+
+        storeToken(token);
+        setUserData({username: decode.username, role: decode.roles[0]});
+        setIsLoggedIn(true);
+
+        return {status: 200, message: 'login successful', role: decode.roles[0]};
+      }
+
+      if (response.status === 401) {
+        return {status: 401, message: response.data.code};
+      }
+    } catch (error) {
+      return {status: 500, message: 'Internal Server Error Occurred!'};
+    }
+  };
+
   // clear user data and token from AsyncStorage
-  const clearUserData = (): void => {
+  const logout = (): void => {
+    setIsLoggedIn(_prev => false);
+    setUserData(prev => ({...prev, username: '', role: ''}));
     removeToken();
-    setIsLoggedIn(false);
-    setUserData({username: '', role: ''});
   };
 
   const hasAccess = (allowedRoles: Array<string>): boolean => {
     return isLoggedIn && allowedRoles.includes(userData.role);
   };
 
-  // remove token from AsyncStorage
-  const removeToken = async () => {
-    await AsyncStorage.removeItem('jwt_token');
-  };
-
   const AuthContextValue: AuthContextType = {
     isLoggedIn: isLoggedIn,
     userData: userData,
     login: login,
-    clearUserData: clearUserData,
     logout: logout,
     hasAccess: hasAccess,
   };
