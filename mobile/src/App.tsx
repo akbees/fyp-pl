@@ -7,11 +7,11 @@ import AuthProvider from './service/AuthProvider';
 function App() {
   return (
     <LoaderProvider>
-      <NavigationContainer theme={DarkTheme}>
-        <AuthProvider>
+      <AuthProvider>
+        <NavigationContainer theme={DarkTheme}>
           <RootStackNavigation />
-        </AuthProvider>
-      </NavigationContainer>
+        </NavigationContainer>
+      </AuthProvider>
     </LoaderProvider>
   );
 }

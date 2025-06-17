@@ -6,17 +6,31 @@ import {AuthContext} from '../service/AuthProvider';
 import {RootStackNavParamList} from './RootStackNavigation';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {useNavigation} from '@react-navigation/native';
+import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs';
+import {BottomTabNavParamList} from './BottomTabNavigation';
 
 // props = {state, navigation, descriptors}
 const CustomDrawerLayout = (props: any) => {
-  const {isLoggedIn, userData, logout} = useContext(AuthContext);
+  const {isLoggedIn, logout} = useContext(AuthContext);
+  const bottomTabNavigation = useNavigation<BottomTabNavigationProp<BottomTabNavParamList>>();
   const rootNavigation = useNavigation<NativeStackNavigationProp<RootStackNavParamList>>();
+
+  const logoutHandler = () => {
+    const isLogout = logout();
+
+    if (isLogout) {
+      console.log('logging out');
+
+      bottomTabNavigation.navigate('Main');
+      // remove all nav history and nav to login / home
+    }
+  };
 
   return (
     <View style={styles.drawerContainer}>
       <View style={styles.drawerHeader}>
         <Text style={styles.headerText}>
-          <AntDesign name="user" size={30} color="#d7a6f2" /> {userData.username}
+          <AntDesign name="user" size={30} color="#d7a6f2" /> Akshaye Kumar Beeso
         </Text>
       </View>
       <View style={styles.drawerContent}>
@@ -26,7 +40,7 @@ const CustomDrawerLayout = (props: any) => {
       </View>
       <View style={styles.drawerFooter}>
         {isLoggedIn ? (
-          <Pressable onPress={() => logout()}>
+          <Pressable onPress={() => logoutHandler()}>
             <Text style={styles.logout}>Logout</Text>
           </Pressable>
         ) : (
