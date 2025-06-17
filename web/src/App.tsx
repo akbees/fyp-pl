@@ -7,13 +7,13 @@ import Router from "./router/Router";
 function App() {
   return (
     <>
-      <AuthProvider>
-        <LoaderProvider>
-          <ThemeProvider theme={Theme}>
+      <LoaderProvider>
+        <ThemeProvider theme={Theme}>
+          <AuthProvider>
             <Router />
-          </ThemeProvider>
-        </LoaderProvider>
-      </AuthProvider>
+          </AuthProvider>
+        </ThemeProvider>
+      </LoaderProvider>
     </>
   );
 }
