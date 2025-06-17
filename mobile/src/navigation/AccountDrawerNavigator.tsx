@@ -1,10 +1,12 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import CustomDrawerLayout from './CustomDrawerLayout';
 import {StyleSheet} from 'react-native';
 import MyAccountScreen from '../screen/MyAccount/MyAccountScreen';
 import UpdateAccountScreen from '../screen/MyAccount/UpdateAccountScreen';
 import DeleteAccountScreen from '../screen/MyAccount/DeleteAccountScreen';
+import {AuthContext} from '../service/AuthProvider';
+import AccessDeniedScreen from '../screen/Authentication/AccessDeniedScreen';
 
 export type AccountDrawerNavParamList = {
   MyAccount: undefined;
@@ -13,7 +15,9 @@ export type AccountDrawerNavParamList = {
 };
 
 function AccountDrawerNavigator() {
+  const {hasAccess} = useContext(AuthContext);
   const Drawer = createDrawerNavigator<AccountDrawerNavParamList>();
+
   return (
     <Drawer.Navigator
       initialRouteName="MyAccount"
@@ -32,27 +36,39 @@ function AccountDrawerNavigator() {
           fontSize: 20,
         },
       }}>
-      <Drawer.Screen
-        name="MyAccount"
-        component={MyAccountScreen}
-        options={{
-          title: 'My Account',
-        }}
-      />
-      <Drawer.Screen
-        name="UpdateAccount"
-        component={UpdateAccountScreen}
-        options={{
-          title: 'Update Account',
-        }}
-      />
-      <Drawer.Screen
-        name="DeleteAccount"
-        component={DeleteAccountScreen}
-        options={{
-          title: 'Delete Account',
-        }}
-      />
+      {hasAccess(['ROLE_MEMBER', 'ROLE_ORGANIZER']) ? (
+        <>
+          <Drawer.Screen
+            name="MyAccount"
+            component={MyAccountScreen}
+            options={{
+              title: 'My Account',
+            }}
+          />
+          <Drawer.Screen
+            name="UpdateAccount"
+            component={UpdateAccountScreen}
+            options={{
+              title: 'Update Account',
+            }}
+          />
+          <Drawer.Screen
+            name="DeleteAccount"
+            component={DeleteAccountScreen}
+            options={{
+              title: 'Delete Account',
+            }}
+          />
+        </>
+      ) : (
+        <Drawer.Screen
+          name="MyAccount"
+          component={AccessDeniedScreen}
+          options={{
+            title: 'My Account',
+          }}
+        />
+      )}
     </Drawer.Navigator>
   );
 }

@@ -1,15 +1,22 @@
 import {DrawerContentScrollView, DrawerItemList} from '@react-navigation/drawer';
-import {StyleSheet, Text, View} from 'react-native';
+import {useContext} from 'react';
+import {Pressable, StyleSheet, Text, View} from 'react-native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import {AuthContext} from '../service/AuthProvider';
+import {RootStackNavParamList} from './RootStackNavigation';
+import {NativeStackNavigationProp} from '@react-navigation/native-stack';
+import {useNavigation} from '@react-navigation/native';
 
+// props = {state, navigation, descriptors}
 const CustomDrawerLayout = (props: any) => {
-  // props = {state, navigation, descriptors}
+  const {isLoggedIn, userData, logout} = useContext(AuthContext);
+  const rootNavigation = useNavigation<NativeStackNavigationProp<RootStackNavParamList>>();
 
   return (
     <View style={styles.drawerContainer}>
       <View style={styles.drawerHeader}>
         <Text style={styles.headerText}>
-          <AntDesign name="user" size={30} color="#d7a6f2" /> Akshaye Kumar Beeso
+          <AntDesign name="user" size={30} color="#d7a6f2" /> {userData.username}
         </Text>
       </View>
       <View style={styles.drawerContent}>
@@ -18,7 +25,15 @@ const CustomDrawerLayout = (props: any) => {
         </DrawerContentScrollView>
       </View>
       <View style={styles.drawerFooter}>
-        <Text style={styles.text}>Sign Out</Text>
+        {isLoggedIn ? (
+          <Pressable onPress={() => logout()}>
+            <Text style={styles.logout}>Logout</Text>
+          </Pressable>
+        ) : (
+          <Pressable onPress={() => rootNavigation.replace('Login')}>
+            <Text style={styles.logout}>Login</Text>
+          </Pressable>
+        )}
       </View>
     </View>
   );
@@ -54,7 +69,14 @@ const styles = StyleSheet.create({
   text: {
     color: '#EBD3F8',
     fontWeight: '700',
-    fontSize: 20,
+    fontSize: 25,
+  },
+  logout: {
+    color: '#bb449d',
+    fontWeight: '700',
+    fontSize: 23,
+    paddingVertical: 5,
+    paddingHorizontal: 10,
   },
 });
 

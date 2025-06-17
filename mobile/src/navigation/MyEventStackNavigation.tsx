@@ -1,8 +1,10 @@
-import React from 'react';
-import {createDrawerNavigator} from '@react-navigation/drawer';
+import React, {useContext} from 'react';
 import ListMyEventScreen from '../screen/MyEvent/ListMyEventScreen';
 import ViewMyEventScreen from '../screen/MyEvent/ViewMyEventScreen';
 import UpdateMyEventScreen from '../screen/MyEvent/UpdateMyEventScreen';
+import {AuthContext} from '../service/AuthProvider';
+import AccessDeniedScreen from '../screen/Authentication/AccessDeniedScreen';
+import {createNativeStackNavigator} from '@react-navigation/native-stack';
 
 export type MyEventStackNavParamList = {
   ListMyEvent: undefined;
@@ -11,17 +13,24 @@ export type MyEventStackNavParamList = {
 };
 
 function MyEventStackNavigation() {
-  const Stack = createDrawerNavigator<MyEventStackNavParamList>();
+  const {hasAccess} = useContext(AuthContext);
+  const Stack = createNativeStackNavigator<MyEventStackNavParamList>();
 
   return (
     <Stack.Navigator
       initialRouteName="ListMyEvent"
       screenOptions={{
-        headerShown: false,
+        title: 'My Event',
       }}>
-      <Stack.Screen name="ListMyEvent" component={ListMyEventScreen} />
-      <Stack.Screen name="ViewMyEvent" component={ViewMyEventScreen} />
-      <Stack.Screen name="UpdateMyEvent" component={UpdateMyEventScreen} />
+      {hasAccess(['ROLE_ORGANIZER']) ? (
+        <>
+          <Stack.Screen name="ListMyEvent" component={ListMyEventScreen} />
+          <Stack.Screen name="ViewMyEvent" component={ViewMyEventScreen} />
+          <Stack.Screen name="UpdateMyEvent" component={UpdateMyEventScreen} />
+        </>
+      ) : (
+        <Stack.Screen name="ListMyEvent" component={AccessDeniedScreen} />
+      )}
     </Stack.Navigator>
   );
 }
