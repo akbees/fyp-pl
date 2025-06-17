@@ -70,32 +70,28 @@ const LoginScreen = () => {
       return;
     }
 
-    try {
-      switchLoader(true);
-      const response = await login(validCredentials);
+    switchLoader(true);
+    const response = await login(validCredentials);
 
-      if (response.status == 200) {
-        switchLoader(false);
-        console.log('no form error');
-        navigation.replace('MainBottomTab');
-      }
+    if (response.status == 200) {
       switchLoader(false);
-    } catch (error: any) {
+      navigation.replace('MainBottomTab');
+    }
+
+    if (response.status == 401) {
       switchLoader(false);
+      setFormError(prev => ({
+        ...prev,
+        form: {error: true, message: response.response.data.message},
+      }));
+    }
 
-      if (error.status == 401) {
-        setFormError(prev => ({
-          ...prev,
-          form: {error: true, message: error.response.data.message},
-        }));
-      }
-
-      if (error.status == 500) {
-        setFormError(prev => ({
-          ...prev,
-          form: {error: true, message: error.response.data.message},
-        }));
-      }
+    if (response.status == 500) {
+      switchLoader(false);
+      setFormError(prev => ({
+        ...prev,
+        form: {error: true, message: response.message},
+      }));
     }
   };
 

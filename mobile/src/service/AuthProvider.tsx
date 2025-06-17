@@ -11,6 +11,7 @@ export type AuthContextType = {
   login: (credential: UserLoginCredential) => Promise<any>;
   clearUserData: () => void;
   logout: () => boolean;
+  hasAccess: (allowedRoles: Array<string>) => boolean;
 };
 
 const AuthContextDefault = {
@@ -21,6 +22,7 @@ const AuthContextDefault = {
   },
   clearUserData: () => {},
   logout: () => false,
+  hasAccess: ([]) => false,
 };
 
 export const AuthContext = createContext<AuthContextType>(AuthContextDefault);
@@ -96,6 +98,10 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
     setUserData({username: '', role: ''});
   };
 
+  const hasAccess = (allowedRoles: Array<string>): boolean => {
+    return isLoggedIn && allowedRoles.includes(userData.role);
+  };
+
   // remove token from AsyncStorage
   const removeToken = async () => {
     await AsyncStorage.removeItem('jwt_token');
@@ -107,6 +113,7 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
     login: login,
     clearUserData: clearUserData,
     logout: logout,
+    hasAccess: hasAccess,
   };
 
   return <AuthContext.Provider value={AuthContextValue}>{children}</AuthContext.Provider>;

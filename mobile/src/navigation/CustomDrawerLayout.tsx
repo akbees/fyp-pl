@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
   drawerFooter: {
     alignItems: 'center',
     justifyContent: 'center',
-    height: 70,
+    height: 40,
   },
   text: {
     color: '#EBD3F8',
@@ -87,9 +87,10 @@ const styles = StyleSheet.create({
   },
   logout: {
     color: '#bb449d',
-    fontWeight: '500',
+    fontWeight: '700',
     fontSize: 23,
     paddingVertical: 5,
+    paddingHorizontal: 10,
   },
 });
 

@@ -62,35 +62,33 @@ const Login = () => {
       return;
     }
 
-    try {
-      switchLoader(true);
-      const response = await login(validCredentials);
+    switchLoader(true);
+    const response = await login(validCredentials);
 
-      if (response.status == 200) {
-        switchLoader(false);
-
-        if (response.role == "ROLE_ADMIN") {
-          navigate("/admin");
-        } else {
-          navigate("/");
-        }
-      }
-    } catch (error: any) {
+    if (response.status == 200) {
       switchLoader(false);
 
-      if (error.status == 401) {
-        setFormError((prev) => ({
-          ...prev,
-          form: { error: true, message: error.response.data.message },
-        }));
+      if (response.role == "ROLE_ADMIN") {
+        navigate("/admin");
+      } else {
+        navigate("/");
       }
+    }
 
-      if (error.status == 500) {
-        setFormError((prev) => ({
-          ...prev,
-          form: { error: true, message: error.response.data.message },
-        }));
-      }
+    if (response.status == 401) {
+      switchLoader(false);
+      setFormError((prev) => ({
+        ...prev,
+        form: { error: true, message: response.message },
+      }));
+    }
+
+    if (response.status == 500) {
+      switchLoader(false);
+      setFormError((prev) => ({
+        ...prev,
+        form: { error: true, message: response.message },
+      }));
     }
   };
 

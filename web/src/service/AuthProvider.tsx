@@ -37,24 +37,26 @@ const AuthProvider: FC<PropsWithChildren> = ({ children }: PropsWithChildren) =>
   }, []);
 
   const login = async (credentials: UserLoginCredential) => {
-    const response = await UserService.userLogin(credentials);
+    try {
+      const response = await UserService.userLogin(credentials);
 
-    if (response.status === 200) {
-      const token = await response.data.token;
-      localStorage.setItem("jwt_token", token);
-      const decode: any = jwtDecode(token);
+      if (response.status === 200) {
+        const token = await response.data.token;
+        localStorage.setItem("jwt_token", token);
+        const decode: any = jwtDecode(token);
 
-      setIsLoggedIn(true);
-      setUserData({ username: decode.username, role: decode.roles[0] });
+        setIsLoggedIn(true);
+        setUserData({ username: decode.username, role: decode.roles[0] });
 
-      return { status: 200, message: "login successful", role: decode.roles[0] };
+        return { status: 200, message: "login successful", role: decode.roles[0] };
+      }
+    } catch (error: any) {
+      if (error.status === 401) {
+        return { status: error.status, message: error.response.data.message };
+      }
+
+      return { status: 500, message: "Internal Server Error Occurred" };
     }
-
-    if (response.status === 401) {
-      return { status: 401, message: response.data.code };
-    }
-
-    return { status: 500, message: response.data.code };
   };
 
   // clear user data and token from localstorage
