@@ -25,7 +25,7 @@ function MainDrawerNavigator() {
       screenOptions={{
         headerTitleStyle: textStyles.headerTitle,
         headerStyle: {
-          backgroundColor: '#0d0d0d',
+          backgroundColor: colors.headerBg,
           height: 55,
         },
         headerTintColor: colors.headerTintColor,

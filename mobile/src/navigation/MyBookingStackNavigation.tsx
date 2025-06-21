@@ -23,7 +23,7 @@ function MyBookingStackNavigation() {
         title: 'My Booking',
         headerTitleStyle: textStyles.headerTitle,
         headerStyle: {
-          backgroundColor: '#0d0d0d',
+          backgroundColor: colors.headerBg,
         },
         headerTintColor: colors.headerTintColor,
         headerBackVisible: true,

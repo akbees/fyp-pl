@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     height: 55,
     paddingHorizontal: 15,
-    backgroundColor: '#0d0d0d',
+    backgroundColor: colors.headerBg,
   },
   headerText: {
     color: colors.primary.main,

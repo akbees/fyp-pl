@@ -21,7 +21,7 @@ function EventStackNavigation() {
         headerShown: false,
         headerTitleStyle: textStyles.headerTitle,
         headerStyle: {
-          backgroundColor: '#0d0d0d',
+          backgroundColor: colors.headerBg,
         },
         headerTintColor: colors.headerTintColor,
       }}>

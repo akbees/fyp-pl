@@ -3,6 +3,7 @@ import {StyleSheet} from 'react-native';
 // color options
 export const colors = {
   headerTintColor: '#c2afe9',
+  headerBg: '#0d0d0d',
   primary: {
     main: '#754ccd',
     light: '#c2afe9',

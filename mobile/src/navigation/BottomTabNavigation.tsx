@@ -50,7 +50,7 @@ function BottomTabNavigation() {
         },
         tabBarActiveTintColor: colors.secondary.main,
         tabBarInactiveTintColor: '#333333',
-        tabBarStyle: {backgroundColor: '#0d0d0d'},
+        tabBarStyle: {backgroundColor: colors.headerBg},
         animation: 'none',
       }}>
       {!isLoggedIn || hasAccess(['ROLE_MEMBER']) ? (
