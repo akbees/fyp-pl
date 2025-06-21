@@ -88,7 +88,8 @@ export const layoutStyles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-start',
     alignItems: 'center',
-    backgroundColor: 'rgb(37, 37, 37)',
+    backgroundColor: 'rgb(20, 20, 20)',
+    // backgroundColor: 'rgb(37, 37, 37)',
   },
   row: {
     flexDirection: 'row',
