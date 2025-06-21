@@ -4,6 +4,7 @@ import ListMyBookingScreen from '../screen/MyBooking/ListMyBookingScreen';
 import ViewMyBookingScreen from '../screen/MyBooking/ViewMyBookingScreen';
 import {AuthContext} from '../service/AuthProvider';
 import AccessDeniedScreen from '../screen/Authentication/AccessDeniedScreen';
+import {colors, textStyles} from '../style';
 
 export type MyBookingStackNavParamList = {
   ListMyBooking: undefined;
@@ -20,6 +21,12 @@ function MyBookingStackNavigation() {
       initialRouteName="ListMyBooking"
       screenOptions={{
         title: 'My Booking',
+        headerTitleStyle: textStyles.headerTitle,
+        headerStyle: {
+          backgroundColor: '#0d0d0d',
+        },
+        headerTintColor: colors.headerTintColor,
+        headerBackVisible: true,
       }}>
       {hasAccess(['ROLE_MEMBER']) ? (
         <>

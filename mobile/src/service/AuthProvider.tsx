@@ -1,4 +1,4 @@
-import {createContext, FC, PropsWithChildren, useEffect, useState} from 'react';
+import React, {createContext, FC, PropsWithChildren, useEffect, useState} from 'react';
 import UserService, {UserLoginCredential} from './UserService';
 import {jwtDecode} from 'jwt-decode';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -26,13 +26,19 @@ const AuthContextDefault = {
   hasAccess: ([]) => false,
 };
 
+const userDataDefault = {
+  username: 'Guest',
+  role: 'ROLE_GUEST',
+};
+
 export const AuthContext = createContext<AuthContextType>(AuthContextDefault);
 
 const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
-  const [userData, setUserData] = useState<UserDataType>({username: '', role: ''});
+  const [userData, setUserData] = useState<UserDataType>(userDataDefault);
 
-  const bottomTabNavigation = useNavigation<BottomTabNavigationProp<BottomTabNavParamList>>();
+  const bottomTabNavigation =
+    useNavigation<BottomTabNavigationProp<BottomTabNavParamList>>();
 
   useEffect(() => {
     if (!isLoggedIn) {
@@ -41,15 +47,17 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
         routes: [{name: 'Main'}],
       });
     }
-  }, [isLoggedIn]);
+  }, [bottomTabNavigation, isLoggedIn]);
 
   // storing jwt token in asyncStorage
   const storeToken = async (token: string): Promise<boolean> => {
     try {
-      const isStored = await AsyncStorage.setItem('jwt_token', token);
+      await AsyncStorage.setItem('jwt_token', token);
+
       if (getToken != null) {
         return true;
       }
+
       return false;
     } catch (error) {
       return false;
@@ -101,7 +109,7 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
   // clear user data and token from AsyncStorage
   const logout = (): void => {
     setIsLoggedIn(_prev => false);
-    setUserData(prev => ({...prev, username: '', role: ''}));
+    setUserData(_prev => userDataDefault);
     removeToken();
   };
 

@@ -1,11 +1,11 @@
 import React from 'react';
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import CustomDrawerLayout from './CustomDrawerLayout';
-import {StyleSheet} from 'react-native';
 import HomeScreen from '../screen/HomeScreen';
 import ContactUsScreen from '../screen/ContactUsScreen';
 import AboutUsScreen from '../screen/AboutUsScreen';
 import EventStackNavigation from './EventStackNavigation';
+import {colors, textStyles} from '../style';
 
 export type MainDrawerNavParamList = {
   Home: undefined;
@@ -23,14 +23,15 @@ function MainDrawerNavigator() {
       backBehavior="none"
       drawerContent={props => CustomDrawerLayout({...props})}
       screenOptions={{
-        headerTitleStyle: {fontSize: 23, color: '#d7a6f2'},
+        headerTitleStyle: textStyles.headerTitle,
         headerStyle: {
           backgroundColor: '#0d0d0d',
+          height: 55,
         },
-        headerTintColor: '#d7a6f2',
+        headerTintColor: colors.headerTintColor,
         drawerActiveTintColor: '#EBD3F8',
         drawerLabelStyle: {
-          color: '#ffffff',
+          color: colors.secondary.main,
           fontSize: 20,
         },
       }}>
@@ -59,39 +60,5 @@ function MainDrawerNavigator() {
     </Drawer.Navigator>
   );
 }
-
-const styles = StyleSheet.create({
-  drawerContainer: {
-    flex: 1,
-    flexDirection: 'column',
-    backgroundColor: '#191919',
-  },
-  drawerHeader: {
-    justifyContent: 'center',
-    height: 70,
-  },
-  headerText: {
-    color: '#d7a6f2',
-    marginLeft: 20,
-    fontSize: 23,
-  },
-  drawerContent: {
-    flex: 1,
-    borderWidth: 0,
-    borderTopWidth: 1,
-    borderBottomWidth: 1,
-    borderColor: '#222222',
-  },
-  drawerFooter: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 40,
-  },
-  text: {
-    color: '#EBD3F8',
-    fontWeight: '700',
-    fontSize: 20,
-  },
-});
 
 export default MainDrawerNavigator;

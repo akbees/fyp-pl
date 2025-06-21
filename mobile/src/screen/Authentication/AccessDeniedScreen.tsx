@@ -3,38 +3,44 @@ import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import React from 'react';
 import {View, Text, StyleSheet, Button} from 'react-native';
 import {RootStackNavParamList} from '../../navigation/RootStackNavigation';
+import {colorStyles, layoutStyles, textStyles} from '../../style';
 
 const AccessDeniedScreen = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackNavParamList>>();
   return (
-    <View style={styles.container}>
-      <Text style={styles.h1}>Access Denied</Text>
-      <Text style={styles.text}>You do not have access permission</Text>
-      <Text style={styles.text}>Login required to have access</Text>
+    <View style={layoutStyles.container}>
+      <View style={styles.rowTopPadding}>
+        <Text style={[textStyles.title, colorStyles.error, styles.titleMargin]}>
+          Access Denied
+        </Text>
+      </View>
 
-      <Button title="Login" color={'#754ccd'} onPress={() => navigation.navigate('Login')} />
+      <View style={[styles.rowTopPadding]}>
+        <Text style={[textStyles.text1, colorStyles.alternate, textStyles.textCenter]}>
+          You do not have access permission
+        </Text>
+        <Text style={[textStyles.text1, colorStyles.alternate, textStyles.textCenter]}>
+          Login required to have access
+        </Text>
+      </View>
+
+      <View style={styles.rowTopPadding}>
+        <Button
+          title="Login"
+          color={'#754ccd'}
+          onPress={() => navigation.navigate('Login')}
+        />
+      </View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'flex-start',
-    alignItems: 'center',
-    paddingTop: 50,
-    backgroundColor: '#191919',
+  rowTopPadding: {
+    paddingTop: 15,
   },
-  h1: {
-    color: '#bb449d',
-    fontSize: 35,
-    paddingVertical: 15,
-  },
-  text: {
-    color: '#EBD3F8',
-    fontWeight: '500',
-    fontSize: 20,
-    marginVertical: 5,
+  titleMargin: {
+    marginTop: 50,
   },
 });
 

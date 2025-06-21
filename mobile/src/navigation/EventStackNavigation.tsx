@@ -3,6 +3,7 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import ListEventScreen from '../screen/Event/ListEventScreen';
 import ViewEventScreen from '../screen/Event/ViewEventScreen';
 import BookingEventScreen from '../screen/Event/BookingEventScreen';
+import {colors, textStyles} from '../style';
 
 export type EventStackNavParamList = {
   Events: undefined;
@@ -18,6 +19,11 @@ function EventStackNavigation() {
       initialRouteName="Events"
       screenOptions={{
         headerShown: false,
+        headerTitleStyle: textStyles.headerTitle,
+        headerStyle: {
+          backgroundColor: '#0d0d0d',
+        },
+        headerTintColor: colors.headerTintColor,
       }}>
       <Stack.Screen name="Events" component={ListEventScreen} />
       <Stack.Screen name="ViewEvent" component={ViewEventScreen} />

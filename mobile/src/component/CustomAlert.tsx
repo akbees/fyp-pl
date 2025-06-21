@@ -1,5 +1,5 @@
-import React, {useContext, useEffect, useState} from 'react';
-import {Modal, View, Text, TouchableOpacity, StyleSheet, Pressable} from 'react-native';
+import React from 'react';
+import {Modal, View, Text, StyleSheet, Pressable} from 'react-native';
 
 type CustomAlertProps = {
   isVisible: boolean;
@@ -52,7 +52,6 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     borderColor: 'rgb(255, 0, 0)',
     borderWidth: 2,
-    // alignItems: 'center',
   },
   header: {
     alignItems: 'flex-start',

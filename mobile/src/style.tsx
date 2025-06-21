@@ -1,0 +1,192 @@
+import {StyleSheet} from 'react-native';
+
+// color options
+export const colors = {
+  headerTintColor: '#c2afe9',
+  primary: {
+    main: '#754ccd',
+    light: '#c2afe9',
+    dark: '#47288c',
+  },
+  secondary: {
+    main: '#bb449d',
+    light: '#e4b4d8',
+    dark: '#853070',
+  },
+  info: {
+    main: '#00bfff',
+    light: '#33ccff',
+    dark: '#0099cc',
+  },
+  success: {
+    main: '#00ff5e',
+    light: '#4dff8e',
+    dark: '#00cc4b',
+  },
+  warning: {
+    main: '#ffd900',
+    light: '#ffe866',
+    dark: '#ccad00',
+    contrastText: '#141414',
+  },
+  error: {
+    main: '#ff0000',
+    light: '#ff4d4d',
+    dark: '#800000',
+  },
+};
+
+// text and background colors
+export const colorStyles = StyleSheet.create({
+  primary: {
+    color: colors.primary.light,
+  },
+  secondary: {
+    color: colors.secondary.main,
+  },
+  alternate: {
+    color: '#ffffff',
+  },
+  info: {
+    color: colors.info.main,
+  },
+  success: {
+    color: colors.success.main,
+  },
+  warning: {
+    color: colors.warning.main,
+  },
+  error: {
+    color: colors.error.main,
+  },
+  primaryBg: {
+    backgroundColor: colors.primary.main,
+  },
+  secondaryBg: {
+    backgroundColor: colors.secondary.main,
+  },
+  alternateBg: {
+    backgroundColor: '#0d0d0d',
+  },
+  infoBg: {
+    backgroundColor: colors.info.main,
+  },
+  successBg: {
+    backgroundColor: colors.success.main,
+  },
+  warningBg: {
+    backgroundColor: colors.warning.main,
+  },
+  errorBg: {
+    backgroundColor: colors.error.main,
+  },
+});
+
+// layout styles
+export const layoutStyles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    backgroundColor: 'rgb(37, 37, 37)',
+  },
+  row: {
+    flexDirection: 'row',
+  },
+  column: {
+    flexDirection: 'column',
+  },
+  boxHCenter: {
+    alignItems: 'center',
+  },
+  boxHleft: {
+    alignItems: 'flex-start',
+  },
+  boxVCenter: {
+    justifyContent: 'center',
+  },
+  boxVTop: {
+    justifyContent: 'flex-start',
+  },
+});
+
+// form styles
+export const formStyles = StyleSheet.create({
+  form: {
+    flexDirection: 'column',
+    width: '90%',
+    borderColor: 'teal',
+  },
+  row: {
+    width: '80%',
+    marginHorizontal: 'auto',
+    marginBottom: 15,
+  },
+  label: {
+    paddingLeft: 10,
+    fontSize: 20,
+    color: colors.primary.light,
+  },
+  input: {
+    height: 40,
+    fontSize: 18,
+    padding: 10,
+    borderWidth: 1,
+    borderRadius: 5,
+    borderColor: colors.primary.main,
+    color: colors.primary.light,
+  },
+  inputError: {
+    height: 40,
+    fontSize: 18,
+    padding: 10,
+    borderWidth: 1,
+    borderRadius: 5,
+    borderColor: colors.error.dark,
+    color: '#ffffff',
+  },
+  errorMessage: {
+    color: 'red',
+    fontSize: 15,
+    paddingLeft: 10,
+  },
+  formErrorMessage: {
+    alignItems: 'center',
+    color: 'red',
+    fontSize: 18,
+    backgroundColor: 'red',
+    borderRadius: 10,
+    padding: 4,
+  },
+});
+
+// text styles
+export const textStyles = StyleSheet.create({
+  title: {
+    fontSize: 30,
+    fontWeight: 800,
+    marginTop: 5,
+    marginBottom: 15,
+  },
+  headerTitle: {
+    fontSize: 23,
+    fontWeight: 800,
+  },
+  link: {
+    fontSize: 20,
+    color: colors.secondary.main,
+    fontWeight: 500,
+  },
+  text1: {
+    fontSize: 20,
+    fontWeight: 400,
+    color: '#ffffff',
+  },
+  text2: {
+    fontSize: 20,
+    fontWeight: 400,
+  },
+  textCenter: {
+    textAlign: 'center',
+  },
+});

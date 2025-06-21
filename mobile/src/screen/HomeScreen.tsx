@@ -1,7 +1,8 @@
 import React, {useContext, useState} from 'react';
-import {View, Text, StyleSheet, Alert, Button} from 'react-native';
+import {View, Text, StyleSheet, Button} from 'react-native';
 import CustomAlert from '../component/CustomAlert';
 import {LoaderContext} from '../service/LoaderProvider';
+import {colorStyles, layoutStyles, textStyles} from '../style';
 
 const HomeScreen = () => {
   const {switchLoader} = useContext(LoaderContext);
@@ -37,6 +38,16 @@ const HomeScreen = () => {
       <Button title="Show loader" onPress={() => showLoader(true)} />
       <Button title="Show alert" onPress={() => showAlert()} />
 
+      <View style={[layoutStyles.boxHCenter]}>
+        <Text style={[textStyles.text1, colorStyles.primary]}>primary</Text>
+        <Text style={[textStyles.text1, colorStyles.secondary]}>secondary</Text>
+        <Text style={[textStyles.text1, colorStyles.alternate]}>alternate</Text>
+        <Text style={[textStyles.text1, colorStyles.info]}>info</Text>
+        <Text style={[textStyles.text1, colorStyles.success]}>success</Text>
+        <Text style={[textStyles.text1, colorStyles.warning]}>warning</Text>
+        <Text style={[textStyles.text1, colorStyles.error]}>error</Text>
+      </View>
+
       <CustomAlert
         isVisible={isAlertVisible}
         title={title}
@@ -62,6 +73,14 @@ const styles = StyleSheet.create({
   },
   btn: {
     backgroundColor: '#cd90ee',
+  },
+  glass: {
+    width: 250,
+    padding: 20,
+    borderRadius: 20,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
+    borderWidth: 1,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
   },
 });
 
