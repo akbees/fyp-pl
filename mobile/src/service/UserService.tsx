@@ -18,7 +18,7 @@ export interface User {
 
 const UserService = {
   userLogin: async (credential: UserLoginCredential): Promise<any> => {
-    return await axios.post(apiEndPoint + '/login_check', credential);
+    return await axios.post(apiEndPoint + '/login_check', credential, {timeout: 30000});
   },
 
   getAllUsers: async (): Promise<User[]> => {

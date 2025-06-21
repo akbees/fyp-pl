@@ -1,7 +1,8 @@
 import React, {useContext, useState} from 'react';
-import {View, Text, StyleSheet, Alert, Button} from 'react-native';
+import {View, Text, StyleSheet, Button} from 'react-native';
 import CustomAlert from '../component/CustomAlert';
 import {LoaderContext} from '../service/LoaderProvider';
+import {colorStyles, layoutStyles, textStyles} from '../style';
 
 const HomeScreen = () => {
   const {switchLoader} = useContext(LoaderContext);
@@ -27,15 +28,25 @@ const HomeScreen = () => {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={[styles.text, styles.textBold]}>HomeScreen</Text>
-      <Text style={styles.text}>Find an Event</Text>
-      <Text style={styles.text}>Upcoming Events</Text>
-      <Text style={styles.text}>Browse By Category</Text>
-      <Text style={styles.text}>Why Choose Program Locale</Text>
-      <Text style={styles.text}>Our Partners</Text>
+    <View style={layoutStyles.container}>
+      <Text style={[textStyles.text1]}>HomeScreen</Text>
+      <Text style={textStyles.text1}>Find an Event</Text>
+      <Text style={textStyles.text1}>Upcoming Events</Text>
+      <Text style={textStyles.text1}>Browse By Category</Text>
+      <Text style={textStyles.text1}>Why Choose Program Locale</Text>
+      <Text style={textStyles.text1}>Our Partners</Text>
       <Button title="Show loader" onPress={() => showLoader(true)} />
       <Button title="Show alert" onPress={() => showAlert()} />
+
+      <View style={[layoutStyles.boxHCenter]}>
+        <Text style={[textStyles.text1, colorStyles.primary]}>primary</Text>
+        <Text style={[textStyles.text1, colorStyles.secondary]}>secondary</Text>
+        <Text style={[textStyles.text1, colorStyles.alternate]}>alternate</Text>
+        <Text style={[textStyles.text1, colorStyles.info]}>info</Text>
+        <Text style={[textStyles.text1, colorStyles.success]}>success</Text>
+        <Text style={[textStyles.text1, colorStyles.warning]}>warning</Text>
+        <Text style={[textStyles.text1, colorStyles.error]}>error</Text>
+      </View>
 
       <CustomAlert
         isVisible={isAlertVisible}
@@ -46,23 +57,5 @@ const HomeScreen = () => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#191919',
-  },
-  text: {
-    color: '#EBD3F8',
-    fontWeight: '700',
-    fontSize: 20,
-  },
-  textBold: {
-    fontWeight: 'bold',
-  },
-  btn: {
-    backgroundColor: '#cd90ee',
-  },
-});
 
 export default HomeScreen;

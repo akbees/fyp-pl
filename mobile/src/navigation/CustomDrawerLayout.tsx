@@ -1,22 +1,24 @@
 import {DrawerContentScrollView, DrawerItemList} from '@react-navigation/drawer';
-import {useContext} from 'react';
+import React, {useContext} from 'react';
 import {Pressable, StyleSheet, Text, View} from 'react-native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {AuthContext} from '../service/AuthProvider';
 import {RootStackNavParamList} from './RootStackNavigation';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {useNavigation} from '@react-navigation/native';
+import {colors} from '../style';
 
 // props = {state, navigation, descriptors}
 const CustomDrawerLayout = (props: any) => {
   const {isLoggedIn, userData, logout} = useContext(AuthContext);
-  const rootNavigation = useNavigation<NativeStackNavigationProp<RootStackNavParamList>>();
+  const rootNavigation =
+    useNavigation<NativeStackNavigationProp<RootStackNavParamList>>();
 
   return (
     <View style={styles.drawerContainer}>
       <View style={styles.drawerHeader}>
         <Text style={styles.headerText}>
-          <AntDesign name="user" size={30} color="#d7a6f2" /> {userData.username}
+          <AntDesign name="user" size={30} color="#47288c" /> {userData.username}
         </Text>
       </View>
       <View style={styles.drawerContent}>
@@ -47,12 +49,14 @@ const styles = StyleSheet.create({
   },
   drawerHeader: {
     justifyContent: 'center',
-    height: 70,
+    height: 55,
+    paddingHorizontal: 15,
+    backgroundColor: colors.headerBg,
   },
   headerText: {
-    color: '#d7a6f2',
-    marginLeft: 20,
+    color: colors.primary.main,
     fontSize: 23,
+    fontWeight: 800,
   },
   drawerContent: {
     flex: 1,
@@ -60,6 +64,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderBottomWidth: 1,
     borderColor: '#222222',
+    color: '#ffd900',
   },
   drawerFooter: {
     alignItems: 'center',
@@ -72,7 +77,7 @@ const styles = StyleSheet.create({
     fontSize: 25,
   },
   logout: {
-    color: '#bb449d',
+    color: colors.secondary.main,
     fontWeight: '700',
     fontSize: 23,
     paddingVertical: 5,
