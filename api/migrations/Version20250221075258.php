@@ -21,7 +21,7 @@ final class Version20250221075258 extends AbstractMigration
     {
         // create table tbl_user
         $this->addSql(
-            'CREATE TABLE tbl_user (
+            'CREATE TABLE IF NOT EXISTS tbl_user (
                     id int NOT NULL AUTO_INCREMENT,
                     firstname varchar(20) NOT NULL,
                     lastname varchar(20) NOT NULL,
@@ -31,13 +31,6 @@ final class Version20250221075258 extends AbstractMigration
                     role_id int NOT NULL,
                 PRIMARY KEY (id)
             )'
-        );
-
-        // add constraint on tbl_user for unique mobile_no
-        $this->addSql(
-            'ALTER TABLE tbl_user
-                ADD CONSTRAINT mobile_no_UNIQUE
-                UNIQUE INDEX (mobile_no)'
         );
 
         // add constraint on tbl_user for unique email
@@ -62,10 +55,10 @@ final class Version20250221075258 extends AbstractMigration
             'INSERT INTO tbl_user
                     (firstname, lastname, mobile_no, email, password, role_id)
                 VALUES
-                    ("Admin", "System", "59293858", "admin@mailto.com", "$2y$15$jDxAAMcUVxtLRHbcE8nfyemxdwUoqp3YUd2CLXRrD5DeQgCFpFd9e", 1),
-                    ("Jerry", "Walker", "59293854", "organizer@mailto.com", 
+                    ("Admin", "System", "58283757", "admin@mailto.com", "$2y$15$jDxAAMcUVxtLRHbcE8nfyemxdwUoqp3YUd2CLXRrD5DeQgCFpFd9e", 1),
+                    ("Jerry", "Walker", "58283757", "organizer@mailto.com", 
                     "$2y$15$RvRqiaes.JooSPrev4Va5u6VqbUon8lY//Sk54tbLMTrQ9CgXNvKq", 2),
-                    ("Tom", "Little", "55254864", "member@mailto.com", 
+                    ("Tom", "Little", "58283757", "member@mailto.com", 
                     "$2y$15$Qih.SABsv0sDUib/uOqf5e9XolzcojecY80JDQXt26kvlC0y812ZC", 3)'
         );
     }

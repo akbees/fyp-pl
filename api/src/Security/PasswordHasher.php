@@ -16,13 +16,14 @@ class PasswordHasher implements PasswordHasherInterface
     private $options = ['cost' => 15];
 
     /**
-     * function to hash pleintext password
-     * @param string $plainPassword the password in pleintext
+     * function to hash plaintext password
+     * @param string $plainPassword the password in plaintext
      * @return string the hashed password
      */
     public function hash(string $plainPassword): string
     {
-        if ($this->isPasswordTooLong($plainPassword)) {
+        if ($this->isPasswordTooLong($plainPassword))
+        {
             throw new InvalidPasswordException();
         }
 
@@ -34,16 +35,17 @@ class PasswordHasher implements PasswordHasherInterface
 
     /**
      * function to verify the password
-     * if pleintext password match the hashed value
+     * if plaintext password match the hashed value
      * @param string $hashedPassword the hashed value
-     * @param string $plainPassword the password in pleintext
+     * @param string $plainPassword the password in plaintext
      * @return bool 
-     * return true if the pleintext match the hashed value
-     * return false if the pleintext does not match the hashed value
+     * return true if the plaintext match the hashed value
+     * return false if the plaintext does not match the hashed value
      */
     public function verify(string $hashedPassword, string $plainPassword): bool
     {
-        if ('' === $plainPassword || $this->isPasswordTooLong($plainPassword)) {
+        if ('' === $plainPassword || $this->isPasswordTooLong($plainPassword))
+        {
             return false;
         }
 

@@ -86,4 +86,16 @@ final class UserController extends AbstractController
             ($result['error']) ? 500 : 200
         );
     }
+
+    #[Route('/user/reset-password', methods: ['POST'], name: 'user_reset_password')]
+    public function resetPassword(Request $request): JsonResponse
+    {
+        $data = json_decode($request->getContent(), true);
+        $result = $this->userService->resetPassword($data["email"], $data["password"]);
+
+        return $this->json(
+            ['message' => $result['message']],
+            ($result['error']) ? 500 : 200
+        );
+    }
 }

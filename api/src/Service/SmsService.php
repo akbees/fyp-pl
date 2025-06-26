@@ -18,12 +18,10 @@ class SmsService
     }
 
     // send sms through infobip
-    function sendSMS(): array
+    function sendSMS(string $message, string $receiver): array
     {
         try
         {
-            $receiver = "";
-            $message = "new sms service is ready!";
             $dsn = new Dsn($_ENV['INFOBIP_DSN']);
             $transport = $this->transportFactory->create($dsn);
 
@@ -34,7 +32,7 @@ class SmsService
             $sentMessage = $transport->send($this->message);
 
             return [
-                'error' => true,
+                'error' => false,
                 'message' => 'Message sent successfully!',
                 'messageId' => $sentMessage->getMessageId()
             ];
