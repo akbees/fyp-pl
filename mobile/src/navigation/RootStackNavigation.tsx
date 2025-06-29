@@ -4,8 +4,8 @@ import LoginScreen from '../screen/Authentication/LoginScreen';
 import MemberRegisterScreen from '../screen/Authentication/MemberRegisterScreen';
 import OrganizerRegisterScreen from '../screen/Authentication/OrganizerRegisterScreen';
 import BottomTabNavigation from './BottomTabNavigation';
-import ResetPasswordScreen from '../screen/Authentication/ResetPasswordScreen';
 import {AuthContext} from '../service/AuthProvider';
+import ResetPasswordStackNavigation from './ResetPasswordStackNavigation';
 
 export type RootStackNavParamList = {
   MainBottomTab: undefined;
@@ -29,7 +29,7 @@ function RootStackNavigation() {
       {!isLoggedIn ? (
         <>
           <Stack.Screen name="Login" component={LoginScreen} />
-          <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
+          <Stack.Screen name="ResetPassword" component={ResetPasswordStackNavigation} />
           <Stack.Screen name="MemberRegister" component={MemberRegisterScreen} />
           <Stack.Screen name="OrganizerRegister" component={OrganizerRegisterScreen} />
         </>

@@ -6,6 +6,7 @@ use Symfony\Component\Notifier\Message\SmsMessage;
 use Symfony\Component\Notifier\Transport\Dsn;
 use Symfony\Component\Notifier\Bridge\Infobip\InfobipTransportFactory;
 use Psr\Log\LoggerInterface;
+use \Exception;
 
 class SmsService
 {
@@ -37,7 +38,7 @@ class SmsService
                 'messageId' => $sentMessage->getMessageId()
             ];
         }
-        catch (\Exception $error)
+        catch (Exception $error)
         {
             $this->logger->log(500, $error);
 

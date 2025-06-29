@@ -128,7 +128,7 @@ const LoginScreen = () => {
       <View style={formStyles.form}>
         {/* displaying login request error */}
         {formError.form.error ? (
-          <View style={[formStyles.row, formStyles.formErrorMessage]}>
+          <View style={[formStyles.row, formStyles.formMessage]}>
             <Text>{formError.form.message}</Text>
           </View>
         ) : null}
@@ -165,7 +165,7 @@ const LoginScreen = () => {
           <Button title="Login" color={'#754ccd'} onPress={event => submitInput(event)} />
         </View>
 
-        <View style={[formStyles.row, layoutStyles.boxHleft]}>
+        <View style={[formStyles.row, layoutStyles.row]}>
           <Pressable onPress={() => navigation.navigate('ResetPassword')}>
             <Text style={textStyles.link}>Forget Password?</Text>
           </Pressable>

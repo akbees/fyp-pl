@@ -6,7 +6,7 @@ import {useNavigation} from '@react-navigation/native';
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs';
 import {BottomTabNavParamList} from '../navigation/BottomTabNavigation';
 
-type UserDataType = {username: string; role: string};
+type UserDataType = {email: string; role: string};
 
 export type AuthContextType = {
   isLoggedIn: boolean;
@@ -18,7 +18,7 @@ export type AuthContextType = {
 
 const AuthContextDefault = {
   isLoggedIn: false,
-  userData: {username: '', role: ''},
+  userData: {email: '', role: ''},
   login: async (_credential: UserLoginCredential) => {
     Promise<any>;
   },
@@ -27,7 +27,7 @@ const AuthContextDefault = {
 };
 
 const userDataDefault = {
-  username: 'Guest',
+  email: 'Guest',
   role: 'ROLE_GUEST',
 };
 
@@ -92,7 +92,7 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
         const decode: any = jwtDecode(token);
 
         storeToken(token);
-        setUserData({username: decode.username, role: decode.roles[0]});
+        setUserData({email: decode.username, role: decode.roles[0]});
         setIsLoggedIn(true);
 
         return {status: 200, message: 'login successful', role: decode.roles[0]};
@@ -101,7 +101,8 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
       if (response.status === 401) {
         return {status: 401, message: response.data.code};
       }
-    } catch (error) {
+    } catch (error: any) {
+      console.log({...error});
       return {status: 500, message: 'Internal Server Error Occurred!'};
     }
   };

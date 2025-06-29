@@ -24,7 +24,7 @@ final class Version20250623220415 extends AbstractMigration
             "CREATE TABLE IF NOT EXISTS tbl_otp (
                     id INT NOT NULL AUTO_INCREMENT,
                     user_id INT NOT NULL,
-                    otp VARCHAR(20) NOT NULL,
+                    otp VARCHAR(70) NOT NULL,
                     created_at DATETIME NOT NULL,
                 PRIMARY KEY (`id`) 
             )"

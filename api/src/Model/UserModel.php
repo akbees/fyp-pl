@@ -17,9 +17,9 @@ class UserModel
 
     /**
      * fetch list of users
-     * @return array|int
-     * on sucess return array
-     * on failure return (int)0
+     * @return array
+     * on success return array
+     * on failure return empty array
      */
     public function getAll(): array
     {
@@ -27,9 +27,9 @@ class UserModel
         {
             $sql = "SELECT * FROM tbl_user";
             $stmt = $this->connection->prepare($sql);
-            $result = $stmt->executeQuery();
+            $result = $stmt->executeQuery()->fetchAllAssociative();
 
-            return $result->fetchAllAssociative();
+            return (is_array($result)) ? $result : [];
         }
         catch (Exception $error)
         {
@@ -42,9 +42,9 @@ class UserModel
     /**
      * fetch user by user id
      * @param int $id the id of the user to be fetch
-     * @return array|int
+     * @return array
      * on success return array
-     * on failure return (int)0
+     * on failure return empty array
      */
     public function getById(int $id): array
     {
@@ -53,9 +53,9 @@ class UserModel
             $sql = 'SELECT * FROM tbl_user WHERE id = :id';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue("id", $id);
-            $result = $stmt->executeQuery();
+            $result = $stmt->executeQuery()->fetchAssociative();
 
-            return $result->fetchAssociative();
+            return (is_array($result)) ? $result : [];
         }
         catch (Exception $error)
         {
@@ -68,11 +68,11 @@ class UserModel
     /**
      * fetch user by user email
      * @param string $email the email of the user to be fetch
-     * @return array|int
+     * @return array
      * on success return array
-     * on failure return (int)0
+     * on failure return empty array
      */
-    public function getByEmail(string $email): array | int
+    public function getByEmail(string $email): array
     {
         try
         {
@@ -83,9 +83,9 @@ class UserModel
                     WHERE u.email = :email';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue("email", $email);
-            $result = $stmt->executeQuery();
+            $result = $stmt->executeQuery()->fetchAssociative();
 
-            return $result->fetchAssociative();
+            return (is_array($result)) ? $result : [];
         }
         catch (Exception $error)
         {
@@ -105,7 +105,7 @@ class UserModel
         try
         {
             $sql = 'INSERT INTO tbl_user
-                    (fisrtname, lastname, mobile_no, email, password, role_id)
+                    (firstname, lastname, mobile_no, email, password, role_id)
                     VALUES 
                     (:firstname, :lastname, :mobileNo, :email, :password, :roleId)';
             $stmt = $this->connection->prepare($sql);

@@ -4,8 +4,8 @@ namespace App\Service;
 
 use App\Model\OTPModel;
 use Psr\Log\LoggerInterface;
-use App\Service\UserService;
 use DateTime;
+use \Exception;
 
 /**
  * service to connect with model and serve controller for handling request on user
@@ -13,8 +13,6 @@ use DateTime;
 class OTPService
 {
     public function __construct(
-        private UserService $userService,
-        private SmsService $SmsService,
         private OTPModel $OTPModel,
         private LoggerInterface $logger
     )
@@ -22,46 +20,99 @@ class OTPService
     }
 
     /**
-     * sent user otp
-     * generate otp
-     * @param string $email hold user email
-     * @return array
-     * return array key error return true on error
-     * return array key message define error
+     * generate random digit for OTP
+     * hash and store otp on db
+     * @param int $userId the id of the user
+     * @return string
+     * return one-time-password in plaintext format
      */
-    public function sentOTP(string $email): array
+    public function generateOTP(int $userId): string
     {
         try
         {
-            $otp = $this->generateOTP();
-            $msg = "Your verification code is: {$otp}";
-            $user = $this->userService->getUserByEmail($email);
-            $isOtpStored = $this->storeOTP($user["id"], $otp);
+            // generate 5 digit one-time-password
+            $otp = rand(10000, 99999);
 
-            if ($isOtpStored === 0)
+            // storing user otp on db
+            $isOtpStored = $this->OTPModel->add([
+                "userId" => $userId,
+                "otpCode" => password_hash($otp, PASSWORD_DEFAULT),
+            ]);
+
+            return $isOtpStored ? $otp : "";
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(500, $error);
+
+            return '';
+        }
+    }
+
+    /**
+     * check for otp validity
+     * @param string $userId hold the user id
+     * @param string $otp hold the submitted otp value
+     * @return array
+     * return array key error return bool
+     * return array key message define error 
+     */
+    public function validateOTP(string $userId, string $otp): array
+    {
+        try
+        {
+            $otpData = $this->OTPModel->getByUserId($userId);
+
+            if (empty($otpData))
             {
                 return [
                     'error' => true,
-                    'message' => 'Failed to sent OTP!'
+                    'message' => 'No OTP found for this account!'
                 ];
             }
 
-            $response = $this->SmsService->sendSMS($msg, $user["data"]["mobile_no"]);
+            // check if otp matched
+            $isOtpMatched = password_verify($otp, $otpData["otp"]);
 
-            if (!$response["error"])
+            if (!$isOtpMatched)
+            {
+                // OTP is invalid
+                return [
+                    'error' => true,
+                    'message' => 'Invalid OTP!'
+                ];
+            }
+
+            // timestamp when otp was stored in datetime format (GMT+4)
+            $otpCreatedAt = new DateTime(
+                $otpData["created_at"],
+                new \DateTimeZone('GMT+4')
+            );
+
+            // current timestamp in datetime format (GMT+4)
+            $now = new DateTime('now', new \DateTimeZone('GMT+4'));
+
+            // otp validity period set to 3 minutes
+            // PT3M = Period Time 3 Minutes
+            // https://www.php.net/manual/en/dateinterval.createfromdatestring.php
+            $expirationInterval = new \DateInterval('PT3M');
+            $expiryTime = $otpCreatedAt->add($expirationInterval);
+
+            // check if user has past expiry time
+            if ($now > $expiryTime)
             {
                 return [
-                    'error' => false,
-                    'message' => 'Verification code sent to user!'
+                    'error' => true,
+                    'message' => 'OTP has expired!',
                 ];
             }
 
             return [
-                'error' => true,
-                'message' => 'Failed to sent OTP!'
+                'error' => false,
+                'message' => 'OTP is valid!',
             ];
         }
-        catch (\Exception $error)
+        catch (Exception $error)
         {
             $this->logger->log(500, $error);
 
@@ -73,99 +124,23 @@ class OTPService
     }
 
     /**
-     * generate random digit for OTP
-     * @return string
-     * return one-time-password in plaintext format
+     * drop otp for user by email
+     * @param string $email hold the email of the user
+     * @return bool;
+     * return true on success
+     * return false on failure
      */
-    public function generateOTP(): string
-    {
-        // generate 5 digit one-time-password
-        return rand(10000, 99999);
-    }
-
-    /**
-     * hash and store otp on db
-     * @param int $userId hold the id of the user
-     * @param string $otp hold the otp value
-     * @return bool
-     * return true on successfully stored on db
-     * return false on failing to store on db
-     */
-    public function storeOTP(int $userId, string $otp): bool
-    {
-        return $this->OTPModel->add([
-            "userId" => $userId,
-            "otpCode" => password_hash($otp, PASSWORD_DEFAULT),
-        ]);
-    }
-
-    /**
-     * check for otp validity
-     * @param string $email hold the user email
-     * @param string $otp hold the submitted otp value
-     * @return array
-     */
-    public function checkOTP(string $email, string $otp): array
+    public function dropOTP(string $email): bool
     {
         try
         {
-            $user = $this->userService->getUserByEmail($email);
-            $result = $this->OTPModel->getByUserId($user["id"]);
-
-            $isOtpMatched = password_verify($otp, $result["otp"]);
-
-            $otpCreatedAt = new DateTime($result["createdAt"]);
-            $now = new DateTime();
-
-            // otp valid interval set to 2 min
-            // PT2M = Period Time 2 Minutes
-            $expirationInterval = new \DateInterval('PT2M');
-            // time when the otp expire
-            $expiryTime = $otpCreatedAt->add($expirationInterval);
-
-            // check if user has past expiry time
-            if ($now > $expiryTime)
-            {
-                // OTP is expired
-                return [
-                    'error' => false,
-                    'data' => [
-                        'message' => 'OTP is expired!',
-                        'isValid' => false
-                    ]
-                ];
-            }
-
-            if (!$isOtpMatched)
-            {
-                // OTP is invalid
-                return [
-                    'error' => false,
-                    'data' => [
-                        'message' => 'OTP is invalid!',
-                        'isValid' => false
-                    ]
-                ];
-            }
-
-            return [
-                'error' => false,
-                'data' => [
-                    'message' => 'OTP is valid!',
-                    'isValid' => true
-                ]
-            ];
+            return $this->OTPModel->dropOTP($email);
         }
-        catch (\Exception $error)
+        catch (Exception $error)
         {
             $this->logger->log(500, $error);
 
-            return [
-                'error' => true,
-                'data' => [
-                    'message' => 'Internal server error!'
-                ]
-            ];
+            return false;
         }
     }
 }

@@ -7,10 +7,13 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Service\OTPService;
+use App\Service\UserService;
 
 final class AuthController extends AbstractController
 {
-    public function __construct(private OTPService $otpService)
+    public function __construct(
+        private UserService $userService
+    )
     {
     }
 
@@ -19,7 +22,7 @@ final class AuthController extends AbstractController
     {
         $data = json_decode($request->getContent(), true);
 
-        $result = $this->otpService->sentOTP($data["email"]);
+        $result = $this->userService->sentOTP($data["email"]);
 
         return $this->json(
             ['message' => $result['message']],
@@ -32,10 +35,27 @@ final class AuthController extends AbstractController
     {
         $data = json_decode($request->getContent(), true);
 
-        $result = $this->otpService->checkOTP($data["email"], $data["otp"]);
+        $result = $this->userService->checkOTP($data["email"], $data["otp"]);
 
         return $this->json(
-            ['data' => $result['data']],
+            ['message' => $result['message']],
+            ($result['error']) ? 500 : 200
+        );
+    }
+
+    #[Route('/auth/reset_password', methods: ['POST'], name: 'user_reset_password')]
+    public function resetPassword(Request $request): JsonResponse
+    {
+        $data = json_decode($request->getContent(), true);
+
+        $result = $this->userService->resetPassword(
+            $data["password"],
+            $data["email"],
+            $data["otp"]
+        );
+
+        return $this->json(
+            ['message' => $result['message']],
             ($result['error']) ? 500 : 200
         );
     }

@@ -18,7 +18,7 @@ const CustomDrawerLayout = (props: any) => {
     <View style={styles.drawerContainer}>
       <View style={styles.drawerHeader}>
         <Text style={styles.headerText}>
-          <AntDesign name="user" size={30} color="#47288c" /> {userData.username}
+          <AntDesign name="user" size={30} color="#47288c" /> {userData.email}
         </Text>
       </View>
       <View style={styles.drawerContent}>

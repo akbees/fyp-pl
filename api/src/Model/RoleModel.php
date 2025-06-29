@@ -18,7 +18,7 @@ class RoleModel
     /**
      * fetch list of roles
      * @return array|int
-     * on sucess return array
+     * on success return array
      * on failure return (int)0
      */
     public function getAll(): array
@@ -27,9 +27,9 @@ class RoleModel
         {
             $sql = "SELECT * FROM tbl_role";
             $stmt = $this->connection->prepare($sql);
-            $result = $stmt->executeQuery();
+            $result = $stmt->executeQuery()->fetchAllAssociative();
 
-            return $result->fetchAllAssociative();
+            return (is_array($result)) ? $result : [];
         }
         catch (Exception $error)
         {
@@ -53,9 +53,9 @@ class RoleModel
             $sql = 'SELECT * FROM tbl_role WHERE id = :id';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue("id", $id);
-            $result = $stmt->executeQuery();
+            $result = $stmt->executeQuery()->fetchAssociative();
 
-            return $result->fetchAssociative();
+            return (is_array($result)) ? $result : [];
         }
         catch (Exception $error)
         {
