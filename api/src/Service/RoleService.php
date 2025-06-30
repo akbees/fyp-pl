@@ -4,6 +4,7 @@ namespace App\Service;
 
 use App\Model\RoleModel;
 use Psr\Log\LoggerInterface;
+use \Exception;
 
 /**
  * service to connect with model and serve controller for handling request on role
@@ -30,7 +31,7 @@ class RoleService
         {
             $result = $this->roleModel->getAll();
 
-            if (is_int($result) && $result === 0)
+            if (empty($result))
             {
                 return [
                     'error' => true,
@@ -44,7 +45,7 @@ class RoleService
                 'data' => $result
             ];
         }
-        catch (\Exception $error)
+        catch (Exception $error)
         {
             $this->logger->log(500, $error);
 
@@ -70,7 +71,7 @@ class RoleService
         {
             $result = $this->roleModel->getById($id);
 
-            if (is_int($result) && $result === 0)
+            if (empty($result))
             {
                 return [
                     'error' => true,
@@ -84,7 +85,7 @@ class RoleService
                 'data' => $result
             ];
         }
-        catch (\Exception $error)
+        catch (Exception $error)
         {
             $this->logger->log(500, $error);
 
@@ -122,7 +123,7 @@ class RoleService
                 'message' => 'Failed to add new role!'
             ];
         }
-        catch (\Exception $error)
+        catch (Exception $error)
         {
             $this->logger->log(500, $error);
 
@@ -160,7 +161,7 @@ class RoleService
                 'message' => 'Failed to update role data!'
             ];
         }
-        catch (\Exception $error)
+        catch (Exception $error)
         {
             $this->logger->log(500, $error);
 
@@ -197,7 +198,7 @@ class RoleService
                 'message' => 'Failed to remove role!'
             ];
         }
-        catch (\Exception $error)
+        catch (Exception $error)
         {
             $this->logger->log(500, $error);
 

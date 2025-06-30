@@ -35,7 +35,7 @@ class UserService
         {
             $result = $this->userModel->getAll();
 
-            if (is_int($result) && $result === 0)
+            if (empty($result))
             {
                 return [
                     'error' => true,
@@ -268,9 +268,9 @@ class UserService
     {
         try
         {
-            $user = $this->getUserByEmail($email);
+            $user = $this->userModel->getByEmail($email);
 
-            if (empty($user['data']))
+            if (empty($user))
             {
                 return [
                     'error' => true,
@@ -278,7 +278,7 @@ class UserService
                 ];
             }
 
-            $otp = $this->otpService->generateOTP($user['data']['id']);
+            $otp = $this->otpService->generateOTP($user['id']);
 
             if ($otp === '')
             {
@@ -289,7 +289,7 @@ class UserService
             }
 
             $msg = "Your verification code is: {$otp}";
-            $response = $this->SmsService->sendSMS($msg, $user["data"]["mobile_no"]);
+            $response = $this->SmsService->sendSMS($msg, $user["mobile_no"]);
 
             if (!$response["error"])
             {
@@ -327,10 +327,9 @@ class UserService
     {
         try
         {
-            $user = $this->getUserByEmail($email);
+            $user = $this->userModel->getByEmail($email);
 
-
-            if (empty($user['data']))
+            if (empty($user))
             {
                 return [
                     'error' => true,
@@ -338,7 +337,7 @@ class UserService
                 ];
             }
 
-            return $this->otpService->validateOTP($user['data']['id'], $otp);
+            return $this->otpService->validateOTP($user['id'], $otp);
         }
         catch (Exception $error)
         {
