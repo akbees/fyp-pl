@@ -1,15 +1,6 @@
 import React, {useContext, useState} from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  Image,
-  Button,
-  TextInput,
-  GestureResponderEvent,
-  Pressable,
-} from 'react-native';
-import {colorStyles, formStyles, layoutStyles, textStyles} from '../../../style';
+import {View, Text, StyleSheet, Image, Button, TextInput, Pressable} from 'react-native';
+import {colors, colorStyles, formStyles, layoutStyles, textStyles} from '../../../style';
 import * as YupFormValidator from 'yup';
 import {LoaderContext} from '../../../service/LoaderProvider';
 import UserService from '../../../service/UserService';
@@ -44,8 +35,7 @@ const FindAccountScreen = ({navigation}: any) => {
   };
 
   // handle form submit
-  const submitInput = async (event: GestureResponderEvent) => {
-    event.preventDefault();
+  const submitInput = async () => {
     setInputError('');
     setApiError('');
 
@@ -104,8 +94,8 @@ const FindAccountScreen = ({navigation}: any) => {
         <View style={formStyles.row}>
           <Button
             title="Find Account"
-            color={'#754ccd'}
-            onPress={event => submitInput(event)}
+            color={colors.primary.main}
+            onPress={() => submitInput()}
           />
         </View>
 

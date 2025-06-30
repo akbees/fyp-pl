@@ -1,7 +1,7 @@
 import axios from 'axios';
 import {API_BASE_URL} from '../env';
 
-// timeout in if no response in 30 seconds (in miliseconds: 30000)
+// timeout in if no response in 30 seconds (in milliseconds: 30000)
 const requestTimeout = 30000;
 export type UserLoginCredential = {
   username: string;

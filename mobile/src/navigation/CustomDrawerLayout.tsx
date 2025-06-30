@@ -18,7 +18,8 @@ const CustomDrawerLayout = (props: any) => {
     <View style={styles.drawerContainer}>
       <View style={styles.drawerHeader}>
         <Text style={styles.headerText}>
-          <AntDesign name="user" size={30} color="#47288c" /> {userData.email}
+          <AntDesign name="user" size={30} color={colors.primary.light} />{' '}
+          {userData.email !== '' ? userData.email : 'Guest'}
         </Text>
       </View>
       <View style={styles.drawerContent}>
@@ -32,7 +33,7 @@ const CustomDrawerLayout = (props: any) => {
             <Text style={styles.logout}>Logout</Text>
           </Pressable>
         ) : (
-          <Pressable onPress={() => rootNavigation.replace('Login')}>
+          <Pressable onPress={() => rootNavigation.navigate('Login')}>
             <Text style={styles.logout}>Login</Text>
           </Pressable>
         )}
@@ -54,7 +55,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.headerBg,
   },
   headerText: {
-    color: colors.primary.main,
+    color: colors.primary.light,
     fontSize: 23,
     fontWeight: 800,
   },

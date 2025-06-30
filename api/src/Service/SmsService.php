@@ -26,7 +26,8 @@ class SmsService
             $dsn = new Dsn($_ENV['INFOBIP_DSN']);
             $transport = $this->transportFactory->create($dsn);
 
-            $this->message->phone($receiver);
+            // set receiver mobile no with MU (230) code
+            $this->message->phone('230' . $receiver);
             $this->message->subject($message);
             $this->message->from($_ENV['INFOBIP_SENDER_NAME']);
 

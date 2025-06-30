@@ -1,21 +1,12 @@
 import {useNavigation} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import React, {useContext, useState} from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  Button,
-  TextInput,
-  Image,
-  GestureResponderEvent,
-  Pressable,
-} from 'react-native';
+import {View, Text, StyleSheet, Button, TextInput, Image, Pressable} from 'react-native';
 import {RootStackNavParamList} from '../../navigation/RootStackNavigation';
 import * as YupFormValidator from 'yup';
 import {AuthContext} from '../../service/AuthProvider';
 import {LoaderContext} from '../../service/LoaderProvider';
-import {colorStyles, formStyles, layoutStyles, textStyles} from '../../style';
+import {colors, colorStyles, formStyles, layoutStyles, textStyles} from '../../style';
 
 type LoginCredentialType = {username: string; password: string};
 
@@ -80,8 +71,7 @@ const LoginScreen = () => {
   };
 
   // handle login submit
-  const submitInput = async (event: GestureResponderEvent) => {
-    event.preventDefault();
+  const submitInput = async () => {
     clearFormError();
 
     // validating the form input
@@ -113,7 +103,7 @@ const LoginScreen = () => {
       switchLoader(false);
       setFormError(prev => ({
         ...prev,
-        form: {error: true, message: response.message},
+        form: {error: true, message: 'Internal server error occurred'},
       }));
     }
   };
@@ -128,7 +118,7 @@ const LoginScreen = () => {
       <View style={formStyles.form}>
         {/* displaying login request error */}
         {formError.form.error ? (
-          <View style={[formStyles.row, formStyles.formMessage]}>
+          <View style={[formStyles.row, formStyles.formMessage, colorStyles.errorBg]}>
             <Text>{formError.form.message}</Text>
           </View>
         ) : null}
@@ -162,7 +152,11 @@ const LoginScreen = () => {
         </View>
 
         <View style={formStyles.row}>
-          <Button title="Login" color={'#754ccd'} onPress={event => submitInput(event)} />
+          <Button
+            title="Login"
+            color={colors.primary.main}
+            onPress={() => submitInput()}
+          />
         </View>
 
         <View style={[formStyles.row, layoutStyles.row]}>

@@ -1,15 +1,6 @@
 import React, {useContext, useState} from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  Image,
-  Button,
-  TextInput,
-  GestureResponderEvent,
-  Pressable,
-} from 'react-native';
-import {colorStyles, formStyles, layoutStyles, textStyles} from '../../../style';
+import {View, Text, StyleSheet, Image, Button, TextInput, Pressable} from 'react-native';
+import {colors, colorStyles, formStyles, layoutStyles, textStyles} from '../../../style';
 import {LoaderContext} from '../../../service/LoaderProvider';
 import UserService from '../../../service/UserService';
 
@@ -18,15 +9,34 @@ const OtpAuthScreen = ({navigation, route}: any) => {
   const {switchLoader} = useContext(LoaderContext);
   const [otpValue, setOtpValue] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [otpMessage, setOtpMessage] = useState('Check your inbox for verification pin');
 
   // handle user input
   const inputHandler = (value: string) => {
     setOtpValue(_prev => value);
   };
 
+  // resend otp
+  const reSendOtp = async () => {
+    setErrorMessage('');
+    setOtpMessage('');
+
+    switchLoader(true);
+    try {
+      const response = await UserService.sentOTP({email: email});
+
+      if (response.status === 200) {
+        switchLoader(false);
+        setOtpMessage('Check your inbox for verification pin');
+      }
+    } catch (error: any) {
+      switchLoader(false);
+      setErrorMessage(error.response.data.message);
+    }
+  };
+
   // handle form submit
-  const submitInput = async (event: GestureResponderEvent) => {
-    event.preventDefault();
+  const submitInput = async () => {
     setErrorMessage('');
     switchLoader(true);
 
@@ -55,11 +65,13 @@ const OtpAuthScreen = ({navigation, route}: any) => {
         <Image style={styles.appLogo} source={require('../../../images/logo.png')} />
         <Text style={[textStyles.title, colorStyles.alternate]}>Validate OTP</Text>
 
-        <View style={formStyles.row}>
-          <Text style={[textStyles.text1, textStyles.textCenter, colorStyles.info]}>
-            Check your inbox for verification pin
-          </Text>
-        </View>
+        {otpMessage ? (
+          <View style={formStyles.row}>
+            <Text style={[textStyles.text1, textStyles.textCenter, colorStyles.info]}>
+              {otpMessage}
+            </Text>
+          </View>
+        ) : null}
       </View>
 
       <View style={formStyles.form}>
@@ -84,16 +96,16 @@ const OtpAuthScreen = ({navigation, route}: any) => {
         <View style={formStyles.row}>
           <Button
             title="verify otp"
-            color={'#754ccd'}
-            onPress={event => submitInput(event)}
+            color={colors.primary.main}
+            onPress={() => submitInput()}
           />
         </View>
 
         <View style={formStyles.row}>
           <Button
             title="resend otp"
-            color={'#754ccd'}
-            onPress={event => console.log(event)}
+            color={colors.primary.main}
+            onPress={() => reSendOtp()}
           />
         </View>
 

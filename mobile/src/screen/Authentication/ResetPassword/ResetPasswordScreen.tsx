@@ -1,6 +1,6 @@
 import React, {useContext, useState} from 'react';
 import {View, Text, StyleSheet, Image, Button, TextInput, Pressable} from 'react-native';
-import {colorStyles, formStyles, layoutStyles, textStyles} from '../../../style';
+import {colors, colorStyles, formStyles, layoutStyles, textStyles} from '../../../style';
 import * as YupFormValidator from 'yup';
 import {LoaderContext} from '../../../service/LoaderProvider';
 import UserService from '../../../service/UserService';
@@ -82,7 +82,7 @@ const ResetPasswordScreen = ({navigation, route}: any) => {
     setFormInput(prev => ({...prev, [key]: value}));
   };
 
-  // handle login submit
+  // handle form submit
   const submitInput = async () => {
     clearFormMessage();
 
@@ -181,7 +181,7 @@ const ResetPasswordScreen = ({navigation, route}: any) => {
           <View style={formStyles.row}>
             <Button
               title="Reset Password"
-              color={'#754ccd'}
+              color={colors.primary.main}
               onPress={() => submitInput()}
             />
           </View>
