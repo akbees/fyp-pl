@@ -11,62 +11,71 @@ class UserModel
     public function __construct(
         private Connection $connection,
         private LoggerInterface $logger
-    ) {}
+    )
+    {
+    }
 
     /**
      * fetch list of users
-     * @return array|int
-     * on sucess return array
-     * on failure return (int)0
+     * @return array
+     * on success return array
+     * on failure return empty array
      */
-    public function getAll(): array | int
+    public function getAll(): array
     {
-        try {
+        try
+        {
             $sql = "SELECT * FROM tbl_user";
             $stmt = $this->connection->prepare($sql);
-            $result = $stmt->executeQuery();
+            $result = $stmt->executeQuery()->fetchAllAssociative();
 
-            return $result->fetchAllAssociative();
-        } catch (Exception $error) {
+            return (is_array($result)) ? $result : [];
+        }
+        catch (Exception $error)
+        {
             $this->logger->log(500, $error);
 
-            return 0;
+            return [];
         }
     }
 
     /**
      * fetch user by user id
      * @param int $id the id of the user to be fetch
-     * @return array|int
+     * @return array
      * on success return array
-     * on failure return (int)0
+     * on failure return empty array
      */
-    public function getById(int $id): array | int
+    public function getById(int $id): array
     {
-        try {
+        try
+        {
             $sql = 'SELECT * FROM tbl_user WHERE id = :id';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue("id", $id);
-            $result = $stmt->executeQuery();
+            $result = $stmt->executeQuery()->fetchAssociative();
 
-            return $result->fetchAssociative();
-        } catch (Exception $error) {
+            return (is_array($result)) ? $result : [];
+        }
+        catch (Exception $error)
+        {
             $this->logger->log(500, $error);
 
-            return 0;
+            return [];
         }
     }
 
     /**
      * fetch user by user email
      * @param string $email the email of the user to be fetch
-     * @return array|int
+     * @return array
      * on success return array
-     * on failure return (int)0
+     * on failure return empty array
      */
-    public function getByEmail(string $email): array | int
+    public function getByEmail(string $email): array
     {
-        try {
+        try
+        {
             $sql = 'SELECT u.id, u.firstname, u.lastname, u.mobile_no, u.email, u.password, u.role_id, r.user_role, r.role_desc 
                     FROM tbl_user AS u
                         INNER JOIN tbl_role AS r 
@@ -74,13 +83,15 @@ class UserModel
                     WHERE u.email = :email';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue("email", $email);
-            $result = $stmt->executeQuery();
+            $result = $stmt->executeQuery()->fetchAssociative();
 
-            return $result->fetchAssociative();
-        } catch (Exception $error) {
+            return (is_array($result)) ? $result : [];
+        }
+        catch (Exception $error)
+        {
             $this->logger->log(500, $error);
 
-            return 0;
+            return [];
         }
     }
 
@@ -91,9 +102,10 @@ class UserModel
      */
     public function add(array $newUser): bool
     {
-        try {
+        try
+        {
             $sql = 'INSERT INTO tbl_user
-                    (fisrtname, lastname, mobile_no, email, password, role_id)
+                    (firstname, lastname, mobile_no, email, password, role_id)
                     VALUES 
                     (:firstname, :lastname, :mobileNo, :email, :password, :roleId)';
             $stmt = $this->connection->prepare($sql);
@@ -106,7 +118,9 @@ class UserModel
             $affectedRowsCount = $stmt->executeStatement();
 
             return ($affectedRowsCount > 0) ? true : false;
-        } catch (Exception $error) {
+        }
+        catch (Exception $error)
+        {
             $this->logger->log(500, $error);
 
             return false;
@@ -121,7 +135,8 @@ class UserModel
      */
     public function update(int $id, array $newData): bool
     {
-        try {
+        try
+        {
             $sql = 'UPDATE tbl_user SET 
                         firstname = :firstname, lastname = :lastname, mobile_no = :mobileNo, 
                         email = :email, password = :password, role_id = :roleId
@@ -137,7 +152,9 @@ class UserModel
             $affectedRowsCount = $stmt->executeStatement();
 
             return ($affectedRowsCount > 0) ? true : false;
-        } catch (Exception $error) {
+        }
+        catch (Exception $error)
+        {
             $this->logger->log(500, $error);
 
             return false;
@@ -151,14 +168,45 @@ class UserModel
      */
     public function remove(int $id): bool
     {
-        try {
+        try
+        {
             $sql = 'DELETE FROM tbl_user WHERE id = :id';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue('id', $id);
             $affectedRowsCount = $stmt->executeStatement();
 
             return ($affectedRowsCount > 0) ? true : false;
-        } catch (Exception $error) {
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(500, $error);
+
+            return false;
+        }
+    }
+
+    /**
+     * update user password
+     * @param string $email hold the email of the user
+     * @param string $password hold the new password
+     * @return bool true on success and false on failure
+     */
+    public function resetPassword(string $email, string $password): bool
+    {
+        try
+        {
+            $sql = 'UPDATE tbl_user SET 
+                        password = :password
+                    WHERE email = :email';
+            $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue('email', $email);
+            $stmt->bindValue('password', $password);
+            $affectedRowsCount = $stmt->executeStatement();
+
+            return ($affectedRowsCount > 0) ? true : false;
+        }
+        catch (Exception $error)
+        {
             $this->logger->log(500, $error);
 
             return false;

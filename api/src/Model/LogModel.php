@@ -25,6 +25,6 @@ class LogModel
         $stmt->bindValue('occurAt', $logData['occurAt']);
         $affectedRowsCount = $stmt->executeStatement();
 
-        return $affectedRowsCount;
+        return ($affectedRowsCount > 0) ? true : false;
     }
 }

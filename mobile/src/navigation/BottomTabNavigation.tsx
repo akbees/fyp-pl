@@ -17,20 +17,20 @@ export type BottomTabNavParamList = {
   MyEventScreens: undefined;
 };
 
-const bookmarkIcon = ({focused, color, size}: any) => {
-  return <FontAwesome name="bookmark" size={size} color={focused ? color : '#333333'} />;
+const bookmarkIcon = ({color, size}: any) => {
+  return <FontAwesome name="bookmark" size={size} color={color} />;
 };
 
-const listIcon = ({focused, color, size}: any) => {
-  return <FontAwesome name="list" size={size} color={focused ? color : '#333333'} />;
+const listIcon = ({color, size}: any) => {
+  return <FontAwesome name="list" size={size} color={color} />;
 };
 
-const homeIcon = ({focused, color, size}: any) => {
-  return <Ionicons name="home-outline" size={size} color={focused ? color : '#333333'} />;
+const homeIcon = ({color, size}: any) => {
+  return <Ionicons name="home-outline" size={size} color={color} />;
 };
 
-const userIcon = ({focused, color, size}: any) => {
-  return <AntDesign name="user" size={size} color={focused ? color : '#333333'} />;
+const userIcon = ({color, size}: any) => {
+  return <AntDesign name="user" size={size} color={color} />;
 };
 
 function BottomTabNavigation() {
@@ -49,7 +49,7 @@ function BottomTabNavigation() {
           fontWeight: 400,
         },
         tabBarActiveTintColor: colors.secondary.main,
-        tabBarInactiveTintColor: '#333333',
+        tabBarInactiveTintColor: colors.secondary.light,
         tabBarStyle: {backgroundColor: colors.headerBg},
         animation: 'none',
       }}>

@@ -6,7 +6,7 @@ import {useNavigation} from '@react-navigation/native';
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs';
 import {BottomTabNavParamList} from '../navigation/BottomTabNavigation';
 
-type UserDataType = {username: string; role: string};
+type UserDataType = {email: string; role: string};
 
 export type AuthContextType = {
   isLoggedIn: boolean;
@@ -18,7 +18,7 @@ export type AuthContextType = {
 
 const AuthContextDefault = {
   isLoggedIn: false,
-  userData: {username: '', role: ''},
+  userData: {email: '', role: ''},
   login: async (_credential: UserLoginCredential) => {
     Promise<any>;
   },
@@ -27,8 +27,8 @@ const AuthContextDefault = {
 };
 
 const userDataDefault = {
-  username: 'Guest',
-  role: 'ROLE_GUEST',
+  email: '',
+  role: '',
 };
 
 export const AuthContext = createContext<AuthContextType>(AuthContextDefault);
@@ -84,26 +84,22 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
 
   // call user service to make login request
   const login = async (credentials: UserLoginCredential) => {
-    try {
-      const response = await UserService.userLogin(credentials);
+    return await UserService.userLogin(credentials)
+      .then(response => {
+        if (response.status === 200) {
+          const token = response.data.token;
+          const decode: any = jwtDecode(token);
 
-      if (response.status === 200) {
-        const token = await response.data.token;
-        const decode: any = jwtDecode(token);
+          storeToken(token);
+          setUserData({email: decode.username, role: decode.roles[0]});
+          setIsLoggedIn(true);
 
-        storeToken(token);
-        setUserData({username: decode.username, role: decode.roles[0]});
-        setIsLoggedIn(true);
-
-        return {status: 200, message: 'login successful', role: decode.roles[0]};
-      }
-
-      if (response.status === 401) {
-        return {status: 401, message: response.data.code};
-      }
-    } catch (error) {
-      return {status: 500, message: 'Internal Server Error Occurred!'};
-    }
+          return response;
+        }
+      })
+      .catch(error => {
+        return error;
+      });
   };
 
   // clear user data and token from AsyncStorage
@@ -113,6 +109,7 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
     removeToken();
   };
 
+  // check if user has access by user role
   const hasAccess = (allowedRoles: Array<string>): boolean => {
     return isLoggedIn && allowedRoles.includes(userData.role);
   };

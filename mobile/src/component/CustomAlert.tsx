@@ -1,14 +1,34 @@
 import React from 'react';
 import {Modal, View, Text, StyleSheet, Pressable} from 'react-native';
+import {colorStyles} from '../style';
 
-type CustomAlertProps = {
+export type CustomAlertProps = {
   isVisible: boolean;
+  mode: 'success' | 'error' | 'warning' | 'info';
   title: string;
   message: string;
   closeAlert: () => void;
 };
 
-const CustomAlert = ({isVisible, title, message, closeAlert}: CustomAlertProps) => {
+const CustomAlert = ({isVisible, mode, title, message, closeAlert}: CustomAlertProps) => {
+  const modeColor = () => {
+    if (mode === 'info') {
+      return colorStyles.info;
+    }
+
+    if (mode === 'success') {
+      return colorStyles.success;
+    }
+
+    if (mode === 'warning') {
+      return colorStyles.warning;
+    }
+
+    if (mode === 'error') {
+      return colorStyles.error;
+    }
+  };
+
   return (
     <Modal
       animationType="fade"
@@ -22,14 +42,16 @@ const CustomAlert = ({isVisible, title, message, closeAlert}: CustomAlertProps) 
       <View style={styles.overlay}>
         <View style={styles.alertBox}>
           <View style={styles.header}>
-            <Text style={styles.title}>{title}</Text>
+            <Text style={[styles.title, modeColor()]}>{title}</Text>
           </View>
           <View style={styles.content}>
-            <Text style={styles.message}>{message}</Text>
+            <Text style={[styles.message, colorStyles.primary]}>{message}</Text>
           </View>
           <View style={styles.action}>
-            <Pressable style={styles.button} onPress={closeAlert}>
-              <Text style={styles.buttonText}>Close</Text>
+            <Pressable
+              style={[styles.button, colorStyles.secondaryBg]}
+              onPress={closeAlert}>
+              <Text style={colorStyles.alternate}>Close</Text>
             </Pressable>
           </View>
         </View>
@@ -46,11 +68,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   alertBox: {
-    width: 300,
-    backgroundColor: 'rgb(70, 70, 70)',
+    width: 350,
+    backgroundColor: 'rgb(50, 50, 50)',
     padding: 10,
     borderRadius: 10,
-    borderColor: 'rgb(255, 0, 0)',
+    borderColor: 'rgb(70, 70, 70)',
     borderWidth: 2,
   },
   header: {
@@ -65,24 +87,17 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 25,
     fontWeight: 'bold',
-    color: '#ffd900',
   },
   message: {
     fontSize: 18,
     marginTop: 10,
     marginBottom: 15,
-    color: 'rgb(220, 156, 254)',
   },
   button: {
     justifyContent: 'flex-end',
-    backgroundColor: '#007bff',
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 5,
-  },
-  buttonText: {
-    color: '#fff',
-    fontSize: 16,
   },
 });
 

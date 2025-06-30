@@ -152,11 +152,9 @@ export const formStyles = StyleSheet.create({
     fontSize: 15,
     paddingLeft: 10,
   },
-  formErrorMessage: {
+  formMessage: {
     alignItems: 'center',
-    color: 'red',
     fontSize: 18,
-    backgroundColor: 'red',
     borderRadius: 10,
     padding: 4,
   },

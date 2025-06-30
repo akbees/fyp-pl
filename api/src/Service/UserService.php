@@ -5,6 +5,7 @@ namespace App\Service;
 use App\Model\UserModel;
 use Psr\Log\LoggerInterface;
 use App\Security\PasswordHasher;
+use \Exception;
 
 /**
  * service to connect with model and serve controller for handling request on user
@@ -14,25 +15,32 @@ class UserService
     public function __construct(
         private UserModel $userModel,
         private LoggerInterface $logger,
-        private PasswordHasher $hasher
-    ) {}
+        private PasswordHasher $hasher,
+        private SmsService $SmsService,
+        private OTPService $otpService
+    )
+    {
+    }
 
     /**
      * get list of user
      * @return array 
-     * return array key error return true on error
+     * return array key error return bool
      * return array key message define error
      * return array key data return list of users
      */
     public function getAllUser(): array
     {
-        try {
+        try
+        {
             $result = $this->userModel->getAll();
 
-            if (is_int($result) && $result === 0) {
+            if (empty($result))
+            {
                 return [
                     'error' => true,
-                    'message' => 'Failed to fetch list of user!'
+                    'message' => 'Failed to fetch list of user!',
+                    'data' => []
                 ];
             }
 
@@ -40,12 +48,15 @@ class UserService
                 'error' => false,
                 'data' => $result
             ];
-        } catch (\Exception $error) {
+        }
+        catch (Exception $error)
+        {
             $this->logger->log(500, $error);
 
             return [
                 'error' => true,
-                'message' => 'Internal server error!'
+                'message' => 'Internal server error!',
+                'data' => []
             ];
         }
     }
@@ -54,19 +65,22 @@ class UserService
      * get user by id
      * @param int $id the id of the user to be fetch
      * @return array
-     * return array key error return true on error
+     * return array key error return bool
      * return array key message define error
      * return array key data return user data
      */
     public function getUserById(int $id): array
     {
-        try {
+        try
+        {
             $result = $this->userModel->getById($id);
 
-            if (is_int($result) && $result === 0) {
+            if (empty($result))
+            {
                 return [
                     'error' => true,
-                    'message' => 'Failed to fetch user data!'
+                    'message' => 'Failed to fetch user data!',
+                    'data' => []
                 ];
             }
 
@@ -74,12 +88,15 @@ class UserService
                 'error' => false,
                 'data' => $result
             ];
-        } catch (\Exception $error) {
+        }
+        catch (Exception $error)
+        {
             $this->logger->log(500, $error);
 
             return [
                 'error' => true,
-                'message' => 'Internal server error!'
+                'message' => 'Internal server error!',
+                'data' => []
             ];
         }
     }
@@ -88,32 +105,39 @@ class UserService
      * get user by email
      * @param string $email the email of the user to be fetch
      * @return array
-     * return array key error return true on error
+     * return array key error return bool
      * return array key message define error
      * return array key data return user data
      */
     public function getUserByEmail(string $email): array
     {
-        try {
+        try
+        {
             $result = $this->userModel->getByEmail($email);
 
-            if (is_int($result) && $result === 0) {
+            if (empty($result))
+            {
                 return [
                     'error' => true,
-                    'message' => 'Failed to fetch user data!'
+                    'message' => 'Failed to fetch user data!',
+                    'data' => []
                 ];
             }
 
             return [
                 'error' => false,
+                'message' => 'User found!',
                 'data' => $result
             ];
-        } catch (\Exception $error) {
+        }
+        catch (Exception $error)
+        {
             $this->logger->log(500, $error);
 
             return [
                 'error' => true,
-                'message' => 'Internal server error!'
+                'message' => 'Internal server error!',
+                'data' => []
             ];
         }
     }
@@ -122,18 +146,20 @@ class UserService
      * add new user
      * @param array $newUser hold the data of the new user
      * @return array
-     * return array key error return true on error
+     * return array key error return bool
      * return array key message define error
      */
     public function addNewUser(array $newUser): array
     {
-        try {
+        try
+        {
             $hashedPassword = $this->hasher->hash($newUser['password']);
             $newUser['hashPassword'] = $hashedPassword;
 
             $isSuccess = $this->userModel->add($newUser);
 
-            if ($isSuccess) {
+            if ($isSuccess)
+            {
                 return [
                     'error' => false,
                     'message' => 'New user added successfully!'
@@ -144,7 +170,9 @@ class UserService
                 'error' => true,
                 'message' => 'Failed to add new user!'
             ];
-        } catch (\Exception $error) {
+        }
+        catch (Exception $error)
+        {
             $this->logger->log(500, $error);
 
             return [
@@ -159,15 +187,17 @@ class UserService
      * @param int $id hold the id of the user
      * @param array $newData hold the new data of the user
      * @return array
-     * return array key error return true on error
+     * return array key error return bool
      * return array key message define error
      */
     public function updateUser(int $id, array $newData): array
     {
-        try {
+        try
+        {
             $isSuccess = $this->userModel->update($id, $newData);
 
-            if ($isSuccess) {
+            if ($isSuccess)
+            {
                 return [
                     'error' => false,
                     'message' => 'User data updated successfully!'
@@ -178,7 +208,9 @@ class UserService
                 'error' => true,
                 'message' => 'Failed to update user data!'
             ];
-        } catch (\Exception $error) {
+        }
+        catch (Exception $error)
+        {
             $this->logger->log(500, $error);
 
             return [
@@ -192,15 +224,17 @@ class UserService
      * drop user record by id
      * @param int $id hold the id of the user
      * @return array
-     * return array key error return true on error
+     * return array key error return bool
      * return array key message define error
      */
     public function removeUser(int $id): array
     {
-        try {
+        try
+        {
             $isSuccess = $this->userModel->remove($id);
 
-            if ($isSuccess) {
+            if ($isSuccess)
+            {
                 return [
                     'error' => false,
                     'message' => 'User removed successfully!'
@@ -211,7 +245,153 @@ class UserService
                 'error' => true,
                 'message' => 'Failed to remove user!'
             ];
-        } catch (\Exception $error) {
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(500, $error);
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+
+    /**
+     * sent otp to user
+     * @param string $email hold the email of the user
+     * @return array
+     * return array key error return bool
+     * return array key message define error
+     */
+    public function sentOTP(string $email): array
+    {
+        try
+        {
+            $user = $this->userModel->getByEmail($email);
+
+            if (empty($user))
+            {
+                return [
+                    'error' => true,
+                    'message' => 'User account not found!'
+                ];
+            }
+
+            $otp = $this->otpService->generateOTP($user['id']);
+
+            if ($otp === '')
+            {
+                return [
+                    'error' => true,
+                    'message' => 'failed to generate OTP!'
+                ];
+            }
+
+            $msg = "Your verification code is: {$otp}";
+            $response = $this->SmsService->sendSMS($msg, $user["mobile_no"]);
+
+            if (!$response["error"])
+            {
+                return [
+                    'error' => false,
+                    'message' => 'Verification code sent to user!'
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => 'Failed to sent OTP!'
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(500, $error);
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+
+    /**
+     * validate otp for user
+     * @param string $email hold the email of the user
+     * @param string $otp hold the otp to be validated
+     * @return array
+     * return array key error return bool
+     * return array key message define error
+     */
+    public function checkOTP(string $email, string $otp): array
+    {
+        try
+        {
+            $user = $this->userModel->getByEmail($email);
+
+            if (empty($user))
+            {
+                return [
+                    'error' => true,
+                    'message' => 'User account not found!'
+                ];
+            }
+
+            return $this->otpService->validateOTP($user['id'], $otp);
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(500, $error);
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+
+    /**
+     * reset user password
+     * @param string $newPassword hold the new password
+     * @param string $email hold user email
+     * @param string $otp hold the user otp
+     * @return array
+     * return array key error return bool
+     * return array key message define error
+     */
+    public function resetPassword(string $newPassword, string $email, string $otp): array
+    {
+        try
+        {
+            $validation = $this->checkOTP($email, $otp);
+
+            if ($validation['error'])
+            {
+                return $validation;
+            }
+
+            // update user password
+            $hashedPassword = $this->hasher->hash($newPassword);
+            $isReset = $this->userModel->resetPassword($email, $hashedPassword);
+
+            if ($isReset)
+            {
+                // clear user otp from db
+                $this->otpService->dropOTP($email);
+
+                return [
+                    'error' => false,
+                    'message' => 'Password Reset Successfully!'
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => 'Password Reset failed!'
+            ];
+        }
+        catch (Exception $error)
+        {
             $this->logger->log(500, $error);
 
             return [

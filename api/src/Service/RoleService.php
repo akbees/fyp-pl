@@ -4,6 +4,7 @@ namespace App\Service;
 
 use App\Model\RoleModel;
 use Psr\Log\LoggerInterface;
+use \Exception;
 
 /**
  * service to connect with model and serve controller for handling request on role
@@ -13,7 +14,9 @@ class RoleService
     public function __construct(
         private RoleModel $roleModel,
         private LoggerInterface $logger
-    ) {}
+    )
+    {
+    }
 
     /**
      * get list of role
@@ -24,13 +27,16 @@ class RoleService
      */
     public function getAllRole(): array
     {
-        try {
+        try
+        {
             $result = $this->roleModel->getAll();
 
-            if (is_int($result) && $result === 0) {
+            if (empty($result))
+            {
                 return [
                     'error' => true,
-                    'message' => 'Failed to fetch list of role!'
+                    'message' => 'Failed to fetch list of role!',
+                    'data' => []
                 ];
             }
 
@@ -38,12 +44,15 @@ class RoleService
                 'error' => false,
                 'data' => $result
             ];
-        } catch (\Exception $error) {
+        }
+        catch (Exception $error)
+        {
             $this->logger->log(500, $error);
 
             return [
                 'error' => true,
-                'message' => 'Internal server error!'
+                'message' => 'Internal server error!',
+                'data' => []
             ];
         }
     }
@@ -58,13 +67,16 @@ class RoleService
      */
     public function getRoleById(int $id): array
     {
-        try {
+        try
+        {
             $result = $this->roleModel->getById($id);
 
-            if (is_int($result) && $result === 0) {
+            if (empty($result))
+            {
                 return [
                     'error' => true,
-                    'message' => 'Failed to fetch role data!'
+                    'message' => 'Failed to fetch role data!',
+                    'data' => []
                 ];
             }
 
@@ -72,12 +84,15 @@ class RoleService
                 'error' => false,
                 'data' => $result
             ];
-        } catch (\Exception $error) {
+        }
+        catch (Exception $error)
+        {
             $this->logger->log(500, $error);
 
             return [
                 'error' => true,
-                'message' => 'Internal server error!'
+                'message' => 'Internal server error!',
+                'data' => []
             ];
         }
     }
@@ -91,10 +106,12 @@ class RoleService
      */
     public function addNewRole(array $newRole): array
     {
-        try {
+        try
+        {
             $isSuccess = $this->roleModel->add($newRole);
 
-            if ($isSuccess) {
+            if ($isSuccess)
+            {
                 return [
                     'error' => false,
                     'message' => 'New role added successfully!'
@@ -105,7 +122,9 @@ class RoleService
                 'error' => true,
                 'message' => 'Failed to add new role!'
             ];
-        } catch (\Exception $error) {
+        }
+        catch (Exception $error)
+        {
             $this->logger->log(500, $error);
 
             return [
@@ -125,10 +144,12 @@ class RoleService
      */
     public function updateRole(int $id, array $newData): array
     {
-        try {
+        try
+        {
             $isSuccess = $this->roleModel->update($id, $newData);
 
-            if ($isSuccess) {
+            if ($isSuccess)
+            {
                 return [
                     'error' => false,
                     'message' => 'Role data updated successfully!'
@@ -139,7 +160,9 @@ class RoleService
                 'error' => true,
                 'message' => 'Failed to update role data!'
             ];
-        } catch (\Exception $error) {
+        }
+        catch (Exception $error)
+        {
             $this->logger->log(500, $error);
 
             return [
@@ -158,10 +181,12 @@ class RoleService
      */
     public function removeRole(int $id): array
     {
-        try {
+        try
+        {
             $isSuccess = $this->roleModel->remove($id);
 
-            if ($isSuccess) {
+            if ($isSuccess)
+            {
                 return [
                     'error' => false,
                     'message' => 'Role removed successfully!'
@@ -172,7 +197,9 @@ class RoleService
                 'error' => true,
                 'message' => 'Failed to remove role!'
             ];
-        } catch (\Exception $error) {
+        }
+        catch (Exception $error)
+        {
             $this->logger->log(500, $error);
 
             return [

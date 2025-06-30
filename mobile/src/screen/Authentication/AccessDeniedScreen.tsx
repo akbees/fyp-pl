@@ -3,7 +3,7 @@ import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import React from 'react';
 import {View, Text, StyleSheet, Button} from 'react-native';
 import {RootStackNavParamList} from '../../navigation/RootStackNavigation';
-import {colorStyles, layoutStyles, textStyles} from '../../style';
+import {colors, colorStyles, layoutStyles, textStyles} from '../../style';
 
 const AccessDeniedScreen = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackNavParamList>>();
@@ -27,7 +27,7 @@ const AccessDeniedScreen = () => {
       <View style={styles.rowTopPadding}>
         <Button
           title="Login"
-          color={'#754ccd'}
+          color={colors.primary.main}
           onPress={() => navigation.navigate('Login')}
         />
       </View>
