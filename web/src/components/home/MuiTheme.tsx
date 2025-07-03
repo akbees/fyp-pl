@@ -1,24 +1,23 @@
-import Button from "@mui/material/Button";
-import Typography from "@mui/material/Typography";
-import { Card, Box, Stack, Divider, Chip, Container } from "@mui/material";
-import { useContext } from "react";
-import { LoaderContext } from "../../service/LoaderProvider";
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import {Card, Box, Stack, Divider, Chip, Container} from '@mui/material';
+import {useContext} from 'react';
+import {LoaderContext} from '../../service/LoaderProvider';
 
 const MuiTheme = () => {
-  const { switchLoader } = useContext(LoaderContext);
+  const {switchLoader} = useContext(LoaderContext);
   return (
     <>
       <Container>
         <Typography variant="h3">Theme Page</Typography>
 
-        <Stack direction="row" spacing={1} sx={{ justifyContent: "center" }}>
+        <Stack direction="row" spacing={1} sx={{justifyContent: 'center'}}>
           <Button
             variant="contained"
             color="info"
             onClick={() => {
               switchLoader(true);
-            }}
-          >
+            }}>
             show loader
           </Button>
 
@@ -27,30 +26,21 @@ const MuiTheme = () => {
             color="info"
             onClick={() => {
               switchLoader(false);
-            }}
-          >
+            }}>
             hide loader
           </Button>
         </Stack>
 
-        <Stack
-          direction="row"
-          spacing={1}
-          sx={{ mt: 4, justifyContent: "center" }}
-        >
-          <Typography sx={{ boxShadow: "0px 1px 10px 0px rgb(220, 156, 254)" }}>
+        <Stack direction="row" spacing={1} sx={{mt: 4, justifyContent: 'center'}}>
+          <Typography sx={{boxShadow: '0px 1px 10px 0px rgb(220, 156, 254)'}}>
             Shadow 4 [rgb(220, 156, 254)]
           </Typography>
-          <Typography sx={{ boxShadow: "0px 1px 10px 0px rgb(180, 180, 180)" }}>
+          <Typography sx={{boxShadow: '0px 1px 10px 0px rgb(180, 180, 180)'}}>
             shadow 4 [rgb(180, 180, 180)]
           </Typography>
         </Stack>
 
-        <Stack
-          direction="row"
-          spacing={1}
-          sx={{ mt: 4, justifyContent: "center" }}
-        >
+        <Stack direction="row" spacing={1} sx={{mt: 4, justifyContent: 'center'}}>
           <Button variant="text" color="primary">
             primary
           </Button>
@@ -76,11 +66,7 @@ const MuiTheme = () => {
             Disabled
           </Button>
         </Stack>
-        <Stack
-          direction="row"
-          spacing={1}
-          sx={{ mt: 4, justifyContent: "center" }}
-        >
+        <Stack direction="row" spacing={1} sx={{mt: 4, justifyContent: 'center'}}>
           <Button variant="contained" color="primary">
             primary
           </Button>
@@ -106,11 +92,7 @@ const MuiTheme = () => {
             Disabled
           </Button>
         </Stack>
-        <Stack
-          direction="row"
-          spacing={1}
-          sx={{ mt: 4, justifyContent: "center" }}
-        >
+        <Stack direction="row" spacing={1} sx={{mt: 4, justifyContent: 'center'}}>
           <Button variant="outlined" color="primary">
             primary
           </Button>
@@ -155,23 +137,21 @@ const MuiTheme = () => {
 
           <Box>
             <Typography variant="body1">
-              BODY 1: Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-              Suscipit repudiandae laborum libero laboriosam, beatae explicabo
-              odit et earum ipsa eius in atque illum, obcaecati nobis
-              accusantium error voluptas fugit eos. Quisquam non cumque placeat
-              culpa optio doloremque, consectetur a provident cum debitis autem,
-              iure, repudiandae eos nisi in. Earum facere blanditiis atque
-              pariatur nisi ut quam et eaque, in ipsum?
+              BODY 1: Lorem, ipsum dolor sit amet consectetur adipisicing elit. Suscipit
+              repudiandae laborum libero laboriosam, beatae explicabo odit et earum ipsa
+              eius in atque illum, obcaecati nobis accusantium error voluptas fugit eos.
+              Quisquam non cumque placeat culpa optio doloremque, consectetur a provident
+              cum debitis autem, iure, repudiandae eos nisi in. Earum facere blanditiis
+              atque pariatur nisi ut quam et eaque, in ipsum?
             </Typography>
             <br />
             <Typography variant="body2">
-              BODY 2: Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-              Suscipit repudiandae laborum libero laboriosam, beatae explicabo
-              odit et earum ipsa eius in atque illum, obcaecati nobis
-              accusantium error voluptas fugit eos. Quisquam non cumque placeat
-              culpa optio doloremque, consectetur a provident cum debitis autem,
-              iure, repudiandae eos nisi in. Earum facere blanditiis atque
-              pariatur nisi ut quam et eaque, in ipsum?
+              BODY 2: Lorem, ipsum dolor sit amet consectetur adipisicing elit. Suscipit
+              repudiandae laborum libero laboriosam, beatae explicabo odit et earum ipsa
+              eius in atque illum, obcaecati nobis accusantium error voluptas fugit eos.
+              Quisquam non cumque placeat culpa optio doloremque, consectetur a provident
+              cum debitis autem, iure, repudiandae eos nisi in. Earum facere blanditiis
+              atque pariatur nisi ut quam et eaque, in ipsum?
             </Typography>
           </Box>
         </Stack>
@@ -181,22 +161,20 @@ const MuiTheme = () => {
 
       <Container maxWidth="xl">
         <Stack
-          direction={{ sm: "column", lg: "row" }}
-          spacing={{ xs: 2, lg: 4 }}
+          direction={{sm: 'column', lg: 'row'}}
+          spacing={{xs: 2, lg: 4}}
           sx={{
-            justifyContent: "space-evenly",
-            alignItems: "center",
-          }}
-        >
-          <Card variant="elevation" elevation={4} sx={{ maxWidth: 360 }}>
-            <Box sx={{ p: 2 }}>
+            justifyContent: 'space-evenly',
+            alignItems: 'center',
+          }}>
+          <Card variant="elevation" elevation={4} sx={{maxWidth: 360}}>
+            <Box sx={{p: 2}}>
               <Stack
                 direction="row"
                 sx={{
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
-              >
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                }}>
                 <Typography gutterBottom variant="h5" component="div">
                   Toothbrush
                 </Typography>
@@ -205,12 +183,12 @@ const MuiTheme = () => {
                 </Typography>
               </Stack>
               <Typography variant="body2">
-                Pinstriped cornflower blue cotton blouse takes you on a walk to
-                the park or just down the hall.
+                Pinstriped cornflower blue cotton blouse takes you on a walk to the park
+                or just down the hall.
               </Typography>
             </Box>
             <Divider />
-            <Box sx={{ p: 2 }}>
+            <Box sx={{p: 2}}>
               <Typography gutterBottom variant="body2">
                 Select type
               </Typography>
@@ -221,15 +199,14 @@ const MuiTheme = () => {
               </Stack>
             </Box>
           </Card>
-          <Card variant="elevation" elevation={4} sx={{ maxWidth: 360 }}>
-            <Box sx={{ p: 2 }}>
+          <Card variant="elevation" elevation={4} sx={{maxWidth: 360}}>
+            <Box sx={{p: 2}}>
               <Stack
                 direction="row"
                 sx={{
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
-              >
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                }}>
                 <Typography gutterBottom variant="h5" component="div">
                   Toothbrush
                 </Typography>
@@ -238,12 +215,12 @@ const MuiTheme = () => {
                 </Typography>
               </Stack>
               <Typography variant="body2">
-                Pinstriped cornflower blue cotton blouse takes you on a walk to
-                the park or just down the hall.
+                Pinstriped cornflower blue cotton blouse takes you on a walk to the park
+                or just down the hall.
               </Typography>
             </Box>
             <Divider />
-            <Box sx={{ p: 2 }}>
+            <Box sx={{p: 2}}>
               <Typography gutterBottom variant="body2">
                 Select type
               </Typography>
@@ -254,15 +231,14 @@ const MuiTheme = () => {
               </Stack>
             </Box>
           </Card>
-          <Card variant="elevation" elevation={4} sx={{ maxWidth: 360 }}>
-            <Box sx={{ p: 2 }}>
+          <Card variant="elevation" elevation={4} sx={{maxWidth: 360}}>
+            <Box sx={{p: 2}}>
               <Stack
                 direction="row"
                 sx={{
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
-              >
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                }}>
                 <Typography gutterBottom variant="h5" component="div">
                   Toothbrush
                 </Typography>
@@ -271,12 +247,12 @@ const MuiTheme = () => {
                 </Typography>
               </Stack>
               <Typography variant="body2">
-                Pinstriped cornflower blue cotton blouse takes you on a walk to
-                the park or just down the hall.
+                Pinstriped cornflower blue cotton blouse takes you on a walk to the park
+                or just down the hall.
               </Typography>
             </Box>
             <Divider />
-            <Box sx={{ p: 2 }}>
+            <Box sx={{p: 2}}>
               <Typography gutterBottom variant="body2">
                 Select type
               </Typography>

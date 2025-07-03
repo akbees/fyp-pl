@@ -18,6 +18,9 @@ cd web
 npm install
 npm run dev
 
+#### dev code formatting
+npm run format
+
 ## React Native App
 ### Run react native app:
 cd mobile

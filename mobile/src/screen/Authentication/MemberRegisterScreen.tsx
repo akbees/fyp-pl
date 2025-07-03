@@ -5,7 +5,11 @@ const MemberRegisterScreen = ({navigation}: any) => {
   return (
     <View style={styles.container}>
       <Text style={styles.text}>Member Register Screen</Text>
-      <Button title="Home" color={'#cd90ee'} onPress={() => navigation.replace('MainBottomTab')} />
+      <Button
+        title="Home"
+        color={'#cd90ee'}
+        onPress={() => navigation.replace('MainBottomTab')}
+      />
     </View>
   );
 };

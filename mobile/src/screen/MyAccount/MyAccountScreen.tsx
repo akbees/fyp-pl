@@ -8,7 +8,11 @@ const MyAccountScreen = ({navigation}: any) => {
       <Text style={styles.text}>Card Details</Text>
       <Text style={styles.text}>Change Password</Text>
       <Text style={styles.text}>Request Account Removal</Text>
-      <Button title="Login" color={'#cd90ee'} onPress={() => navigation.navigate('Login')} />
+      <Button
+        title="Login"
+        color={'#cd90ee'}
+        onPress={() => navigation.navigate('Login')}
+      />
     </View>
   );
 };

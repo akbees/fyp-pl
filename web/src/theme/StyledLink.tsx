@@ -1,71 +1,71 @@
-import { MenuItem } from "@mui/material";
-import { styled } from "@mui/material/styles";
-import { NavLink } from "react-router";
+import {MenuItem} from '@mui/material';
+import {styled} from '@mui/material/styles';
+import {NavLink} from 'react-router';
 
-export const StyledLinkMenu = styled(MenuItem)(({ theme }) => ({
-  textDecoration: "none",
-  textTransform: "capitalize",
+export const StyledLinkMenu = styled(MenuItem)(({theme}) => ({
+  textDecoration: 'none',
+  textTransform: 'capitalize',
   color: theme.palette.secondary.light,
-  fontWeight: "400",
-  fontSize: "0.7rem",
-  transition: "color 0.3s",
-  "&:hover": {
+  fontWeight: '400',
+  fontSize: '0.7rem',
+  transition: 'color 0.3s',
+  '&:hover': {
     color: theme.palette.secondary.light,
-    fontWeight: "400",
-    fontSize: "0.7rem",
-    textDecoration: "none",
+    fontWeight: '400',
+    fontSize: '0.7rem',
+    textDecoration: 'none',
   },
 }));
 
-export const StyledLinkIcon = styled(NavLink)(({ theme }) => ({
+export const StyledLinkIcon = styled(NavLink)(({theme}) => ({
   color: theme.palette.primary.light,
-  transition: "color 0.3s",
-  "&:hover": {
+  transition: 'color 0.3s',
+  '&:hover': {
     color: theme.palette.secondary.light,
   },
 }));
 
-export const StyledLinkNav = styled(NavLink)(({ theme }) => ({
-  textDecoration: "none",
-  textTransform: "capitalize",
+export const StyledLinkNav = styled(NavLink)(({theme}) => ({
+  textDecoration: 'none',
+  textTransform: 'capitalize',
   color: theme.palette.secondary.light,
-  fontWeight: "500",
-  fontSize: "0.9rem",
-  transition: "color 0.3s",
+  fontWeight: '500',
+  fontSize: '0.9rem',
+  transition: 'color 0.3s',
 
-  "&.active": {
+  '&.active': {
     color: theme.palette.secondary.dark,
-    fontWeight: "500",
-    fontSize: "0.9rem",
-    textDecoration: "none",
+    fontWeight: '500',
+    fontSize: '0.9rem',
+    textDecoration: 'none',
   },
-  "&:hover": {
+  '&:hover': {
     color: theme.palette.secondary.dark,
-    fontWeight: "500",
-    fontSize: "0.9rem",
-    textDecoration: "none",
+    fontWeight: '500',
+    fontSize: '0.9rem',
+    textDecoration: 'none',
   },
 }));
 
-const StyledLink = styled(NavLink)(({ theme }) => ({
-  textDecoration: "none",
-  textTransform: "capitalize",
+const StyledLink = styled(NavLink)(({theme}) => ({
+  textDecoration: 'none',
+  textTransform: 'capitalize',
   color: theme.palette.secondary.main,
-  fontWeight: "500",
-  fontSize: "0.7rem",
-  transition: "color 0.3s",
+  fontWeight: '500',
+  fontSize: '0.7rem',
+  transition: 'color 0.3s',
 
-  "&.active": {
+  '&.active': {
     color: theme.palette.secondary.dark,
-    fontWeight: "500",
-    fontSize: "0.7rem",
-    textDecoration: "none",
+    fontWeight: '500',
+    fontSize: '0.7rem',
+    textDecoration: 'none',
   },
-  "&:hover": {
+  '&:hover': {
     color: theme.palette.secondary.light,
-    fontWeight: "500",
-    fontSize: "0.7rem",
-    textDecoration: "none",
+    fontWeight: '500',
+    fontSize: '0.7rem',
+    textDecoration: 'none',
   },
 }));
 
