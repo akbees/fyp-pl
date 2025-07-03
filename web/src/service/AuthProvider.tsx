@@ -1,69 +1,65 @@
-import { createContext, FC, PropsWithChildren, useEffect, useState } from "react";
-import UserService, { UserLoginCredential } from "./UserService";
-import { jwtDecode } from "jwt-decode";
+import {createContext, FC, PropsWithChildren, useEffect, useState} from 'react';
+import UserService, {UserLoginCredential} from './UserService';
+import {jwtDecode} from 'jwt-decode';
 
-type UserDataType = { username: string; role: string };
+type UserDataType = {username: string; role: string};
 
 export type AuthContextType = {
   isLoggedIn: boolean;
   userData: UserDataType;
-  login: (credential: UserLoginCredential) => Promise<any>;
+  login: (credential: UserLoginCredential) => Promise<unknown>;
   clearUserData: () => void;
 };
 
 const AuthContextDefault = {
   isLoggedIn: false,
-  userData: { username: "", role: "" },
+  userData: {username: '', role: ''},
   login: async (_credential: UserLoginCredential) => {
-    Promise<any>;
+    return Promise<unknown>;
   },
   clearUserData: () => {},
 };
 
 export const AuthContext = createContext<AuthContextType>(AuthContextDefault);
 
-const AuthProvider: FC<PropsWithChildren> = ({ children }: PropsWithChildren) => {
+const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
-  const [userData, setUserData] = useState<UserDataType>({ username: "", role: "" });
+  const [userData, setUserData] = useState<UserDataType>({username: '', role: ''});
 
   useEffect(() => {
-    const token = localStorage.getItem("jwt_token");
+    const token = localStorage.getItem('jwt_token');
     if (token != null) {
-      const decode: any = jwtDecode(token);
+      const decode: {username: string; roles: string[]} = jwtDecode(token);
 
       setIsLoggedIn(true);
-      setUserData({ username: decode.username, role: decode.roles[0] });
+      setUserData({username: decode.username, role: decode.roles[0]});
     }
   }, []);
 
-  const login = async (credentials: UserLoginCredential) => {
-    try {
-      const response = await UserService.userLogin(credentials);
+  const login = async (credentials: UserLoginCredential): Promise<any> => {
+    return await UserService.userLogin(credentials)
+      .then((response: any) => {
+        if (response.status === 200) {
+          const token = response.data.token;
+          localStorage.setItem('jwt_token', token);
+          const decode: {username: string; roles: string[]} = jwtDecode(token);
 
-      if (response.status === 200) {
-        const token = await response.data.token;
-        localStorage.setItem("jwt_token", token);
-        const decode: any = jwtDecode(token);
+          setIsLoggedIn(true);
+          setUserData({username: decode.username, role: decode.roles[0]});
 
-        setIsLoggedIn(true);
-        setUserData({ username: decode.username, role: decode.roles[0] });
-
-        return { status: 200, message: "login successful", role: decode.roles[0] };
-      }
-    } catch (error: any) {
-      if (error.status === 401) {
-        return { status: error.status, message: error.response.data.message };
-      }
-
-      return { status: 500, message: "Internal Server Error Occurred" };
-    }
+          return response;
+        }
+      })
+      .catch(error => {
+        return error;
+      });
   };
 
   // clear user data and token from localstorage
   const clearUserData = (): void => {
-    localStorage.removeItem("jwt_token");
+    localStorage.removeItem('jwt_token');
     setIsLoggedIn(false);
-    setUserData({ username: "", role: "" });
+    setUserData({username: '', role: ''});
   };
 
   const AuthContextValue: AuthContextType = {

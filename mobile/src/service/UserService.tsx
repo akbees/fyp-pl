@@ -1,7 +1,8 @@
 import axios from 'axios';
+import {API_BASE_URL} from '../env';
 
-const apiEndPoint = 'http://<ip address>:8000';
-
+// timeout in if no response in 30 seconds (in milliseconds: 30000)
+const requestTimeout = 30000;
 export type UserLoginCredential = {
   username: string;
   password: string;
@@ -18,27 +19,55 @@ export interface User {
 
 const UserService = {
   userLogin: async (credential: UserLoginCredential): Promise<any> => {
-    return await axios.post(apiEndPoint + '/login_check', credential);
+    return await axios.post(API_BASE_URL + '/login_check', credential, {
+      timeout: requestTimeout,
+    });
+  },
+
+  sentOTP: async (data: {email: string}): Promise<any> => {
+    return await axios.post(API_BASE_URL + '/auth/otp', data, {timeout: requestTimeout});
+  },
+
+  checkOTP: async (data: {email: string; otp: string}): Promise<any> => {
+    return await axios.post(API_BASE_URL + '/auth/otp/verify', data, {
+      timeout: requestTimeout,
+    });
+  },
+
+  resetPassword: async (data: object): Promise<any> => {
+    return await axios.post(API_BASE_URL + '/auth/reset_password', data, {
+      timeout: requestTimeout,
+    });
   },
 
   getAllUsers: async (): Promise<User[]> => {
-    return await axios.get(apiEndPoint);
+    return await axios.get(API_BASE_URL + '/user', {
+      timeout: requestTimeout,
+    });
   },
 
   getUserById: async (id: number): Promise<User> => {
-    return await axios.get(`${apiEndPoint}/${id}`);
+    return await axios.get(API_BASE_URL + '/user/' + id, {
+      timeout: requestTimeout,
+    });
   },
 
-  createUser: async (userData: Omit<User, 'id'>): Promise<User> => {
-    return await axios.post(apiEndPoint, userData);
+  createUser: async (userData: object): Promise<User> => {
+    return await axios.post(API_BASE_URL + '/user/register', userData, {
+      timeout: requestTimeout,
+    });
   },
 
-  updateUser: async (id: number, updatedData: Partial<User>): Promise<User> => {
-    return await axios.put(`${apiEndPoint}/${id}`, updatedData);
+  updateUser: async (id: number, updatedData: object): Promise<User> => {
+    return await axios.put(API_BASE_URL + '/user/' + id + '/edit', updatedData, {
+      timeout: requestTimeout,
+    });
   },
 
   deleteUser: async (id: number): Promise<any> => {
-    return await axios.delete(`${apiEndPoint}/${id}`);
+    return await axios.delete(API_BASE_URL + '/user/' + id, {
+      timeout: requestTimeout,
+    });
   },
 };
 

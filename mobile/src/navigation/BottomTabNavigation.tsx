@@ -1,22 +1,36 @@
 import React, {useContext} from 'react';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import MyBookingScreen from '../screen/MyBooking/ListMyBookingScreen';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome6';
 import AccountDrawerNavigator from './AccountDrawerNavigator';
 import MainDrawerNavigator from './MainDrawerNavigator';
-import MyEventStackNavigation, {MyEventStackNavParamList} from './MyEventStackNavigation';
-import {useNavigation} from '@react-navigation/native';
-import {NativeStackNavigationProp} from '@react-navigation/native-stack';
+import MyEventStackNavigation from './MyEventStackNavigation';
 import MyBookingStackNavigation from './MyBookingStackNavigation';
 import {AuthContext} from '../service/AuthProvider';
+import {colors} from '../style';
 
 export type BottomTabNavParamList = {
   Main: undefined;
   Account: undefined;
   MyBooking: undefined;
   MyEventScreens: undefined;
+};
+
+const bookmarkIcon = ({color, size}: any) => {
+  return <FontAwesome name="bookmark" size={size} color={color} />;
+};
+
+const listIcon = ({color, size}: any) => {
+  return <FontAwesome name="list" size={size} color={color} />;
+};
+
+const homeIcon = ({color, size}: any) => {
+  return <Ionicons name="home-outline" size={size} color={color} />;
+};
+
+const userIcon = ({color, size}: any) => {
+  return <AntDesign name="user" size={size} color={color} />;
 };
 
 function BottomTabNavigation() {
@@ -34,9 +48,9 @@ function BottomTabNavigation() {
           fontSize: 16,
           fontWeight: 400,
         },
-        tabBarActiveTintColor: '#d7a6f2',
-        tabBarInactiveTintColor: '#333333',
-        tabBarStyle: {backgroundColor: '#0d0d0d'},
+        tabBarActiveTintColor: colors.secondary.main,
+        tabBarInactiveTintColor: colors.secondary.light,
+        tabBarStyle: {backgroundColor: colors.headerBg},
         animation: 'none',
       }}>
       {!isLoggedIn || hasAccess(['ROLE_MEMBER']) ? (
@@ -47,11 +61,7 @@ function BottomTabNavigation() {
             title: 'My Booking',
             // goto initial route of nested navigation on blur
             popToTopOnBlur: true,
-            tabBarIcon: ({focused, color, size}) => {
-              return (
-                <FontAwesome name="bookmark" size={size} color={focused ? color : '#333333'} />
-              );
-            },
+            tabBarIcon: ({focused, color, size}) => bookmarkIcon({focused, color, size}),
           }}
         />
       ) : null}
@@ -64,9 +74,7 @@ function BottomTabNavigation() {
             title: 'My Events',
             // goto initial route of nested navigation on blur
             popToTopOnBlur: true,
-            tabBarIcon: ({focused, color, size}) => {
-              return <FontAwesome name="list" size={size} color={focused ? color : '#333333'} />;
-            },
+            tabBarIcon: ({focused, color, size}) => listIcon({focused, color, size}),
           }}
         />
       ) : null}
@@ -76,9 +84,7 @@ function BottomTabNavigation() {
         component={MainDrawerNavigator}
         options={{
           title: 'Home',
-          tabBarIcon: ({focused, color, size}) => {
-            return <Ionicons name="home-outline" size={size} color={focused ? color : '#333333'} />;
-          },
+          tabBarIcon: ({focused, color, size}) => homeIcon({focused, color, size}),
         }}
         listeners={({navigation}) => ({
           tabPress: e => {
@@ -91,9 +97,7 @@ function BottomTabNavigation() {
         name="Account"
         component={AccountDrawerNavigator}
         options={{
-          tabBarIcon: ({focused, color, size}) => {
-            return <AntDesign name="user" size={size} color={focused ? color : '#333333'} />;
-          },
+          tabBarIcon: ({focused, color, size}) => userIcon({focused, color, size}),
         }}
       />
     </Tab.Navigator>

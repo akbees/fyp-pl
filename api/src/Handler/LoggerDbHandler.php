@@ -23,10 +23,11 @@ class LoggerDbHandler extends AbstractProcessingHandler
      * If set to false, this handler will stop further processing.
      */
     public function __construct(
-        private LogModel $logger,
+        private LogModel $loggerModel,
         int|string|Level $level = Level::Error,
         bool $bubble = true
-    ) {
+    )
+    {
         parent::__construct($level, $bubble);
     }
 
@@ -40,7 +41,7 @@ class LoggerDbHandler extends AbstractProcessingHandler
         $timestamp = $record->datetime->setTimezone(new \DateTimeZone('GMT+4'))->format('Y-m-d H:i:s');
         $logData = $record->toArray();
 
-        $this->logger->log([
+        $this->loggerModel->log([
             'levelCode' => $logData['level'],
             'levelName' => $logData['level_name'],
             'channel' => $logData['channel'],

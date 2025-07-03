@@ -5,6 +5,7 @@ import UpdateMyEventScreen from '../screen/MyEvent/UpdateMyEventScreen';
 import {AuthContext} from '../service/AuthProvider';
 import AccessDeniedScreen from '../screen/Authentication/AccessDeniedScreen';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import {colors, textStyles} from '../style';
 
 export type MyEventStackNavParamList = {
   ListMyEvent: undefined;
@@ -21,6 +22,12 @@ function MyEventStackNavigation() {
       initialRouteName="ListMyEvent"
       screenOptions={{
         title: 'My Event',
+        headerTitleStyle: textStyles.headerTitle,
+        headerStyle: {
+          backgroundColor: colors.headerBg,
+        },
+        headerTintColor: colors.headerTintColor,
+        headerBackVisible: true,
       }}>
       {hasAccess(['ROLE_ORGANIZER']) ? (
         <>

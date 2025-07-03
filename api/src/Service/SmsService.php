@@ -6,6 +6,7 @@ use Symfony\Component\Notifier\Message\SmsMessage;
 use Symfony\Component\Notifier\Transport\Dsn;
 use Symfony\Component\Notifier\Bridge\Infobip\InfobipTransportFactory;
 use Psr\Log\LoggerInterface;
+use \Exception;
 
 class SmsService
 {
@@ -18,28 +19,27 @@ class SmsService
     }
 
     // send sms through infobip
-    function sendSMS(): array
+    function sendSMS(string $message, string $receiver): array
     {
         try
         {
-            $receiver = "";
-            $message = "new sms service is ready!";
             $dsn = new Dsn($_ENV['INFOBIP_DSN']);
             $transport = $this->transportFactory->create($dsn);
 
-            $this->message->phone($receiver);
+            // set receiver mobile no with MU (230) code
+            $this->message->phone('230' . $receiver);
             $this->message->subject($message);
             $this->message->from($_ENV['INFOBIP_SENDER_NAME']);
 
             $sentMessage = $transport->send($this->message);
 
             return [
-                'error' => true,
+                'error' => false,
                 'message' => 'Message sent successfully!',
                 'messageId' => $sentMessage->getMessageId()
             ];
         }
-        catch (\Exception $error)
+        catch (Exception $error)
         {
             $this->logger->log(500, $error);
 
