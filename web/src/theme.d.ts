@@ -1,6 +1,6 @@
-import { PaletteColor } from "@mui/material";
+import React from 'react';
 
-declare module "@mui/material" {
+declare module '@mui/material' {
   export interface TypeBackground {
     main: string;
     alternate: string;

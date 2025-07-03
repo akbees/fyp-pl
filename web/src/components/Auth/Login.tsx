@@ -1,46 +1,46 @@
-import { Box, Button, Card, TextField, Typography } from "@mui/material";
-import Container from "@mui/material/Container";
-import StyledLink from "../../theme/StyledLink";
-import { ChangeEvent, FormEvent, useContext, useState } from "react";
-import * as YupFormValidator from "yup";
-import { UserLoginCredential } from "../../service/UserService";
-import { AuthContext } from "../../service/AuthProvider";
-import { useNavigate } from "react-router";
-import { LoaderContext } from "../../service/LoaderProvider";
+import {Box, Button, Card, TextField, Typography} from '@mui/material';
+import Container from '@mui/material/Container';
+import StyledLink from '../../theme/StyledLink';
+import {ChangeEvent, FormEvent, useContext, useState} from 'react';
+import * as YupFormValidator from 'yup';
+import {UserLoginCredential} from '../../service/UserService';
+import {AuthContext} from '../../service/AuthProvider';
+import {useNavigate} from 'react-router';
+import {LoaderContext} from '../../service/LoaderProvider';
 
 type LoginFormErrorType = {
-  username: { error: boolean; message: string };
-  password: { error: boolean; message: string };
-  form: { error: boolean; message: string };
+  username: {error: boolean; message: string};
+  password: {error: boolean; message: string};
+  form: {error: boolean; message: string};
 };
 
 const Login = () => {
-  const { switchLoader } = useContext(LoaderContext);
-  const { login } = useContext(AuthContext);
+  const {switchLoader} = useContext(LoaderContext);
+  const {login} = useContext(AuthContext);
   const navigate = useNavigate();
   const [formData, setFormData] = useState<UserLoginCredential>({
-    username: "admin@mailto.com",
-    password: "secretKey",
+    username: 'admin@mailto.com',
+    password: 'secretKey',
   });
   const [formError, setFormError] = useState<LoginFormErrorType>({
-    username: { error: false, message: "" },
-    password: { error: false, message: "" },
-    form: { error: false, message: "" },
+    username: {error: false, message: ''},
+    password: {error: false, message: ''},
+    form: {error: false, message: ''},
   });
 
   const loginValidationSchema = YupFormValidator.object({
     username: YupFormValidator.string()
-      .required("email is required")
-      .matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "invalid email"),
+      .required('email is required')
+      .matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'invalid email'),
     password: YupFormValidator.string()
-      .required("password is required")
-      .min(6, "at least 6 characters required"),
+      .required('password is required')
+      .min(6, 'at least 6 characters required'),
   });
 
   // update form states on change
-  const formDataHandler = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = event.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+  const inputHandler = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const {name, value} = event.target;
+    setFormData(prev => ({...prev, [name]: value}));
   };
 
   // called when login form is submitted
@@ -49,11 +49,11 @@ const Login = () => {
 
     // validating the form input
     const validCredentials = await loginValidationSchema
-      .validate(formData, { abortEarly: false })
-      .catch((errors) => {
-        errors.inner.forEach((error: any) => {
-          const newError = { error: true, message: error.message };
-          setFormError((prev) => ({ ...prev, [error.path]: newError }));
+      .validate(formData, {abortEarly: false})
+      .catch(errors => {
+        errors.inner.forEach((error: {message: string; path: string}) => {
+          const newError = {error: true, message: error.message};
+          setFormError(prev => ({...prev, [error.path]: newError}));
         });
       });
 
@@ -63,59 +63,60 @@ const Login = () => {
     }
 
     switchLoader(true);
-    const response = await login(validCredentials);
+    const response: any = await login(validCredentials);
 
     if (response.status == 200) {
       switchLoader(false);
 
-      if (response.role == "ROLE_ADMIN") {
-        navigate("/admin");
+      if (response.role == 'ROLE_ADMIN') {
+        navigate('/admin', {replace: true});
       } else {
-        navigate("/");
+        navigate('/', {replace: true});
       }
     }
 
     if (response.status == 401) {
       switchLoader(false);
-      setFormError((prev) => ({
+      setFormError(prev => ({
         ...prev,
-        form: { error: true, message: response.message },
+        form: {error: true, message: response.message},
       }));
     }
 
     if (response.status == 500) {
       switchLoader(false);
-      setFormError((prev) => ({
+      setFormError(prev => ({
         ...prev,
-        form: { error: true, message: response.message },
+        form: {error: true, message: response.message},
       }));
     }
   };
 
   return (
     <>
-      <Container sx={{ display: "flex", justifyContent: "center", mt: 5 }}>
-        <Box component="form" onSubmit={(event) => formSubmitHandler(event)} autoComplete="off">
+      <Container sx={{display: 'flex', justifyContent: 'center', mt: 5}}>
+        <Box
+          component="form"
+          onSubmit={event => formSubmitHandler(event)}
+          autoComplete="off">
           <Card
             sx={{
-              display: "flex",
-              flexDirection: "column",
+              display: 'flex',
+              flexDirection: 'column',
               gap: 2,
-              width: "400px",
-              paddingY: "20px",
-              paddingX: "15px",
-              backgroundColor: "background.alternate",
-            }}
-          >
+              width: '400px',
+              paddingY: '20px',
+              paddingX: '15px',
+              backgroundColor: 'background.alternate',
+            }}>
             <Typography variant="h4" align="center">
               Login
             </Typography>
             {formError.form.error ? (
-              <Box sx={{ backgroundColor: "error.main", borderRadius: 8 }}>
+              <Box sx={{backgroundColor: 'error.main', borderRadius: 8}}>
                 <Typography
                   variant="body1"
-                  sx={{ color: "#141414", textAlign: "center", fontWeight: "bold" }}
-                >
+                  sx={{color: '#141414', textAlign: 'center', fontWeight: 'bold'}}>
                   {formError.form.message}
                 </Typography>
               </Box>
@@ -125,22 +126,24 @@ const Login = () => {
               label="Email"
               variant="outlined"
               type="text"
+              required
               name="username"
               value={formData.username}
               error={formError.username.error}
               helperText={formError.username?.message}
-              onChange={(event) => formDataHandler(event)}
+              onChange={event => inputHandler(event)}
             />
 
             <TextField
               label="Password"
               variant="outlined"
               type="password"
+              required
               name="password"
               value={formData.password}
               error={formError.password.error}
               helperText={formError.password?.message}
-              onChange={(event) => formDataHandler(event)}
+              onChange={event => inputHandler(event)}
               autoComplete="off"
             />
 
@@ -148,10 +151,10 @@ const Login = () => {
               Login
             </Button>
 
-            <Box sx={{ display: "block" }}>
+            <Box sx={{display: 'block'}}>
               <Typography variant="body2">
                 {"Don't have an account? "} <StyledLink to="/signup">Sign up</StyledLink>
-                {" instead!"}
+                {' instead!'}
               </Typography>
               <StyledLink to="/reset-password">Forget password?</StyledLink>
             </Box>
