@@ -6,7 +6,11 @@ const MyBookingScreen = ({navigation}: any) => {
     <View style={styles.container}>
       <Text style={styles.text}>My Booked Event details</Text>
       <Button title="Cancel Booking" color={'#cd90ee'} />
-      <Button title="back" color={'#cd90ee'} onPress={() => navigation.navigate('ListMyBooking')} />
+      <Button
+        title="back"
+        color={'#cd90ee'}
+        onPress={() => navigation.navigate('ListMyBooking')}
+      />
     </View>
   );
 };
