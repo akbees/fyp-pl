@@ -1,4 +1,12 @@
-import {Box, Button, Card, TextField, Typography} from '@mui/material';
+import {
+  Box,
+  Button,
+  Card,
+  IconButton,
+  InputAdornment,
+  TextField,
+  Typography,
+} from '@mui/material';
 import Container from '@mui/material/Container';
 import StyledLink from '../../theme/StyledLink';
 import {ChangeEvent, FormEvent, useContext, useState} from 'react';
@@ -7,6 +15,8 @@ import {UserLoginCredential} from '../../service/UserService';
 import {AuthContext} from '../../service/AuthProvider';
 import {useNavigate} from 'react-router';
 import {LoaderContext} from '../../service/LoaderProvider';
+import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined';
+import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 
 type LoginFormErrorType = {
   username: {error: boolean; message: string};
@@ -18,6 +28,7 @@ const Login = () => {
   const {switchLoader} = useContext(LoaderContext);
   const {login} = useContext(AuthContext);
   const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState<UserLoginCredential>({
     username: 'admin@mailto.com',
     password: 'secretKey',
@@ -28,7 +39,7 @@ const Login = () => {
     form: {error: false, message: ''},
   });
 
-  const loginValidationSchema = YupFormValidator.object({
+  const formValidationSchema = YupFormValidator.object({
     username: YupFormValidator.string()
       .required('email is required')
       .matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'invalid email'),
@@ -36,6 +47,23 @@ const Login = () => {
       .required('password is required')
       .min(6, 'at least 6 characters required'),
   });
+
+  const formValidation = async (): Promise<undefined | UserLoginCredential> => {
+    const validation = await formValidationSchema
+      .validate(formData, {abortEarly: false})
+      .catch(errors => {
+        errors.inner.forEach((error: any) => {
+          const newError = {error: true, message: error.message};
+          setFormError(prev => ({...prev, [error.path]: newError}));
+        });
+      });
+
+    if (validation === undefined) {
+      return;
+    }
+
+    return validation;
+  };
 
   // update form states on change
   const inputHandler = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -46,16 +74,14 @@ const Login = () => {
   // called when login form is submitted
   const formSubmitHandler = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setFormError({
+      username: {error: false, message: ''},
+      password: {error: false, message: ''},
+      form: {error: false, message: ''},
+    });
 
     // validating the form input
-    const validCredentials = await loginValidationSchema
-      .validate(formData, {abortEarly: false})
-      .catch(errors => {
-        errors.inner.forEach((error: {message: string; path: string}) => {
-          const newError = {error: true, message: error.message};
-          setFormError(prev => ({...prev, [error.path]: newError}));
-        });
-      });
+    const validCredentials = await formValidation();
 
     if (validCredentials == undefined) {
       // check if credentials are valid
@@ -98,7 +124,8 @@ const Login = () => {
         <Box
           component="form"
           onSubmit={event => formSubmitHandler(event)}
-          autoComplete="off">
+          autoComplete="off"
+          noValidate>
           <Card
             sx={{
               display: 'flex',
@@ -130,21 +157,40 @@ const Login = () => {
               name="username"
               value={formData.username}
               error={formError.username.error}
-              helperText={formError.username?.message}
+              helperText={formError.username.message}
               onChange={event => inputHandler(event)}
             />
 
             <TextField
               label="Password"
               variant="outlined"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
               required
               name="password"
               value={formData.password}
               error={formError.password.error}
-              helperText={formError.password?.message}
+              helperText={formError.password.message}
               onChange={event => inputHandler(event)}
               autoComplete="off"
+              slotProps={{
+                input: {
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        aria-label={
+                          showPassword ? 'hide the password' : 'display the password'
+                        }
+                        onClick={() => setShowPassword(!showPassword)}>
+                        {showPassword ? (
+                          <VisibilityOffOutlinedIcon />
+                        ) : (
+                          <VisibilityOutlinedIcon />
+                        )}
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                },
+              }}
             />
 
             <Button type="submit" variant="contained" color="primary">
@@ -153,7 +199,8 @@ const Login = () => {
 
             <Box sx={{display: 'block'}}>
               <Typography variant="body2">
-                {"Don't have an account? "} <StyledLink to="/signup">Sign up</StyledLink>
+                {"Don't have an account? "}{' '}
+                <StyledLink to="/signup/member">Sign up</StyledLink>
                 {' instead!'}
               </Typography>
               <StyledLink to="/reset-password">Forget password?</StyledLink>

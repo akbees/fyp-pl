@@ -52,10 +52,24 @@ final class UserController extends AbstractController
         );
     }
 
-    #[Route('/user/register', methods: ['POST'], name: 'user_add_new')]
-    public function addNewUser(Request $request): JsonResponse
+    #[Route('/user/register/member', methods: ['POST'], name: 'user_new_member')]
+    public function addNewMember(Request $request): JsonResponse
     {
         $newUser = json_decode($request->getContent(), true);
+        $newUser['roleId'] = 3;
+        $result = $this->userService->addNewUser($newUser);
+
+        return $this->json(
+            ['message' => $result['message']],
+            ($result['error']) ? 500 : 200
+        );
+    }
+
+    #[Route('/user/register/organizer', methods: ['POST'], name: 'user_new_organizer')]
+    public function addNewOrganizer(Request $request): JsonResponse
+    {
+        $newUser = json_decode($request->getContent(), true);
+        $newUser['roleId'] = 2;
         $result = $this->userService->addNewUser($newUser);
 
         return $this->json(

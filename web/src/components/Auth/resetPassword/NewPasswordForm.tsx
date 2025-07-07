@@ -138,7 +138,8 @@ const NewPasswordForm = () => {
         <Box
           component="form"
           onSubmit={event => handleFormSubmit(event)}
-          autoComplete="off">
+          autoComplete="off"
+          noValidate>
           <Card
             sx={{
               display: 'flex',

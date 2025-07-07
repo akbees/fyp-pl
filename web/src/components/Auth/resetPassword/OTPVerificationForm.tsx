@@ -55,7 +55,8 @@ const OTPVerificationForm = () => {
         <Box
           component="form"
           onSubmit={event => handleFormSubmit(event)}
-          autoComplete="off">
+          autoComplete="off"
+          noValidate>
           <Card
             sx={{
               display: 'flex',
@@ -87,6 +88,7 @@ const OTPVerificationForm = () => {
               label="Verification PIN"
               variant="outlined"
               type="text"
+              required
               name="otp"
               value={inputValue}
               error={formError.otp.error}

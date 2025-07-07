@@ -26,7 +26,7 @@ final class Version20250221075258 extends AbstractMigration
                     firstname varchar(20) NOT NULL,
                     lastname varchar(20) NOT NULL,
                     mobile_no varchar(15) NOT NULL,
-                    email varchar(20) NOT NULL,
+                    email varchar(45) NOT NULL,
                     password varchar(255) NOT NULL,
                     role_id int NOT NULL,
                 PRIMARY KEY (id)

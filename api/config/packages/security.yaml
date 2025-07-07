@@ -59,6 +59,7 @@ security:
     # - { path: ^/profile, roles: ROLE_USER }
     - { path: ^/login, roles: PUBLIC_ACCESS }
     - { path: ^/auth, roles: PUBLIC_ACCESS }
+    - { path: ^/user/register, roles: PUBLIC_ACCESS }
     - { path: ^/user, roles: IS_AUTHENTICATED_FULLY }
     - { path: ^/role, roles: IS_AUTHENTICATED_FULLY }
 
