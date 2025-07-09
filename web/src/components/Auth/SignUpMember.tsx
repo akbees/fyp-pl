@@ -266,13 +266,16 @@ const SignUpMember = () => {
               Sign Up
             </Button>
 
-            <Box sx={{display: 'block'}}>
-              <Typography variant="body2">
-                <StyledLink to="/signup/organizer">Sign up</StyledLink>
-                {' as Organizer instead!'}
-              </Typography>
-              <StyledLink to="/signup/organizer">Forget password?</StyledLink>
-            </Box>
+            <Typography variant="body2" sx={{display: 'block'}}>
+              <StyledLink to="/signup/organizer">Sign up</StyledLink>
+              {' as Organizer'}
+            </Typography>
+
+            <Typography variant="body2" sx={{display: 'block'}}>
+              {'Already have an account? '}
+              <StyledLink to="/login">Login</StyledLink>
+              {' instead!'}
+            </Typography>
           </Card>
         </Box>
       </Container>

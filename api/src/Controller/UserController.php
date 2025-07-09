@@ -56,7 +56,7 @@ final class UserController extends AbstractController
     public function addNewMember(Request $request): JsonResponse
     {
         $newUser = json_decode($request->getContent(), true);
-        $newUser['roleId'] = 3;
+        $newUser['roleId'] = 3; // 3 for member role id
         $result = $this->userService->addNewUser($newUser);
 
         return $this->json(
@@ -69,7 +69,7 @@ final class UserController extends AbstractController
     public function addNewOrganizer(Request $request): JsonResponse
     {
         $newUser = json_decode($request->getContent(), true);
-        $newUser['roleId'] = 2;
+        $newUser['roleId'] = 2; // 2 for organizer role id
         $result = $this->userService->addNewUser($newUser);
 
         return $this->json(

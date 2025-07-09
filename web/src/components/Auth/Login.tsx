@@ -197,14 +197,13 @@ const Login = () => {
               Login
             </Button>
 
-            <Box sx={{display: 'block'}}>
-              <Typography variant="body2">
-                {"Don't have an account? "}{' '}
-                <StyledLink to="/signup/member">Sign up</StyledLink>
-                {' instead!'}
-              </Typography>
-              <StyledLink to="/reset-password">Forget password?</StyledLink>
-            </Box>
+            <Typography variant="body2" sx={{display: 'block'}}>
+              {"Don't have an account? "}{' '}
+              <StyledLink to="/signup/member">Sign up</StyledLink>
+              {' instead!'}
+            </Typography>
+
+            <StyledLink to="/reset-password">Forget password?</StyledLink>
           </Card>
         </Box>
       </Container>
