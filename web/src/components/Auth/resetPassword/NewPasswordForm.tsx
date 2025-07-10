@@ -113,8 +113,6 @@ const NewPasswordForm = () => {
       }
     } catch (error: any) {
       switchLoader(false);
-      console.log({...error});
-
       setFormError(prev => ({
         ...prev,
         form: {error: true, message: error.response.data.message},
@@ -138,7 +136,8 @@ const NewPasswordForm = () => {
         <Box
           component="form"
           onSubmit={event => handleFormSubmit(event)}
-          autoComplete="off">
+          autoComplete="off"
+          noValidate>
           <Card
             sx={{
               display: 'flex',

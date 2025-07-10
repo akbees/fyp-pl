@@ -76,7 +76,8 @@ const FindAccountForm = () => {
         <Box
           component="form"
           onSubmit={event => handleFormSubmit(event)}
-          autoComplete="off">
+          autoComplete="off"
+          noValidate>
           <Card
             sx={{
               display: 'flex',
@@ -108,6 +109,7 @@ const FindAccountForm = () => {
               label="Email"
               variant="outlined"
               type="text"
+              required
               name="email"
               value={inputValue}
               error={emailError !== ''}
@@ -122,7 +124,7 @@ const FindAccountForm = () => {
             <Button
               variant="contained"
               color="primary"
-              onClick={() => navigate('/login')}>
+              onClick={() => navigate('/login', {replace: true})}>
               Cancel
             </Button>
           </Card>

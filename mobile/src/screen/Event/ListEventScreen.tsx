@@ -34,7 +34,11 @@ const ListEventScreen = ({navigation}: any) => {
   return (
     <View style={styles.container}>
       <Text style={styles.text}>Event List Screen</Text>
-      <FlatList data={DATA} renderItem={({item}) => event(item)} keyExtractor={item => item.id} />
+      <FlatList
+        data={DATA}
+        renderItem={({item}) => event(item)}
+        keyExtractor={item => item.id}
+      />
     </View>
   );
 };

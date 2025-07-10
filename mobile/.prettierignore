@@ -1,0 +1,25 @@
+# Node modules
+node_modules/
+
+# Build outputs
+android/
+ios/
+build/
+dist/
+
+# Generated files
+coverage/
+*.log
+package-lock.json
+
+# Misc
+__tests__/
+.expo/
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.ttf
+*.otf
+*.DS_Store
+.env

@@ -1,6 +1,6 @@
-import AdminNavbar from "../components/navbar/AdminNavbar";
-import { Outlet } from "react-router";
-import StyledContent from "../theme/StyledContent";
+import AdminNavbar from '../components/navbar/AdminNavbar';
+import {Outlet} from 'react-router';
+import StyledContent from '../theme/StyledContent';
 
 const AdminLayout = () => {
   return (

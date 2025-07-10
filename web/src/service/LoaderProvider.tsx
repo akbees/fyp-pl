@@ -1,5 +1,5 @@
-import { createContext, FC, PropsWithChildren, useState } from "react";
-import Loader from "../components/Loader";
+import {createContext, FC, PropsWithChildren, useState} from 'react';
+import Loader from '../components/Loader';
 
 type LoaderContextType = {
   isLoaderOn: boolean;
@@ -9,17 +9,17 @@ type LoaderContextType = {
 const LoaderContextDefault = {
   isLoaderOn: false,
   switchLoader: (_value: boolean) => {
-    console.warn("loader context value not loaded!");
+    console.warn('loader context value not loaded!');
   },
 };
 
 export const LoaderContext = createContext<LoaderContextType>(LoaderContextDefault);
 
-const LoaderProvider: FC<PropsWithChildren> = ({ children }: PropsWithChildren) => {
+const LoaderProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
   const [isLoaderOn, setLoader] = useState(false);
 
   const switchLoader = (value: boolean) => {
-    setLoader((_prev) => value);
+    setLoader(_prev => value);
   };
 
   const LoaderContextValue: LoaderContextType = {
