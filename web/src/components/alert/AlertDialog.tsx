@@ -1,12 +1,10 @@
 import {
-  Backdrop,
   Button,
   Dialog,
   DialogActions,
   DialogContent,
   DialogContentText,
   DialogTitle,
-  styled,
 } from '@mui/material';
 import {useEffect, useState} from 'react';
 import {StyledBackDrop} from '../../theme/StyledBackDrop';

@@ -66,7 +66,9 @@ const SignUpOrganizer = () => {
   const formValidationSchema = YupFormValidator.object({
     firstname: YupFormValidator.string().required(),
     lastname: YupFormValidator.string().required(),
-    mobileNo: YupFormValidator.string().required(),
+    mobileNo: YupFormValidator.string()
+      .required()
+      .matches(/^\d{3}$/, 'accept 8 numbers only'),
     email: YupFormValidator.string()
       .required('email is required')
       .matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'invalid email'),
@@ -268,7 +270,9 @@ const SignUpOrganizer = () => {
 
             <Typography variant="body2" sx={{display: 'block'}}>
               {'Already have an account? '}
-              <StyledLink to="/login">Login</StyledLink>
+              <StyledLink to="/login" replace>
+                Login
+              </StyledLink>
               {' instead!'}
             </Typography>
           </Card>

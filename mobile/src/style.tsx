@@ -91,6 +91,7 @@ export const layoutStyles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: 'rgb(20, 20, 20)',
     // backgroundColor: 'rgb(37, 37, 37)',
+    paddingBottom: 40,
   },
   row: {
     flexDirection: 'row',

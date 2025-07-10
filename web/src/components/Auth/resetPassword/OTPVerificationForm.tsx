@@ -103,7 +103,7 @@ const OTPVerificationForm = () => {
             <Button
               variant="contained"
               color="primary"
-              onClick={() => navigate('/login')}>
+              onClick={() => navigate('/login', {replace: true})}>
               Cancel
             </Button>
           </Card>

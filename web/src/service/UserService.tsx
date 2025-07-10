@@ -55,13 +55,13 @@ const UserService = {
     return await axios.get(`${API_BASE_URL}/${id}`, {timeout: requestTimeout});
   },
 
-  registerMember: async (userData: Omit<User, 'id' | 'role'>): Promise<User> => {
+  registerMember: async (userData: Omit<User, 'id' | 'role'>): Promise<any> => {
     return await axios.post(`${API_BASE_URL}/user/register/member`, userData, {
       timeout: requestTimeout,
     });
   },
 
-  registerOrganizer: async (userData: Omit<User, 'id' | 'role'>): Promise<User> => {
+  registerOrganizer: async (userData: Omit<User, 'id' | 'role'>): Promise<any> => {
     return await axios.post(`${API_BASE_URL}/user/register/organizer`, userData, {
       timeout: requestTimeout,
     });

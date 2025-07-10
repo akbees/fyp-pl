@@ -66,7 +66,9 @@ const SignUpMember = () => {
   const formValidationSchema = YupFormValidator.object({
     firstname: YupFormValidator.string().required(),
     lastname: YupFormValidator.string().required(),
-    mobileNo: YupFormValidator.string().required(),
+    mobileNo: YupFormValidator.string()
+      .required()
+      .matches(/^\d{3}$/, 'accept 8 numbers only'),
     email: YupFormValidator.string()
       .required('email is required')
       .matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'invalid email'),
@@ -98,7 +100,7 @@ const SignUpMember = () => {
     setFormData(prev => ({...prev, [name]: value}));
   };
 
-  // called when form is submitted
+  // handle form submit
   const formSubmitHandler = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setFormError({
@@ -113,8 +115,9 @@ const SignUpMember = () => {
     // validating the form input
     const validInput = await formValidation();
 
+    // check if form inputs are valid
     if (validInput == undefined) {
-      // check if inputs are valid
+      // stop execution if form has errors
       return;
     }
 
@@ -267,13 +270,17 @@ const SignUpMember = () => {
             </Button>
 
             <Typography variant="body2" sx={{display: 'block'}}>
-              <StyledLink to="/signup/organizer">Sign up</StyledLink>
+              <StyledLink to="/signup/organizer" replace>
+                Sign up
+              </StyledLink>
               {' as Organizer'}
             </Typography>
 
             <Typography variant="body2" sx={{display: 'block'}}>
               {'Already have an account? '}
-              <StyledLink to="/login">Login</StyledLink>
+              <StyledLink to="/login" replace>
+                Login
+              </StyledLink>
               {' instead!'}
             </Typography>
           </Card>

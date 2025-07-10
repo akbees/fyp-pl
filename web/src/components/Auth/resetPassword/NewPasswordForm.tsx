@@ -113,8 +113,6 @@ const NewPasswordForm = () => {
       }
     } catch (error: any) {
       switchLoader(false);
-      console.log({...error});
-
       setFormError(prev => ({
         ...prev,
         form: {error: true, message: error.response.data.message},
