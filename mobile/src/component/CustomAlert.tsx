@@ -7,7 +7,7 @@ export type CustomAlertProps = {
   mode: 'success' | 'error' | 'warning' | 'info';
   title: string;
   message: string;
-  closeAlert: () => void;
+  closeAlert?: () => void;
 };
 
 const CustomAlert = ({isVisible, mode, title, message, closeAlert}: CustomAlertProps) => {

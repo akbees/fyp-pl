@@ -14,8 +14,9 @@ export interface User {
   id?: number;
   firstname: string;
   lastname: string;
-  email: string;
   mobileNo: string;
+  email: string;
+  password: string;
   role: number;
 }
 
@@ -54,8 +55,16 @@ const UserService = {
     return await axios.get(`${API_BASE_URL}/${id}`, {timeout: requestTimeout});
   },
 
-  createUser: async (userData: Omit<User, 'id'>): Promise<User> => {
-    return await axios.post(API_BASE_URL, userData, {timeout: requestTimeout});
+  registerMember: async (userData: Omit<User, 'id' | 'role'>): Promise<any> => {
+    return await axios.post(`${API_BASE_URL}/user/register/member`, userData, {
+      timeout: requestTimeout,
+    });
+  },
+
+  registerOrganizer: async (userData: Omit<User, 'id' | 'role'>): Promise<any> => {
+    return await axios.post(`${API_BASE_URL}/user/register/organizer`, userData, {
+      timeout: requestTimeout,
+    });
   },
 
   updateUser: async (id: number, updatedData: Partial<User>): Promise<User> => {

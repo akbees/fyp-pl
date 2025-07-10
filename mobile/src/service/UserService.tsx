@@ -1,8 +1,8 @@
 import axios from 'axios';
 import {API_BASE_URL} from '../env';
 
-// timeout in if no response in 30 seconds (in milliseconds: 30000)
-const requestTimeout = 30000;
+// timeout in if no response in 60 seconds (in milliseconds: 30000)
+const requestTimeout = 60000;
 export type UserLoginCredential = {
   username: string;
   password: string;
@@ -12,8 +12,9 @@ export interface User {
   id?: number;
   firstname: string;
   lastname: string;
-  email: string;
   mobileNo: string;
+  email: string;
+  password: string;
   role: number;
 }
 
@@ -52,8 +53,14 @@ const UserService = {
     });
   },
 
-  createUser: async (userData: object): Promise<User> => {
-    return await axios.post(API_BASE_URL + '/user/register', userData, {
+  registerMember: async (userData: Omit<User, 'id' | 'role'>): Promise<any> => {
+    return await axios.post(`${API_BASE_URL}/user/register/member`, userData, {
+      timeout: requestTimeout,
+    });
+  },
+
+  registerOrganizer: async (userData: Omit<User, 'id' | 'role'>): Promise<any> => {
+    return await axios.post(`${API_BASE_URL}/user/register/organizer`, userData, {
       timeout: requestTimeout,
     });
   },

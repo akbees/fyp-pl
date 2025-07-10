@@ -239,7 +239,7 @@ const Router = () => {
 
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<SignUpMember />} />
+          <Route path="/signup/member" element={<SignUpMember />} />
           <Route path="/signup/organizer" element={<SignUpOrganizer />} />
           <Route
             path="/reset-password"
