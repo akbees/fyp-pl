@@ -10,7 +10,7 @@ import Box from '@mui/material/Box';
 import Menu from '@mui/material/Menu';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
-import {Stack, useMediaQuery, useTheme} from '@mui/material';
+import {Stack, Typography, useMediaQuery, useTheme} from '@mui/material';
 import {StyledLinkNav, StyledLinkMenu} from '../../theme/StyledLink';
 import {AuthContext} from '../../service/AuthProvider';
 
@@ -24,7 +24,7 @@ const pages = [
 const userLinks = [{id: 1, label: 'account', path: 'account'}];
 
 const MainNavbar = () => {
-  const {clearUserData} = useContext(AuthContext);
+  const {clearUserData, userData, isLoggedIn} = useContext(AuthContext);
   const navigate = useNavigate();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
@@ -107,6 +107,15 @@ const MainNavbar = () => {
             sx={{
               display: {xs: 'none', md: 'flex'},
             }}>
+            {isLoggedIn ? (
+              <Typography variant="body1" sx={{alignContent: 'space-around'}}>
+                {userData.username}
+              </Typography>
+            ) : (
+              <Typography variant="body1" sx={{alignContent: 'space-around'}}>
+                {'Guest'}
+              </Typography>
+            )}
             <IconButton onClick={handleOpenUserMenu}>
               <AccountCircleIcon sx={{color: 'secondary.light'}} />
             </IconButton>
@@ -144,6 +153,15 @@ const MainNavbar = () => {
             sx={{
               display: {xs: 'flex', md: 'none'},
             }}>
+            {isLoggedIn ? (
+              <Typography variant="body1" sx={{alignContent: 'space-around'}}>
+                {userData.username}
+              </Typography>
+            ) : (
+              <Typography variant="body1" sx={{alignContent: 'space-around'}}>
+                {'Guest'}
+              </Typography>
+            )}
             <IconButton onClick={handleOpenNavMenu}>
               <MenuIcon sx={{color: 'secondary.light'}} />
             </IconButton>
