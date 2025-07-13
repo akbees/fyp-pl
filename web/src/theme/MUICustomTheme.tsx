@@ -16,6 +16,9 @@ const Theme = createTheme({
           input: {
             color: '#c2afe9',
           },
+          '& .MuiOutlinedInput-notchedOutline': {
+            borderColor: '#000000ff',
+          },
         },
       },
     },
@@ -65,7 +68,7 @@ const Theme = createTheme({
     },
     action: {
       active: 'rgb(228, 180, 216)',
-      hover: 'rgb(90, 90, 90)',
+      hover: 'rgb(37,37,37)',
       hoverOpacity: 0.04,
       selected: 'rgb(255,255,255)',
       selectedOpacity: 0.8,

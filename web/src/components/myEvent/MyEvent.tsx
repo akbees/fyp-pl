@@ -1,10 +1,32 @@
-import {NavLink} from 'react-router';
+import {Box, Button, Container, Typography} from '@mui/material';
+import MyEventCard from './MyEventCard';
+import {useNavigate} from 'react-router';
 
 const MyEvent = () => {
+  const navigate = useNavigate();
+
   return (
     <>
-      <div>Organizer's list of events</div>
-      <NavLink to="/event">Back to Events</NavLink>
+      <Container>
+        <Box
+          sx={{display: 'flex', flexDirection: 'row', justifyContent: 'space-between'}}>
+          <Typography variant="h3">My Event</Typography>
+          <Box sx={{alignContent: 'space-around'}}>
+            <Button
+              variant="contained"
+              color="secondary"
+              onClick={() => navigate('/my-event/create')}>
+              Create Event
+            </Button>
+          </Box>
+        </Box>
+
+        <Box>
+          <MyEventCard />
+          <MyEventCard />
+          <MyEventCard />
+        </Box>
+      </Container>
     </>
   );
 };

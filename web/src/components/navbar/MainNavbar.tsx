@@ -99,7 +99,7 @@ const MainNavbar = () => {
             <Stack direction="row" spacing={2}>
               {pages.map(page => {
                 return (
-                  <StyledLinkNav to={page.path} key={page.id.toString()}>
+                  <StyledLinkNav end to={page.path} key={page.id.toString()}>
                     {page.label}
                   </StyledLinkNav>
                 );

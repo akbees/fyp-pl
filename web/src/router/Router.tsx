@@ -39,6 +39,7 @@ import Login from '../components/Auth/Login';
 import SignUpMember from '../components/Auth/SignUpMember';
 import SignUpOrganizer from '../components/Auth/SignUpOrganizer';
 import ResetPasswordProvider from '../service/ResetPasswordProvider';
+import CreateMyEvent from '../components/myEvent/CreateMyEvent';
 
 const Router = () => {
   return (
@@ -96,6 +97,14 @@ const Router = () => {
               element={
                 <ProtectedRoute allowedRoles={['ROLE_ORGANIZER']}>
                   <MyEvent />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/my-event/create"
+              element={
+                <ProtectedRoute allowedRoles={['ROLE_ORGANIZER']}>
+                  <CreateMyEvent />
                 </ProtectedRoute>
               }
             />
