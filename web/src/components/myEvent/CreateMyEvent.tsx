@@ -15,18 +15,18 @@ type FormDataType = {
 };
 
 type FormErrorType = {
-  title?: {error: boolean; message: string};
-  location?: {error: boolean; message: string};
-  capacity?: {error: boolean; message: string};
-  date?: {error: boolean; message: string};
-  time?: {error: boolean; message: string};
-  description?: {error: boolean; message: string};
-  form?: {error: boolean; message: string};
+  title: {error: boolean; message: string};
+  location: {error: boolean; message: string};
+  capacity: {error: boolean; message: string};
+  date: {error: boolean; message: string};
+  time: {error: boolean; message: string};
+  description: {error: boolean; message: string};
+  form: {error: boolean; message: string};
 };
 
 const CreateMyEvent = () => {
   const editorRef = useRef<ClassicEditor | null>(null);
-  const editorWordCountRef = useRef<HTMLDivElement | null>(null);
+  const editorWordCountRef = useRef<number>(0);
   const [formData, setFormData] = useState({
     title: '',
     location: '',
@@ -63,7 +63,18 @@ const CreateMyEvent = () => {
     capacity: YupFormValidator.string().required('capacity is required'),
     date: YupFormValidator.string().required('date is required'),
     time: YupFormValidator.string().required('time is required'),
-    description: YupFormValidator.string().required(),
+    description: YupFormValidator.string()
+      .required('a description is required')
+      .test('wordCount', 'no of words must not exceed 5000 words', _value => {
+        return editorWordCountRef.current <= 50000;
+      })
+      .test('imageCount', 'only 5 image is allowed', value => {
+        const htmlElement = document.createElement('div');
+        htmlElement.innerHTML = value;
+        const imgCount = htmlElement.querySelectorAll('img').length;
+
+        return imgCount <= 5;
+      }),
   });
 
   const formValidation = async (): Promise<undefined | FormDataType> => {
@@ -88,7 +99,6 @@ const CreateMyEvent = () => {
     clearFormError();
     const validFormData = await formValidation();
     console.log(validFormData);
-    console.log(editorRef.current?.getData());
   };
 
   return (
@@ -115,9 +125,9 @@ const CreateMyEvent = () => {
                   label="Title"
                   type="text"
                   name="title"
-                  value={formData?.title}
-                  error={formError?.title?.error}
-                  helperText={formError?.title?.message}
+                  value={formData.title}
+                  error={formError.title.error}
+                  helperText={formError.title.message}
                   onChange={event =>
                     setFormData(prev => ({...prev, title: event.target.value}))
                   }
@@ -132,9 +142,9 @@ const CreateMyEvent = () => {
                   label="Location"
                   type="text"
                   name="location"
-                  value={formData?.location}
-                  error={formError?.location?.error}
-                  helperText={formError?.location?.message}
+                  value={formData.location}
+                  error={formError.location.error}
+                  helperText={formError.location.message}
                   onChange={event =>
                     setFormData(prev => ({...prev, location: event.target.value}))
                   }
@@ -149,9 +159,9 @@ const CreateMyEvent = () => {
                   label="Capacity"
                   type="number"
                   name="capacity"
-                  value={formData?.capacity}
-                  error={formError?.capacity?.error}
-                  helperText={formError?.capacity?.message}
+                  value={formData.capacity}
+                  error={formError.capacity.error}
+                  helperText={formError.capacity.message}
                   onChange={event =>
                     setFormData(prev => ({...prev, capacity: event.target.value}))
                   }
@@ -167,9 +177,9 @@ const CreateMyEvent = () => {
                   slotProps={{inputLabel: {shrink: true}}}
                   type="date"
                   name="date"
-                  value={formData?.date}
-                  error={formError?.date?.error}
-                  helperText={formError?.date?.message}
+                  value={formData.date}
+                  error={formError.date.error}
+                  helperText={formError.date.message}
                   onChange={event =>
                     setFormData(prev => ({...prev, date: event.target.value}))
                   }
@@ -185,9 +195,9 @@ const CreateMyEvent = () => {
                   slotProps={{inputLabel: {shrink: true}}}
                   type="time"
                   name="time"
-                  value={formData?.time}
-                  error={formError?.time?.error}
-                  helperText={formError?.time?.message}
+                  value={formData.time}
+                  error={formError.time.error}
+                  helperText={formError.time.message}
                   onChange={event =>
                     setFormData(prev => ({...prev, time: event.target.value}))
                   }
@@ -197,17 +207,39 @@ const CreateMyEvent = () => {
               </Grid>
 
               <Grid size={12}>
-                <CKEditor
-                  editor={ClassicEditor}
-                  onReady={editor => {
-                    editorRef.current = editor;
-                    const wordCount = editor.plugins.get('WordCount');
-                    editorWordCountRef.current?.appendChild(wordCount.wordCountContainer);
-                  }}
-                  data={formData.description}
-                  config={CKEditorConfig}
-                />
-                <span className="editor_container__word-count" ref={editorWordCountRef} />
+                <div>
+                  <CKEditor
+                    editor={ClassicEditor}
+                    onReady={editor => {
+                      editorRef.current = editor;
+                    }}
+                    onChange={(_event, editor) => {
+                      editorRef.current = editor;
+                      const wordCount = editor.plugins.get('WordCount');
+                      editorWordCountRef.current = wordCount.words;
+                      setFormData(prev => ({...prev, description: editor.getData()}));
+                    }}
+                    data={formData.description}
+                    config={CKEditorConfig}
+                  />
+
+                  <Box sx={{display: 'flex', justifyContent: 'space-between'}}>
+                    <Typography variant="body1" color="secondary">
+                      Word limit: 50 000
+                    </Typography>
+                    <Typography variant="body1" color="secondary">
+                      {'No of Words: ' + editorWordCountRef.current}
+                    </Typography>
+                  </Box>
+
+                  {formError.description.error ? (
+                    <Typography variant="body1" color="error" sx={{fontSize: '0.65rem'}}>
+                      {formError.description.message}
+                    </Typography>
+                  ) : (
+                    ''
+                  )}
+                </div>
               </Grid>
 
               <Grid size={12}>
@@ -224,6 +256,5 @@ const CreateMyEvent = () => {
 };
 
 export default CreateMyEvent;
-// add  validation on editor {word count}
 // add fields for different ticket types
 // add prices for ticket

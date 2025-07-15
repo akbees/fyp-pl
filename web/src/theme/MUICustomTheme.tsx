@@ -1,4 +1,5 @@
 import {createTheme} from '@mui/material';
+import './darkThemeStyle.css';
 
 const Theme = createTheme({
   components: {
@@ -22,8 +23,16 @@ const Theme = createTheme({
         },
       },
     },
+    MuiFormHelperText: {
+      styleOverrides: {
+        root: {
+          fontSize: '0.65rem',
+        },
+      },
+    },
   },
   palette: {
+    mode: 'dark',
     primary: {
       main: '#754ccd',
       light: '#c2afe9',

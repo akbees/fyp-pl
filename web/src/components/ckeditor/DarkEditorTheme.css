@@ -22,9 +22,9 @@
   --ck-border-radius: 4px;
 
   /* Helper variables to avoid duplication in the colors. */
-  --ck-custom-background: rgb(46, 46, 46);
-  --ck-custom-foreground: rgb(46, 46, 46);
-  --ck-custom-border: rgb(46, 46, 46);
+  --ck-custom-background: rgb(70, 70, 70);
+  --ck-custom-foreground: rgb(70, 70, 70);
+  --ck-custom-border: rgb(255, 255, 255);
   --ck-custom-white: rgb(255, 255, 255);
 
   /* -- Overrides generic colors. */
@@ -36,15 +36,15 @@
 
   /* -- Overrides the default .ck-button class colors. */
   --ck-color-button-default-background: var(--ck-custom-background);
-  --ck-color-button-default-hover-background: rgb(46, 46, 46);
-  --ck-color-button-default-active-background: rgb(46, 46, 46);
-  --ck-color-button-default-active-shadow: rgb(46, 46, 46);
+  --ck-color-button-default-hover-background: rgb(50, 50, 50);
+  --ck-color-button-default-active-background: rgb(50, 50, 50);
+  --ck-color-button-default-active-shadow: rgb(50, 50, 50);
   --ck-color-button-default-disabled-background: var(--ck-custom-background);
 
   --ck-color-button-on-background: var(--ck-custom-foreground);
-  --ck-color-button-on-hover-background: rgb(46, 46, 46);
-  --ck-color-button-on-active-background: rgb(46, 46, 46);
-  --ck-color-button-on-active-shadow: rgb(46, 46, 46);
+  --ck-color-button-on-hover-background: rgb(50, 50, 50);
+  --ck-color-button-on-active-background: rgb(50, 50, 50);
+  --ck-color-button-on-active-shadow: rgb(50, 50, 50);
   --ck-color-button-on-disabled-background: var(--ck-custom-foreground);
   /* toolbar icon color */
   --ck-color-button-on-color: rgb(187, 68, 157);
@@ -114,10 +114,6 @@
 
   /* -- Overrides the default colors used by the ckeditor5-link package. */
   --ck-color-link-default: rgb(128, 234, 255);
-}
-
-.editor_container__word-count {
-  color: rgb(187, 68, 157);
 }
 
 .main-container {
