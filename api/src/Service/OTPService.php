@@ -43,7 +43,18 @@ class OTPService
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to generate otp: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return '';
         }
@@ -114,7 +125,18 @@ class OTPService
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to validate otp: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return [
                 'error' => true,
@@ -138,7 +160,18 @@ class OTPService
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to drop otp: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return false;
         }

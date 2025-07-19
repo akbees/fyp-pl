@@ -40,7 +40,18 @@ class OTPModel
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to store otp: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return false;
         }
@@ -69,7 +80,18 @@ class OTPModel
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to fetch otp by user id: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return [];
         }
@@ -96,7 +118,18 @@ class OTPModel
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to fetch otp by user email: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return [];
         }
@@ -126,7 +159,18 @@ class OTPModel
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to drop otp by email: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return false;
         }

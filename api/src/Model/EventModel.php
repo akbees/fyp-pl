@@ -28,13 +28,24 @@ class EventModel
         {
             $sql = 'SELECT id, event_type as type, event_type_desc as description FROM tbl_event_type';
             $stmt = $this->connection->prepare($sql);
-            $result = $stmt->executeQuery();
+            $result = $stmt->executeQuery()->fetchAllAssociative();
 
-            return $result->fetchAllAssociative();
+            return (is_array($result)) ? $result : [];
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to fetch event types: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return [];
         }
@@ -76,9 +87,20 @@ class EventModel
 
             return false;
         }
-        catch (PDOException $error)
+        catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to store event: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return false;
         }

@@ -47,7 +47,18 @@ class RoleService
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to retrieve roles: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return [
                 'error' => true,
@@ -87,7 +98,18 @@ class RoleService
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to retrieve role by user id: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return [
                 'error' => true,
@@ -125,7 +147,18 @@ class RoleService
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to add new role: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return [
                 'error' => true,
@@ -163,7 +196,18 @@ class RoleService
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to update role: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return [
                 'error' => true,
@@ -200,7 +244,18 @@ class RoleService
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to drop role: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return [
                 'error' => true,
