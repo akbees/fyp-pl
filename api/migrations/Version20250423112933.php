@@ -26,6 +26,7 @@ final class Version20250423112933 extends AbstractMigration
                     event_id INT NOT NULL,
                     ticket_type varchar(20) NOT NULL,
                     ticket_price varchar(20) NOT NULL,
+                    quantity int NOT NULL,
                 PRIMARY KEY (id)
             )'
         );

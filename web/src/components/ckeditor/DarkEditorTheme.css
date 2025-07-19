@@ -22,9 +22,9 @@
   --ck-border-radius: 4px;
 
   /* Helper variables to avoid duplication in the colors. */
-  --ck-custom-background: rgb(70, 70, 70);
+  --ck-custom-background: rgb(24, 24, 24);
   --ck-custom-foreground: rgb(70, 70, 70);
-  --ck-custom-border: rgb(255, 255, 255);
+  --ck-custom-border: rgb(70, 70, 70);
   --ck-custom-white: rgb(255, 255, 255);
 
   /* -- Overrides generic colors. */

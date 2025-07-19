@@ -25,7 +25,11 @@ security:
         failure_handler: lexik_jwt_authentication.handler.authentication_failure
 
     auth:
-      pattern: ^/auth
+      pattern: ^/auth/
+      stateless: true
+
+    event:
+      pattern: ^/event/
       stateless: true
 
     user:
@@ -34,8 +38,14 @@ security:
       stateless: true
       jwt: ~
 
+    myEvent:
+      pattern: ^/my-event/
+      access_denied_handler: App\Handler\AccessDeniedHandler
+      stateless: true
+      jwt: ~
+
     role:
-      pattern: ^/role
+      pattern: ^/role/
       access_denied_handler: App\Handler\AccessDeniedHandler
       stateless: true
       jwt: ~
@@ -59,8 +69,10 @@ security:
     # - { path: ^/profile, roles: ROLE_USER }
     - { path: ^/login, roles: PUBLIC_ACCESS }
     - { path: ^/auth, roles: PUBLIC_ACCESS }
+    - { path: ^/event/, roles: [PUBLIC_ACCESS] }
     - { path: ^/user/register, roles: PUBLIC_ACCESS }
     - { path: ^/user, roles: IS_AUTHENTICATED_FULLY }
+    - { path: ^/my-event, roles: [ROLE_ORGANIZER] }
     - { path: ^/role, roles: IS_AUTHENTICATED_FULLY }
 
 when@test:

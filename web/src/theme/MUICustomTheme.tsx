@@ -18,7 +18,7 @@ const Theme = createTheme({
             color: '#c2afe9',
           },
           '& .MuiOutlinedInput-notchedOutline': {
-            borderColor: '#000000ff',
+            borderColor: 'rgba(70, 70, 70, 1)',
           },
         },
       },
@@ -73,7 +73,7 @@ const Theme = createTheme({
     background: {
       default: 'rgb(37, 37, 37)',
       alternate: '#2e2e2e',
-      paper: 'rgb(42, 42, 42)',
+      paper: 'rgba(0, 0, 0, 1)',
     },
     action: {
       active: 'rgb(228, 180, 216)',

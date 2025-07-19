@@ -2,6 +2,7 @@
 
 namespace App\Service;
 
+use Symfony\Bundle\SecurityBundle\Security;
 use App\Model\UserModel;
 use Psr\Log\LoggerInterface;
 use App\Security\PasswordHasher;
@@ -17,9 +18,36 @@ class UserService
         private LoggerInterface $logger,
         private PasswordHasher $hasher,
         private SmsService $SmsService,
-        private OTPService $otpService
+        private OTPService $otpService,
+        private Security $security,
     )
     {
+    }
+
+    /**
+     * get logged in user array from token
+     * @return array
+     * return array key error return bool
+     * return array key message define error
+     * return array key data return user array
+     */
+    public function getLoggedInUser(): array
+    {
+        try
+        {
+            $email = $this->security->getUser()->getUserIdentifier();
+            return $this->getUserByEmail($email);
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(500, $error);
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!',
+                'data' => []
+            ];
+        }
     }
 
     /**
