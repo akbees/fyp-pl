@@ -39,9 +39,13 @@ const EventService = {
     });
   },
 
-  getEventList: async (): Promise<any> => {
+  getOrganizerEventList: async (): Promise<any> => {
+    const token = localStorage.getItem('jwt_token');
     return await axios.get(API_BASE_URL + '/my-event', {
       timeout: requestTimeout,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     });
   },
 

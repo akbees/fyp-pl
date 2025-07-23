@@ -36,7 +36,8 @@ class UserService
         try
         {
             $email = $this->security->getUser()->getUserIdentifier();
-            return $this->getUserByEmail($email);
+            $result = $this->getUserByEmail($email);
+            return $result['error'] ? [] : $result['data'];
         }
         catch (Exception $error)
         {
