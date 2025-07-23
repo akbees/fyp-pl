@@ -73,7 +73,7 @@ class MyEventService
     {
         try
         {
-            $loggedInUser = $this->userService->getLoggedInUser()['data'];
+            $loggedInUser = $this->userService->getJWTTokenUser()['data'];
             $datetime = new DateTime(
                 $newEvent['date'] . ' ' . $newEvent['time'],
                 new DateTimeZone('GMT+4')
@@ -128,7 +128,7 @@ class MyEventService
         try
         {
             // get organizer's user id
-            $loggedInUser = $this->userService->getLoggedInUser();
+            $loggedInUser = $this->userService->getJWTTokenUser();
             $list = $this->eventModel->getOrganizerEventList($loggedInUser["id"]);
 
             if (!empty($list))
@@ -229,7 +229,7 @@ class MyEventService
         try
         {
             // get organizer's user id
-            $loggedInUser = $this->userService->getLoggedInUser()['data'];
+            $loggedInUser = $this->userService->getJWTTokenUser()['data'];
             if ($loggedInUser['id'] !== $newData['userId'])
             {
                 return [

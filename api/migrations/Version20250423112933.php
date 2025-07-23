@@ -22,11 +22,11 @@ final class Version20250423112933 extends AbstractMigration
         // create table tbl_ticket_type
         $this->addSql(
             'CREATE TABLE IF NOT EXISTS tbl_ticket_type (
-                    id int NOT NULL AUTO_INCREMENT,
+                    id INT NOT NULL AUTO_INCREMENT,
                     event_id INT NOT NULL,
                     ticket_type varchar(20) NOT NULL,
                     ticket_price varchar(20) NOT NULL,
-                    quantity int NOT NULL,
+                    quantity INT NOT NULL,
                 PRIMARY KEY (id)
             )'
         );

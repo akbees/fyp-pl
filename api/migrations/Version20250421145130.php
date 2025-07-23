@@ -60,7 +60,7 @@ final class Version20250421145130 extends AbstractMigration
             )'
         );
 
-        // make user foreign key on tbl_event referencing table tbl_event_type
+        // make user id foreign key on tbl_event referencing table tbl_user
         $this->addSql(
             'ALTER TABLE tbl_event
                 ADD CONSTRAINT FK_user_id_event

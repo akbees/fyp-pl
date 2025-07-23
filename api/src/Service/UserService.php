@@ -31,7 +31,7 @@ class UserService
      * return array key message define error
      * return array key data return user array
      */
-    public function getLoggedInUser(): array
+    public function getJWTTokenUser(): array
     {
         try
         {
