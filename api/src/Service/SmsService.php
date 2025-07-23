@@ -41,7 +41,18 @@ class SmsService
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to send sms: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return [
                 'error' => true,

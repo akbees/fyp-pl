@@ -11,7 +11,9 @@ use Symfony\Component\Security\Http\Authorization\AccessDeniedHandlerInterface;
 
 class AccessDeniedHandler implements AccessDeniedHandlerInterface
 {
-    public function __construct(private LogModel $logger) {}
+    public function __construct(private LogModel $logger)
+    {
+    }
 
     public function handle(Request $request, AccessDeniedException $accessDeniedException): Response
     {
@@ -29,6 +31,14 @@ class AccessDeniedHandler implements AccessDeniedHandlerInterface
             'levelName' => 'ERROR',
             'channel' => 'request',
             'message' => $message,
+            'context' => json_encode(
+                [
+                    'code' => $accessDeniedException->getCode(),
+                    'file' => $accessDeniedException->getFile(),
+                    'line' => $accessDeniedException->getLine(),
+                    'trace' => $accessDeniedException->getTrace()
+                ]
+            ),
             'occurAt' => $timestamp
         ]);
 

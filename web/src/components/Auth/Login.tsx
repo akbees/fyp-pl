@@ -87,33 +87,33 @@ const Login = () => {
       // check if credentials are valid
       return;
     }
+    try {
+      switchLoader(true);
+      const response: any = await login(validCredentials);
 
-    switchLoader(true);
-    const response: any = await login(validCredentials);
+      if (response.status == 200) {
+        switchLoader(false);
 
-    if (response.status == 200) {
-      switchLoader(false);
-
-      if (response.role == 'ROLE_ADMIN') {
-        navigate('/admin', {replace: true});
-      } else {
-        navigate('/', {replace: true});
+        if (response.role == 'ROLE_ADMIN') {
+          navigate('/admin', {replace: true});
+        } else {
+          navigate('/', {replace: true});
+        }
       }
-    }
-
-    if (response.status == 401) {
+    } catch (error: any) {
       switchLoader(false);
+      if (error.response.data.status == 500 || error.response.data.status == 401) {
+        setFormError(prev => ({
+          ...prev,
+          form: {error: true, message: error.response.data.message},
+        }));
+
+        return;
+      }
+
       setFormError(prev => ({
         ...prev,
-        form: {error: true, message: response.message},
-      }));
-    }
-
-    if (response.status == 500) {
-      switchLoader(false);
-      setFormError(prev => ({
-        ...prev,
-        form: {error: true, message: response.message},
+        form: {error: true, message: 'internal error occurred'},
       }));
     }
   };
@@ -134,7 +134,6 @@ const Login = () => {
               width: '400px',
               paddingY: '20px',
               paddingX: '15px',
-              backgroundColor: 'background.alternate',
             }}>
             <Typography variant="h4" align="center">
               Login

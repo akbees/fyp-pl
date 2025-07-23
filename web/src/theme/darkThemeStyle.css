@@ -1,0 +1,4 @@
+/* apply dark mode for input date and time type */
+input {
+  color-scheme: dark;
+}

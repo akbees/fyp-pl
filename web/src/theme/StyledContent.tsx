@@ -4,7 +4,7 @@ const StyledContent = styled('div', {
   name: 'MuiContent',
   slot: 'root',
 })(({theme}) => ({
-  minHeight: '70vh',
+  minHeight: '75vh',
   backgroundColor: theme.palette.background.default,
   paddingTop: '1rem',
   paddingBottom: '5rem',

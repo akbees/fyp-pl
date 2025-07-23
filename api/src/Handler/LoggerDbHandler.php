@@ -46,6 +46,7 @@ class LoggerDbHandler extends AbstractProcessingHandler
             'levelName' => $logData['level_name'],
             'channel' => $logData['channel'],
             'message' => $logData['message'],
+            'context' => json_encode($logData['context']),
             'occurAt' => $timestamp
         ]);
     }
