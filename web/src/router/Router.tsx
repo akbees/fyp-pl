@@ -39,8 +39,8 @@ const ViewRefundRequest = lazy(
   () => import('../components/admin/refund/ViewRefundRequest')
 );
 const SystemLogList = lazy(() => import('../components/admin/systemLog/SystemLogList'));
-const Error404 = lazy(() => import('../components/Error404'));
-const AccessDenied = lazy(() => import('../components/AccessDenied'));
+const Error404 = lazy(() => import('../components/shared/Error404'));
+const AccessDenied = lazy(() => import('../components/shared/AccessDenied'));
 const ProtectedRoute = lazy(() => import('./ProtectedRoute'));
 
 const AuthLayout = lazy(() => import('../layout/AuthLayout'));
@@ -121,7 +121,7 @@ const Router = () => {
               }
             />
             <Route
-              path="/my-event/view"
+              path="/my-event/view/:eventId"
               element={
                 <ProtectedRoute allowedRoles={['ROLE_ORGANIZER']}>
                   <ViewMyEvent />
@@ -129,7 +129,7 @@ const Router = () => {
               }
             />
             <Route
-              path="/my-event/update"
+              path="/my-event/update/:eventId"
               element={
                 <ProtectedRoute allowedRoles={['ROLE_ORGANIZER']}>
                   <UpdateMyEvent />

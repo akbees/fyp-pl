@@ -72,7 +72,7 @@ security:
     - { path: ^/event/, roles: [PUBLIC_ACCESS] }
     - { path: ^/user/register, roles: PUBLIC_ACCESS }
     - { path: ^/user, roles: IS_AUTHENTICATED_FULLY }
-    - { path: ^/my-event, roles: [ROLE_ORGANIZER] }
+    - { path: ^/my-event/, roles: ROLE_ORGANIZER }
     - { path: ^/role, roles: IS_AUTHENTICATED_FULLY }
 
 when@test:

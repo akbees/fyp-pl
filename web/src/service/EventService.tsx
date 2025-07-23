@@ -8,10 +8,12 @@ const requestTimeout = 60000;
 type TicketType = {id?: string; ticketType: string; price: string; quantity: number};
 
 type MyEventType = {
-  id?: string;
+  id?: number;
+  uSerId?: number;
   title: string;
+  status?: boolean;
   address: string;
-  location: string;
+  location: {lat: number; lng: number};
   date: string;
   time: string;
   capacity: number;
@@ -29,8 +31,33 @@ const EventService = {
 
   createEvent: async (data: MyEventType): Promise<any> => {
     const token = localStorage.getItem('jwt_token');
-
     return await axios.post(API_BASE_URL + '/my-event/add', data, {
+      timeout: requestTimeout,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  },
+
+  getEventList: async (): Promise<any> => {
+    return await axios.get(API_BASE_URL + '/my-event', {
+      timeout: requestTimeout,
+    });
+  },
+
+  getEvent: async (id: number): Promise<any> => {
+    const token = localStorage.getItem('jwt_token');
+    return await axios.get(`${API_BASE_URL}/my-event/${id}`, {
+      timeout: requestTimeout,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  },
+
+  updateEvent: async (data: MyEventType): Promise<any> => {
+    const token = localStorage.getItem('jwt_token');
+    return await axios.post(API_BASE_URL + '/my-event/update', data, {
       timeout: requestTimeout,
       headers: {
         Authorization: `Bearer ${token}`,

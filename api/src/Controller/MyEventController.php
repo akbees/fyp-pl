@@ -44,4 +44,56 @@ final class MyEventController extends AbstractController
             ($result['error']) ? 500 : 200
         );
     }
+
+    #[Route('/my-event', methods: ['GET'], name: 'event_list')]
+    public function getEventList(Request $request): JsonResponse
+    {
+        $result = $this->myEventService->getOrganizerEventList();
+
+        if ($result['error'])
+        {
+            return $this->json(
+                ['message' => $result['message']],
+                500
+            );
+        }
+
+        return $this->json(
+            $result['data'],
+            200
+
+        );
+    }
+
+    #[Route('/my-event/{eventId}', methods: ['GET'], name: 'my_event_id')]
+    public function getEvent(string $eventId): JsonResponse
+    {
+        $result = $this->myEventService->getEventById((int)$eventId);
+
+        if ($result['error'])
+        {
+            return $this->json(
+                ['message' => $result['message']],
+                500
+            );
+        }
+
+        return $this->json(
+            $result['data'],
+            200
+
+        );
+    }
+
+    #[Route('/my-event/update', methods: ['POST'], name: 'update_event')]
+    public function update(Request $request): JsonResponse
+    {
+        $reqData = json_decode($request->getContent(), true);
+        $result = $this->myEventService->updateEvent($reqData);
+
+        return $this->json(
+            ['message' => $result['message']],
+            ($result['error']) ? 500 : 200
+        );
+    }
 }

@@ -22,10 +22,22 @@ import AddPhotoAlternateOutlinedIcon from '@mui/icons-material/AddPhotoAlternate
 import MyEventService from '../../service/EventService';
 import {LoaderContext} from '../../service/LoaderProvider';
 import EventService from '../../service/EventService';
-import CircularLoader from '../CircularLoader';
+import CircularLoader from '../shared/CircularLoader';
 import AlertDialog, {AlertDialogProps} from '../alert/AlertDialog';
 import {useNavigate} from 'react-router';
+import {
+  AdvancedMarker,
+  APIProvider,
+  Map,
+  MapMouseEvent,
+  Pin,
+} from '@vis.gl/react-google-maps';
 
+const VITE_GOOGLE_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
+const VITE_GOOGLE_MAP_ID = import.meta.env.VITE_GOOGLE_MAPS_ID;
+const LocationDefault = {lat: -20.26444, lng: 57.568343};
+
+type LocationType = {lat: number; lng: number};
 type EventType = {id: string; type: string; description: number};
 type TicketType = {ticketType: string; price: string; quantity: number};
 
@@ -33,7 +45,7 @@ type FormDataType = {
   title: string;
   type: number;
   address: string;
-  location: string;
+  location: LocationType;
   date: string;
   time: string;
   capacity: number;
@@ -63,17 +75,16 @@ type FormErrorType = {
 };
 
 const FormDataDefault = {
-  title: 'UB40 Live in Mauritius',
+  title: '',
   type: 0,
-  address: 'SViCC',
-  location: 'https://maps.app.goo.gl/gJsV7mpiq4Cqyux17',
-  date: '2025-07-20',
-  time: '20:00',
-  capacity: 1500,
-  tickets: [{ticketType: 'general', price: '700', quantity: 1500}],
-  banner: 'fakeimage',
-  description:
-    '<p><span style="font-size:18px;">helloworld</span></p><p><span style="font-size:14px;">test api</span></p>',
+  address: '',
+  location: {lat: -20.26444, lng: 57.568343},
+  date: '',
+  time: '',
+  capacity: 0,
+  tickets: [{ticketType: '', price: '', quantity: 0}],
+  banner: '',
+  description: '',
 };
 
 const FormErrorDefault = {
@@ -106,7 +117,7 @@ type CreateMyEventFormProps = {
   eventTypeList: EventType[];
 };
 
-const CreateMyEventForm = (props: CreateMyEventFormProps) => {
+const CreateMyEventForm = ({eventTypeList}: CreateMyEventFormProps) => {
   const editorRef = useRef<ClassicEditor | null>(null);
   const editorWordCountRef = useRef<number>(0);
   const imageUploaderRef = useRef<HTMLInputElement | null>(null);
@@ -117,13 +128,20 @@ const CreateMyEventForm = (props: CreateMyEventFormProps) => {
   const [formError, setFormError] = useState<FormErrorType>(FormErrorDefault);
   const [alertProps, setAlertProps] = useState(AlertDialogDefault);
 
-  const eventTypeList = props.eventTypeList;
-
   const formSchema = YupFormValidator.object().shape({
     title: YupFormValidator.string().required('Title is required'),
     type: YupFormValidator.number().min(1, 'Type is required'),
     address: YupFormValidator.string().required('Address is required'),
-    location: YupFormValidator.string().required('location is required'),
+    location: YupFormValidator.object()
+      .shape({
+        lat: YupFormValidator.number().required('Map location required'),
+        lng: YupFormValidator.number().required('Map location required'),
+      })
+      .test('mapCoordinates', 'Invalid map location', location => {
+        const {lat, lng} = location;
+
+        return lat !== 0 && lng !== 0 && !Number.isNaN(lat) && !Number.isNaN(lng);
+      }),
     date: YupFormValidator.string().required('Date is required'),
     time: YupFormValidator.string().required('Time is required'),
     capacity: YupFormValidator.number()
@@ -148,12 +166,12 @@ const CreateMyEventForm = (props: CreateMyEventFormProps) => {
             .min(1, 'Quantity is required'),
         })
       )
-      .length(1, 'At least one ticket is required'),
+      .min(1, 'At least one ticket is required'),
     banner: YupFormValidator.string().required('Banner is required'),
     description: YupFormValidator.string()
       .required('Description is required')
-      .test('wordCount', 'no of words must not exceed 5000 words', _value => {
-        return editorWordCountRef.current <= 2000;
+      .test('wordCount', 'no of words must not exceed 1000 words', _value => {
+        return editorWordCountRef.current <= 1000;
       })
       .test('imageCount', 'only 5 image is allowed', value => {
         const htmlElement = document.createElement('div');
@@ -227,6 +245,15 @@ const CreateMyEventForm = (props: CreateMyEventFormProps) => {
 
       setFormError({...newErrors, tickets: [...newErrors.tickets]});
       return;
+    }
+  };
+
+  const onMapClickHandler = (event: MapMouseEvent) => {
+    if (event.detail.latLng) {
+      const newLat = event.detail.latLng.lat;
+      const newLng = event.detail.latLng.lng;
+
+      setFormData(prev => ({...prev, location: {lat: newLat, lng: newLng}}));
     }
   };
 
@@ -307,15 +334,13 @@ const CreateMyEventForm = (props: CreateMyEventFormProps) => {
   const formSubmitHandler = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     try {
-      switchLoader(true);
-
       const validFormData = await validateForm();
 
       if (validFormData === undefined) {
-        switchLoader(false);
         return;
       }
 
+      switchLoader(true);
       const response = await MyEventService.createEvent(validFormData);
 
       if (response.status === 200) {
@@ -442,20 +467,44 @@ const CreateMyEventForm = (props: CreateMyEventFormProps) => {
               </Grid>
 
               <Grid size={12}>
-                <TextField
-                  variant="outlined"
-                  label="Location"
-                  type="text"
-                  name="location"
-                  value={formData.location}
-                  error={formError.location.error}
-                  helperText={formError.location.message}
-                  onChange={event =>
-                    setFormData(prev => ({...prev, location: event.target.value}))
-                  }
-                  required
-                  fullWidth
-                />
+                <APIProvider apiKey={VITE_GOOGLE_API_KEY}>
+                  <Map
+                    mapId={VITE_GOOGLE_MAP_ID}
+                    style={{width: '100%', height: '70vH'}}
+                    defaultCenter={{lat: LocationDefault.lat, lng: LocationDefault.lng}}
+                    defaultZoom={10}
+                    gestureHandling={'greedy'}
+                    disableDefaultUI={true}
+                    onClick={onMapClickHandler}>
+                    <AdvancedMarker
+                      key={'eventLocation'}
+                      position={{lat: formData.location.lat, lng: formData.location.lng}}
+                      clickable={true}>
+                      <Pin
+                        scale={1.4}
+                        background={'#754ccd'}
+                        glyphColor={'#000'}
+                        borderColor={'#bb449d'}
+                      />
+                    </AdvancedMarker>
+                  </Map>
+                </APIProvider>
+
+                {formError.location.error ? (
+                  <Typography
+                    variant="body1"
+                    color="error"
+                    sx={{fontSize: '0.65rem', marginLeft: '15px', marginTop: '5px'}}>
+                    {formError.location.message}
+                  </Typography>
+                ) : (
+                  <Typography
+                    variant="body1"
+                    color="info"
+                    sx={{fontSize: '0.65rem', marginLeft: '15px', marginTop: '5px'}}>
+                    {'click on the map to pick location'}
+                  </Typography>
+                )}
               </Grid>
 
               <Grid size={6} spacing={1}>
@@ -517,7 +566,7 @@ const CreateMyEventForm = (props: CreateMyEventFormProps) => {
 
               <Grid size={12} sx={{display: 'flex', justifyContent: 'space-between'}}>
                 <Typography variant="body1" color="#ffffff">
-                  Ticket:
+                  Tickets:
                 </Typography>
                 <Button variant="contained" color="success" onClick={addTicket}>
                   Add Ticket
@@ -662,7 +711,7 @@ const CreateMyEventForm = (props: CreateMyEventFormProps) => {
 
                   <Box sx={{display: 'flex', justifyContent: 'space-between'}}>
                     <Typography variant="body1" color="secondary">
-                      Word limit: 2000
+                      Word limit: 1000
                     </Typography>
                     <Typography variant="body1" color="secondary">
                       {'No of Words: ' + editorWordCountRef.current}
@@ -702,6 +751,8 @@ const CreateMyEventForm = (props: CreateMyEventFormProps) => {
 
 const CreateMyEvent = () => {
   const [eventTypeList, setEventTypeList] = useState<EventType[] | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (eventTypeList === null) {
@@ -710,8 +761,22 @@ const CreateMyEvent = () => {
   }, []);
 
   const fetchEventTypeList = async () => {
-    const response = await EventService.getEventTypeList();
-    setEventTypeList(response.data);
+    try {
+      setIsLoading(true);
+      const response = await EventService.getEventTypeList();
+      if (response.status === 200) {
+        setIsLoading(false);
+        setEventTypeList(response.data);
+      }
+    } catch (error: any) {
+      setIsLoading(false);
+      if (error.response && error.response.status === 500) {
+        setError(error.response.message);
+        return;
+      }
+
+      setError('An error occurred while loading form');
+    }
   };
 
   return (
@@ -720,13 +785,34 @@ const CreateMyEvent = () => {
         <Box>
           <Typography variant="h4">Create My Event</Typography>
         </Box>
+
+        {error !== null ? (
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'center',
+            }}>
+            <Typography
+              variant="body1"
+              sx={{
+                color: '#141414',
+                backgroundColor: 'error.main',
+                borderRadius: 8,
+                textAlign: 'center',
+                fontWeight: 'bold',
+                px: 1,
+              }}>
+              {error}
+            </Typography>
+          </Box>
+        ) : null}
       </Container>
 
-      {eventTypeList === null ? (
-        <CircularLoader />
-      ) : (
+      {isLoading && error === null ? <CircularLoader /> : null}
+
+      {eventTypeList !== null ? (
         <CreateMyEventForm eventTypeList={eventTypeList} />
-      )}
+      ) : null}
     </>
   );
 };

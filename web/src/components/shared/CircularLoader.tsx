@@ -14,7 +14,7 @@ const CircularLoader = () => {
           alignItems: 'center',
         }}>
         <CircularProgress color="secondary" size={50} />
-        <Typography variant="h4" align="center">
+        <Typography variant="h4" align="center" ml={2}>
           Loading...
         </Typography>
       </Container>

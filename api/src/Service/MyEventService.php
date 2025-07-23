@@ -115,4 +115,168 @@ class MyEventService
             ];
         }
     }
+
+    /**
+     * get organizer's list of event
+     * @return array 
+     * return array key error return bool
+     * return array key message define error
+     * return array key data return list of event
+     */
+    public function getOrganizerEventList(): array
+    {
+        try
+        {
+            // get organizer's user id
+            $loggedInUser = $this->userService->getLoggedInUser();
+            $list = $this->eventModel->getOrganizerEventList($loggedInUser["id"]);
+
+            if (!empty($list))
+            {
+                return [
+                    'error' => false,
+                    'data' => $list
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => "Event list not found"
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to retrieve list of events: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!',
+                'data' => []
+            ];
+        }
+    }
+
+    /**
+     * get event data by id
+     * @param int $eventId the id of the event
+     * @return array 
+     * return array key error return bool
+     * return array key message define error
+     * return array key data return list of event
+     */
+    public function getEventById(int $eventId): array
+    {
+        try
+        {
+            $event = $this->eventModel->getEventById($eventId);
+
+            if (!empty($event['id']))
+            {
+                return [
+                    'error' => false,
+                    'data' => $event
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => "Event not found"
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to retrieve event: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!',
+                'data' => []
+            ];
+        }
+    }
+
+    /**
+     * update event data
+     * @param array $newData hold the new data of the event
+     * @return array
+     * return array key error return bool
+     * return array key message define error
+     */
+    public function updateEvent(array $newData)
+    {
+        try
+        {
+            // get organizer's user id
+            $loggedInUser = $this->userService->getLoggedInUser()['data'];
+            if ($loggedInUser['id'] !== $newData['userId'])
+            {
+                return [
+                    'error' => true,
+                    'message' => 'User do not have permission to update this event'
+                ];
+            }
+
+            $datetime = new DateTime(
+                $newData['date'] . ' ' . $newData['time'],
+                new DateTimeZone('GMT+4')
+            );
+            $newData['timestamp'] = $datetime->format('Y-m-d H:i:s');
+            $isEventUpdated = $this->eventModel->updateEvent($newData);
+
+            if ($isEventUpdated)
+            {
+                return [
+                    'error' => false,
+                    'message' => 'Event update successfully'
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => 'Failed to update event!'
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to update event data: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
 }

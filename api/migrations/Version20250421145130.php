@@ -47,13 +47,15 @@ final class Version20250421145130 extends AbstractMigration
             'CREATE TABLE IF NOT EXISTS tbl_event (
                     id int NOT NULL AUTO_INCREMENT,
                     user_id int NOT NULL,
-                    title varchar(20) NOT NULL,
-                    address varchar(45) NOT NULL,
-                    location varchar(45) NOT NULL,
+                    title varchar(75) NOT NULL,
+                    address varchar(75) NOT NULL,
+                    location varchar(80) NOT NULL,
                     date datetime NOT NULL,
+                    capacity int NOT NULL,
                     banner MEDIUMTEXT NOT NULL,
                     event_desc MEDIUMTEXT NOT NULL,
                     event_type INT,
+                    status INT,
                 PRIMARY KEY (id)
             )'
         );

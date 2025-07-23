@@ -1,5 +1,5 @@
 import {createContext, FC, PropsWithChildren, useState} from 'react';
-import Loader from '../components/Loader';
+import Loader from '../components/shared/Loader';
 
 type LoaderContextType = {
   isLoaderOn: boolean;
