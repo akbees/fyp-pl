@@ -5,18 +5,13 @@ import OTPVerificationForm from './OTPVerificationForm';
 import {ResetPasswordContext} from '../../../service/ResetPasswordProvider';
 
 const ResetPassword = () => {
-  const {step, email, otp} = useContext(ResetPasswordContext);
+  const {step} = useContext(ResetPasswordContext);
 
   return (
     <>
       {step === 0 && <FindAccountForm />}
       {step === 1 && <OTPVerificationForm />}
       {step === 2 && <NewPasswordForm />}
-      {'step: ' + step}
-      <br />
-      {'email: ' + email}
-      <br />
-      {'OTP: ' + otp}
     </>
   );
 };

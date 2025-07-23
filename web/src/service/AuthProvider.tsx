@@ -25,10 +25,10 @@ export const AuthContext = createContext<AuthContextType>(AuthContextDefault);
 const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
   const [userData, setUserData] = useState<UserDataType>({username: '', role: ''});
+  const token = localStorage.getItem('jwt_token');
 
   useEffect(() => {
-    const token = localStorage.getItem('jwt_token');
-    if (token != null) {
+    if (token != null && !isLoggedIn) {
       const decode: {username: string; roles: string[]} = jwtDecode(token);
 
       setIsLoggedIn(true);
@@ -69,7 +69,12 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
     clearUserData: clearUserData,
   };
 
-  return <AuthContext.Provider value={AuthContextValue}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={AuthContextValue}>
+      {token === null ? children : null}
+      {token !== null && isLoggedIn ? children : null}
+    </AuthContext.Provider>
+  );
 };
 
 export default AuthProvider;

@@ -1,4 +1,5 @@
 import {createTheme} from '@mui/material';
+import './darkThemeStyle.css';
 
 const Theme = createTheme({
   components: {
@@ -16,11 +17,22 @@ const Theme = createTheme({
           input: {
             color: '#c2afe9',
           },
+          '& .MuiOutlinedInput-notchedOutline': {
+            borderColor: 'rgba(70, 70, 70, 1)',
+          },
+        },
+      },
+    },
+    MuiFormHelperText: {
+      styleOverrides: {
+        root: {
+          fontSize: '0.65rem',
         },
       },
     },
   },
   palette: {
+    mode: 'dark',
     primary: {
       main: '#754ccd',
       light: '#c2afe9',
@@ -61,13 +73,13 @@ const Theme = createTheme({
     background: {
       default: 'rgb(37, 37, 37)',
       alternate: '#2e2e2e',
-      paper: 'rgb(42, 42, 42)',
+      paper: 'rgba(0, 0, 0, 1)',
     },
     action: {
-      active: 'rgb(228, 180, 216)',
-      hover: 'rgb(90, 90, 90)',
+      active: 'rgba(0, 0, 0, 1)',
+      hover: 'rgb(37,37,37)',
       hoverOpacity: 0.04,
-      selected: 'rgb(255,255,255)',
+      selected: 'rgba(0, 0, 0, 1)',
       selectedOpacity: 0.8,
       disabled: 'rgba(179, 179, 179, 0.4)',
       disabledBackground: 'rgba(200, 200, 200, 0.3 )',
@@ -123,36 +135,42 @@ const Theme = createTheme({
       fontWeight: 700,
       fontSize: '3.5rem',
       lineHeight: 1.5,
+      textTransform: 'capitalize',
     },
     h2: {
       fontFamily: 'Open Sans, Helvetica, Arial, sans-serif',
       fontWeight: 700,
       fontSize: '3.1rem',
       lineHeight: 1.5,
+      textTransform: 'capitalize',
     },
     h3: {
       fontFamily: 'Open Sans, Helvetica, Arial, sans-serif',
       fontWeight: 700,
       fontSize: '2.5rem',
       lineHeight: 1.5,
+      textTransform: 'capitalize',
     },
     h4: {
       fontFamily: 'Open Sans, Helvetica, Arial, sans-serif',
       fontWeight: 700,
       fontSize: '2.1rem',
       lineHeight: 1.5,
+      textTransform: 'capitalize',
     },
     h5: {
       fontFamily: 'Open Sans, Helvetica, Arial, sans-serif',
       fontWeight: 500,
       fontSize: '1.5rem',
       lineHeight: 1.5,
+      textTransform: 'capitalize',
     },
     h6: {
       fontFamily: 'Open Sans, Helvetica, Arial, sans-serif',
       fontWeight: 500,
       fontSize: '1.2rem',
       lineHeight: 1.5,
+      textTransform: 'capitalize',
     },
     subtitle1: {
       fontFamily: 'Open Sans, Helvetica, Arial, sans-serif',

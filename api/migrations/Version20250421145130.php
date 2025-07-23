@@ -33,27 +33,41 @@ final class Version20250421145130 extends AbstractMigration
         $this->addSql(
             'INSERT INTO tbl_event_type (event_type, event_type_desc)
             VALUES
-                ("private", "closed door private events"),
-                ("workshop", "presentation session"),
-                ("musical", "musical concert show"),
-                ("football", "football competition matches"),
                 ("cinema", "movies on big screen"),
-                ("theatre", "live drama")'
+                ("concerts", "live shows"),
+                ("football", "football competition matches"),
+                ("musical", "musical concert show"),
+                ("private", "closed door private events"),
+                ("theatre", "live drama"),
+                ("workshop", "presentation session")'
         );
 
         // create table tbl_event
         $this->addSql(
             'CREATE TABLE IF NOT EXISTS tbl_event (
                     id int NOT NULL AUTO_INCREMENT,
-                    title varchar(20) NOT NULL,
-                    address varchar(45) NOT NULL,
-                    location varchar(45) NOT NULL,
+                    user_id int NOT NULL,
+                    title varchar(75) NOT NULL,
+                    address varchar(75) NOT NULL,
+                    location varchar(80) NOT NULL,
                     date datetime NOT NULL,
-                    poster_url varchar(45) NOT NULL,
-                    event_desc varchar(255) NOT NULL,
+                    capacity int NOT NULL,
+                    banner MEDIUMTEXT NOT NULL,
+                    event_desc MEDIUMTEXT NOT NULL,
                     event_type INT,
+                    status INT,
                 PRIMARY KEY (id)
             )'
+        );
+
+        // make user id foreign key on tbl_event referencing table tbl_user
+        $this->addSql(
+            'ALTER TABLE tbl_event
+                ADD CONSTRAINT FK_user_id_event
+                FOREIGN KEY (user_id)
+                REFERENCES tbl_user (id)
+                ON DELETE CASCADE
+                ON UPDATE CASCADE'
         );
 
         // make event_type foreign key on tbl_event referencing table tbl_event_type
@@ -62,13 +76,15 @@ final class Version20250421145130 extends AbstractMigration
                 ADD CONSTRAINT FK_event_type
                 FOREIGN KEY (event_type)
                 REFERENCES tbl_event_type (id)
-                ON DELETE SET NULL'
+                ON DELETE SET NULL
+                ON UPDATE SET NULL'
         );
     }
 
     // reverse mysql commands from method up
     public function down(Schema $schema): void
     {
+        $this->addSql('ALTER TABLE tbl_event DROP FOREIGN KEY FK_user_id');
         $this->addSql('ALTER TABLE tbl_event DROP FOREIGN KEY FK_event_type');
         $this->addSql('TRUNCATE TABLE tbl_event_type');
         $this->addSql('DROP TABLE tbl_event_type');

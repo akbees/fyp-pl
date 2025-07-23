@@ -1,44 +1,56 @@
+import {lazy} from 'react';
 import {BrowserRouter} from 'react-router';
-import AuthLayout from '../layout/AuthLayout';
-import ResetPassword from '../components/Auth/resetPassword/ResetPassword';
-import MainLayout from '../layout/MainLayout';
-import Home from '../components/home/Home';
-import ContactUs from '../components/home/ContactUs';
-import AboutUs from '../components/home/AboutUs';
-import Account from '../components/account/Account';
-import UpdateAccount from '../components/account/UpdateAccount';
-import DeleteAccount from '../components/account/DeleteAccount';
-import EventList from '../components/event/EventList';
-import EventDetail from '../components/event/EventDetail';
-import EventBooking from '../components/event/EventBooking';
-import MyEvent from '../components/myEvent/MyEvent';
-import ViewMyEvent from '../components/myEvent/ViewMyEvent';
-import UpdateMyEvent from '../components/myEvent/UpdateMyEvent';
-import MyBooking from '../components/myBooking/MyBooking';
-import ViewMyBooking from '../components/myBooking/ViewMyBooking';
-import CancelMyBooking from '../components/myBooking/CancelMyBooking';
+import {Routes, Route} from 'react-router';
+import EventService from '../service/EventService';
+
+const MainLayout = lazy(() => import('../layout/MainLayout'));
+const Home = lazy(() => import('../components/home/Home'));
+const MuiTheme = lazy(() => import('../components/home/MuiTheme'));
+const ContactUs = lazy(() => import('../components/home/ContactUs'));
+const AboutUs = lazy(() => import('../components/home/AboutUs'));
+const Account = lazy(() => import('../components/account/Account'));
+const UpdateAccount = lazy(() => import('../components/account/UpdateAccount'));
+const DeleteAccount = lazy(() => import('../components/account/DeleteAccount'));
+const EventList = lazy(() => import('../components/event/EventList'));
+const EventDetail = lazy(() => import('../components/event/EventDetail'));
+const EventBooking = lazy(() => import('../components/event/EventBooking'));
+const MyEvent = lazy(() => import('../components/myEvent/MyEvent'));
+const CreateMyEvent = lazy(() => import('../components/myEvent/CreateMyEvent'));
+const ViewMyEvent = lazy(() => import('../components/myEvent/ViewMyEvent'));
+const UpdateMyEvent = lazy(() => import('../components/myEvent/UpdateMyEvent'));
+const MyBooking = lazy(() => import('../components/myBooking/MyBooking'));
+const ViewMyBooking = lazy(() => import('../components/myBooking/ViewMyBooking'));
+const CancelMyBooking = lazy(() => import('../components/myBooking/CancelMyBooking'));
 
 // admin components
-import AdminLayout from '../layout/AdminLayout';
-import Dashboard from '../components/admin/Dashboard';
-import UserList from '../components/admin/user/UserList';
-import ViewUser from '../components/admin/user/ViewUser';
-import UpdateUser from '../components/admin/user/UpdateUser';
-import AdminEventList from '../components/admin/event/AdminEventList';
-import ViewAdminEventList from '../components/admin/event/ViewAdminEventList';
-import SystemLogList from '../components/admin/systemLog/SystemLogList';
-import MuiTheme from '../components/home/MuiTheme';
-import RefundRequestList from '../components/admin/refund/RefundRequestList';
-import ViewRefundRequest from '../components/admin/refund/ViewRefundRequest';
-import Error404 from '../components/Error404';
-import AccessDenied from '../components/AccessDenied';
-import ProtectedRoute from './ProtectedRoute';
+const AdminLayout = lazy(() => import('../layout/AdminLayout'));
+const Dashboard = lazy(() => import('../components/admin/Dashboard'));
+const UserList = lazy(() => import('../components/admin/user/UserList'));
+const ViewUser = lazy(() => import('../components/admin/user/ViewUser'));
+const UpdateUser = lazy(() => import('../components/admin/user/UpdateUser'));
+const AdminEventList = lazy(() => import('../components/admin/event/AdminEventList'));
+const ViewAdminEventList = lazy(
+  () => import('../components/admin/event/ViewAdminEventList')
+);
+const RefundRequestList = lazy(
+  () => import('../components/admin/systemLog/SystemLogList')
+);
+const ViewRefundRequest = lazy(
+  () => import('../components/admin/refund/ViewRefundRequest')
+);
+const SystemLogList = lazy(() => import('../components/admin/systemLog/SystemLogList'));
+const Error404 = lazy(() => import('../components/shared/Error404'));
+const AccessDenied = lazy(() => import('../components/shared/AccessDenied'));
+const ProtectedRoute = lazy(() => import('./ProtectedRoute'));
 
-import {Routes, Route} from 'react-router';
-import Login from '../components/Auth/Login';
-import SignUpMember from '../components/Auth/SignUpMember';
-import SignUpOrganizer from '../components/Auth/SignUpOrganizer';
-import ResetPasswordProvider from '../service/ResetPasswordProvider';
+const AuthLayout = lazy(() => import('../layout/AuthLayout'));
+const Login = lazy(() => import('../components/Auth/Login'));
+const SignUpMember = lazy(() => import('../components/Auth/SignUpMember'));
+const SignUpOrganizer = lazy(() => import('../components/Auth/SignUpOrganizer'));
+const ResetPasswordProvider = lazy(() => import('../service/ResetPasswordProvider'));
+const ResetPassword = lazy(
+  () => import('../components/Auth/resetPassword/ResetPassword')
+);
 
 const Router = () => {
   return (
@@ -100,7 +112,16 @@ const Router = () => {
               }
             />
             <Route
-              path="/my-event/view"
+              path="/my-event/create"
+              loader={() => EventService.getEventTypeList}
+              element={
+                <ProtectedRoute allowedRoles={['ROLE_ORGANIZER']}>
+                  <CreateMyEvent />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/my-event/view/:eventId"
               element={
                 <ProtectedRoute allowedRoles={['ROLE_ORGANIZER']}>
                   <ViewMyEvent />
@@ -108,7 +129,7 @@ const Router = () => {
               }
             />
             <Route
-              path="/my-event/update"
+              path="/my-event/update/:eventId"
               element={
                 <ProtectedRoute allowedRoles={['ROLE_ORGANIZER']}>
                   <UpdateMyEvent />

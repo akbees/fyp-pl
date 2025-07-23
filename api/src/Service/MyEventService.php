@@ -1,0 +1,282 @@
+<?php
+
+namespace App\Service;
+
+use App\Model\EventModel;
+use App\Service\UserService;
+use Psr\Log\LoggerInterface;
+use DateTimeZone;
+use DateTime;
+use \Exception;
+
+/**
+ * service to connect with model and serve controller for handling request on my-event
+ */
+class MyEventService
+{
+    public function __construct(
+        private LoggerInterface $logger,
+        private UserService $userService,
+        private EventModel $eventModel
+    )
+    {
+    }
+
+    /**
+     * get list of event type
+     * @return array 
+     * return array key error return bool
+     * return array key message define error
+     * return array key data return list of event type
+     */
+    public function getEventTypeList(): array
+    {
+        try
+        {
+            $list = $this->eventModel->getEventTypeList();
+            return [
+                'error' => false,
+                'data' => $list
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to retrieve event types: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!',
+                'data' => []
+            ];
+        }
+    }
+
+    /**
+     * create new event
+     * @param array $newEvent hold the data of the new event
+     * @return array
+     * return array key error return bool
+     * return array key message define error
+     */
+    public function createEvent(array $newEvent)
+    {
+        try
+        {
+            $loggedInUser = $this->userService->getJWTTokenUser()['data'];
+            $datetime = new DateTime(
+                $newEvent['date'] . ' ' . $newEvent['time'],
+                new DateTimeZone('GMT+4')
+            );
+            $newEvent['timestamp'] = $datetime->format('Y-m-d H:i:s');
+            $isEventCreated = $this->eventModel->addEvent($loggedInUser['id'], $newEvent);
+
+            if ($isEventCreated)
+            {
+                return [
+                    'error' => false,
+                    'message' => 'New Event created successfully'
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => 'Failed to create new event!'
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to create new event: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+
+    /**
+     * get organizer's list of event
+     * @return array 
+     * return array key error return bool
+     * return array key message define error
+     * return array key data return list of event
+     */
+    public function getOrganizerEventList(): array
+    {
+        try
+        {
+            // get organizer's user id
+            $loggedInUser = $this->userService->getJWTTokenUser();
+            $list = $this->eventModel->getOrganizerEventList($loggedInUser["id"]);
+
+            if (!empty($list))
+            {
+                return [
+                    'error' => false,
+                    'data' => $list
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => "Event list not found"
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to retrieve list of events: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!',
+                'data' => []
+            ];
+        }
+    }
+
+    /**
+     * get event data by id
+     * @param int $eventId the id of the event
+     * @return array 
+     * return array key error return bool
+     * return array key message define error
+     * return array key data return list of event
+     */
+    public function getEventById(int $eventId): array
+    {
+        try
+        {
+            $event = $this->eventModel->getEventById($eventId);
+
+            if (!empty($event['id']))
+            {
+                return [
+                    'error' => false,
+                    'data' => $event
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => "Event not found"
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to retrieve event: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!',
+                'data' => []
+            ];
+        }
+    }
+
+    /**
+     * update event data
+     * @param array $newData hold the new data of the event
+     * @return array
+     * return array key error return bool
+     * return array key message define error
+     */
+    public function updateEvent(array $newData)
+    {
+        try
+        {
+            // get organizer's user id
+            $loggedInUser = $this->userService->getJWTTokenUser()['data'];
+            if ($loggedInUser['id'] !== $newData['userId'])
+            {
+                return [
+                    'error' => true,
+                    'message' => 'User do not have permission to update this event'
+                ];
+            }
+
+            $datetime = new DateTime(
+                $newData['date'] . ' ' . $newData['time'],
+                new DateTimeZone('GMT+4')
+            );
+            $newData['timestamp'] = $datetime->format('Y-m-d H:i:s');
+            $isEventUpdated = $this->eventModel->updateEvent($newData);
+
+            if ($isEventUpdated)
+            {
+                return [
+                    'error' => false,
+                    'message' => 'Event update successfully'
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => 'Failed to update event!'
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to update event data: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+}

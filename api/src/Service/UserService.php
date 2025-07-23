@@ -2,6 +2,7 @@
 
 namespace App\Service;
 
+use Symfony\Bundle\SecurityBundle\Security;
 use App\Model\UserModel;
 use Psr\Log\LoggerInterface;
 use App\Security\PasswordHasher;
@@ -17,9 +18,47 @@ class UserService
         private LoggerInterface $logger,
         private PasswordHasher $hasher,
         private SmsService $SmsService,
-        private OTPService $otpService
+        private OTPService $otpService,
+        private Security $security,
     )
     {
+    }
+
+    /**
+     * get logged in user array from token
+     * @return array
+     * return array key error return bool
+     * return array key message define error
+     * return array key data return user array
+     */
+    public function getJWTTokenUser(): array
+    {
+        try
+        {
+            $email = $this->security->getUser()->getUserIdentifier();
+            return $this->getUserByEmail($email);
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to get logged in user from token: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!',
+                'data' => []
+            ];
+        }
     }
 
     /**
@@ -51,7 +90,18 @@ class UserService
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to retrieve users: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return [
                 'error' => true,
@@ -91,7 +141,18 @@ class UserService
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to retrieve user by id: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return [
                 'error' => true,
@@ -132,7 +193,18 @@ class UserService
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to retrieve user by email: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return [
                 'error' => true,
@@ -173,7 +245,18 @@ class UserService
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to add user: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return [
                 'error' => true,
@@ -211,7 +294,18 @@ class UserService
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to update user: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return [
                 'error' => true,
@@ -248,7 +342,18 @@ class UserService
         }
         catch (Exception $error)
         {
-            $this->logger->log(500, $error);
+            $this->logger->log(
+                500,
+                'failed to remove user: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
 
             return [
                 'error' => true,

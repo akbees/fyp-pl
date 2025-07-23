@@ -8,11 +8,11 @@ function App() {
   return (
     <>
       <LoaderProvider>
-        <ThemeProvider theme={Theme}>
-          <AuthProvider>
+        <AuthProvider>
+          <ThemeProvider theme={Theme}>
             <Router />
-          </AuthProvider>
-        </ThemeProvider>
+          </ThemeProvider>
+        </AuthProvider>
       </LoaderProvider>
     </>
   );
