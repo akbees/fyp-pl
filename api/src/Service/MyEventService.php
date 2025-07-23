@@ -229,7 +229,7 @@ class MyEventService
         try
         {
             // get organizer's user id
-            $loggedInUser = $this->userService->getJWTTokenUser()['data'];
+            $loggedInUser = $this->userService->getJWTTokenUser();
             if ($loggedInUser['id'] !== $newData['userId'])
             {
                 return [
