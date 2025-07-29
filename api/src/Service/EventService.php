@@ -12,7 +12,7 @@ use \Exception;
 /**
  * service to connect with model and serve controller for handling request on my-event
  */
-class MyEventService
+class EventService
 {
     public function __construct(
         private LoggerInterface $logger,
@@ -20,6 +20,55 @@ class MyEventService
         private EventModel $eventModel
     )
     {
+    }
+
+    /**
+     * get list of event
+     * @return array 
+     * return array key error return bool
+     * return array key message define error
+     * return array key data return list of event
+     */
+    public function getEventList(): array
+    {
+        try
+        {
+            $list = $this->eventModel->getEventList();
+
+            if (!empty($list))
+            {
+                return [
+                    'error' => false,
+                    'data' => $list
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => "Event list not found"
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to retrieve list of events: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!',
+                'data' => []
+            ];
+        }
     }
 
     /**
@@ -44,6 +93,47 @@ class MyEventService
             $this->logger->log(
                 500,
                 'failed to retrieve event types: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!',
+                'data' => []
+            ];
+        }
+    }
+
+    /**
+     * get list of event ticket
+     * @param int $eventId the id of the event
+     * @return array 
+     * return array key error return bool
+     * return array key message define error
+     * return array key data return list of event type
+     */
+    public function getEventTicketList(int $eventId): array
+    {
+        try
+        {
+            $list = $this->eventModel->getEventTicketList($eventId);
+            return [
+                'error' => false,
+                'data' => $list
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to retrieve event ticket list: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),
@@ -135,6 +225,7 @@ class MyEventService
             {
                 return [
                     'error' => false,
+                    'code' => 403,
                     'data' => $list
                 ];
             }

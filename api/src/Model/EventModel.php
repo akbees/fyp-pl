@@ -17,6 +17,46 @@ class EventModel
     }
 
     /**
+     * fetch event list
+     * @return array 
+     * on success return array
+     * on failure return empty array
+     */
+    public function getEventList(): array
+    {
+        try
+        {
+            $sql = 'SELECT t1.id, t1.title, t1.address, t1.date, t1.banner, 
+                    t2.event_type AS type
+	                FROM tbl_event AS t1
+                    INNER JOIN tbl_event_type AS t2
+                    ON t1.event_type =  t2.id
+                    WHERE t1.status = 1';
+            $stmt = $this->connection->prepare($sql);
+            $result = $stmt->executeQuery()->fetchAllAssociative();
+
+            return (!empty($result)) ? $result : [];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to fetch organzier\'s event list: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [];
+        }
+    }
+
+    /**
      * fetch list of event type
      * @return array
      * on success return array
@@ -37,6 +77,46 @@ class EventModel
             $this->logger->log(
                 500,
                 'failed to fetch event types: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [];
+        }
+    }
+
+    /**
+     * fetch list of event ticket
+     * @param int $eventId the id of the event
+     * @return array
+     * on success return array
+     * on failure return empty array
+     */
+    public function getEventTicketList(int $eventId): array
+    {
+        try
+        {
+            $sql = 'SELECT id, event_id as eventId, ticket_type as ticketType,
+                            ticket_price as price, quantity
+                    FROM tbl_ticket_type as t1
+                    WHERE t1.event_id = :eventId';
+            $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue('eventId', $eventId);
+            $result = $stmt->executeQuery()->fetchAllAssociative();
+
+            return (!empty($result)) ? $result : [];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to fetch event ticket list: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),

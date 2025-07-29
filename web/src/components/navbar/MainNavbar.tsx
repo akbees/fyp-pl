@@ -1,8 +1,9 @@
 import {NavLink, useNavigate} from 'react-router';
+import {useLocation} from 'react-router';
 import logo from './../../assets/images/logo.png';
 import MenuIcon from '@mui/icons-material/Menu';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import {useState, MouseEvent, useContext} from 'react';
+import {useState, MouseEvent, useContext, useEffect} from 'react';
 import AppBar from '@mui/material/AppBar';
 import Container from '@mui/material/Container';
 import Toolbar from '@mui/material/Toolbar';
@@ -15,29 +16,51 @@ import {StyledLinkNav, StyledLinkMenu} from '../../theme/StyledLink';
 import {AuthContext} from '../../service/AuthProvider';
 
 const pages = [
-  {id: 1, label: 'theme', path: '/theme'},
-  {id: 2, label: 'my booking', path: '/my-booking'},
-  {id: 3, label: 'my event', path: '/my-event'},
-  {id: 4, label: 'contact us', path: '/contact-us'},
-  {id: 5, label: 'about us', path: '/about-us'},
-  {id: 6, label: 'admin', path: '/admin'},
+  {label: 'theme', path: '/theme', access: ['Guest']},
+  {
+    label: 'events',
+    path: '/event',
+    access: ['Guest', 'ROLE_MEMBER'],
+  },
+  {label: 'my booking', path: '/my-booking', access: ['ROLE_MEMBER']},
+  {label: 'my event', path: '/my-event', access: ['ROLE_ORGANIZER']},
+  {
+    label: 'contact us',
+    path: '/contact-us',
+    access: ['Guest', 'ROLE_MEMBER', 'ROLE_ORGANIZER'],
+  },
+  {
+    label: 'about us',
+    path: '/about-us',
+    access: ['Guest', 'ROLE_MEMBER', 'ROLE_ORGANIZER'],
+  },
 ];
+
 const userLinks = [
-  {id: 1, label: 'account', path: '/account'},
-  {id: 2, label: 'login', path: '/login'},
-  {id: 3, label: 'member signup', path: '/signup/member'},
-  {id: 4, label: 'organizer signup', path: '/signup/organizer'},
-  {id: 5, label: 'reset password', path: '/reset-password'},
+  {
+    label: 'account',
+    path: '/account',
+    access: ['ROLE_MEMBER', 'ROLE_ORGANIZER', 'ROLE_ADMIN'],
+  },
+  {label: 'login', path: '/login', access: ['Guest']},
+  {label: 'member signup', path: '/signup/member', access: ['Guest']},
+  {label: 'organizer signup', path: '/signup/organizer', access: ['Guest']},
 ];
 
 const MainNavbar = () => {
   const {clearUserData, userData, isLoggedIn} = useContext(AuthContext);
   const navigate = useNavigate();
+  const location = useLocation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   const [anchorElNav, setAnchorElNav] = useState<null | HTMLElement>(null);
   const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
+
+  useEffect(() => {
+    // scroll to the top when routes changes
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }, [location]);
 
   const handleOpenNavMenu = (event: MouseEvent<HTMLElement>) => {
     setAnchorElNav(event.currentTarget);
@@ -97,12 +120,15 @@ const MainNavbar = () => {
               display: {xs: 'none', md: 'flex'},
             }}>
             <Stack direction="row" spacing={2}>
-              {pages.map(page => {
-                return (
-                  <StyledLinkNav end to={page.path} key={page.id.toString()}>
-                    {page.label}
-                  </StyledLinkNav>
-                );
+              {pages.map((page, index) => {
+                if (page.access.includes(userData.role)) {
+                  return (
+                    <StyledLinkNav end to={page.path} key={index}>
+                      {page.label}
+                    </StyledLinkNav>
+                  );
+                }
+                return null;
               })}
             </Stack>
           </Box>
@@ -111,15 +137,9 @@ const MainNavbar = () => {
             sx={{
               display: {xs: 'none', md: 'flex'},
             }}>
-            {isLoggedIn ? (
-              <Typography variant="body1" sx={{alignContent: 'space-around'}}>
-                {userData.username}
-              </Typography>
-            ) : (
-              <Typography variant="body1" sx={{alignContent: 'space-around'}}>
-                {'Guest'}
-              </Typography>
-            )}
+            <Typography variant="body1" sx={{alignContent: 'space-around'}}>
+              {userData.username}
+            </Typography>
             <IconButton onClick={handleOpenUserMenu}>
               <AccountCircleIcon sx={{color: 'secondary.light'}} />
             </IconButton>
@@ -142,14 +162,21 @@ const MainNavbar = () => {
               }}
               open={Boolean(anchorElUser)}
               onClose={handleCloseUserMenu}>
-              {userLinks.map(link => (
-                <StyledLinkMenu key={link.id} onClick={() => navigateTo(link.path)}>
-                  {link.label}
+              {userLinks.map((link, index) => {
+                if (link.access.includes(userData.role)) {
+                  return (
+                    <StyledLinkMenu key={index} onClick={() => navigateTo(link.path)}>
+                      {link.label}
+                    </StyledLinkMenu>
+                  );
+                }
+                return null;
+              })}
+              {userData.role === 'Guest' ? null : (
+                <StyledLinkMenu onClick={event => logoutHandler(event)}>
+                  Logout
                 </StyledLinkMenu>
-              ))}
-              <StyledLinkMenu onClick={event => logoutHandler(event)}>
-                Logout
-              </StyledLinkMenu>
+              )}
             </Menu>
           </Box>
 
@@ -157,18 +184,14 @@ const MainNavbar = () => {
             sx={{
               display: {xs: 'flex', md: 'none'},
             }}>
-            {isLoggedIn ? (
-              <Typography variant="body1" sx={{alignContent: 'space-around'}}>
-                {userData.username}
-              </Typography>
-            ) : (
-              <Typography variant="body1" sx={{alignContent: 'space-around'}}>
-                {'Guest'}
-              </Typography>
-            )}
+            <Typography variant="body1" sx={{alignContent: 'space-around'}}>
+              {userData.username}
+            </Typography>
+
             <IconButton onClick={handleOpenNavMenu}>
               <MenuIcon sx={{color: 'secondary.light'}} />
             </IconButton>
+
             <Menu
               disableScrollLock={true}
               elevation={2}
@@ -188,14 +211,19 @@ const MainNavbar = () => {
               }}
               open={Boolean(anchorElNav)}
               onClose={handleCloseNavMenu}>
-              {pages.map(link => (
-                <StyledLinkMenu key={link.id} onClick={() => navigateTo(link.path)}>
-                  {link.label}
-                </StyledLinkMenu>
-              ))}
+              {pages.map((link, index) => {
+                if (link.access.includes(userData.role)) {
+                  return (
+                    <StyledLinkMenu key={index} onClick={() => navigateTo(link.path)}>
+                      {link.label}
+                    </StyledLinkMenu>
+                  );
+                }
+                return null;
+              })}
               <Divider />
-              {userLinks.map(link => (
-                <StyledLinkMenu key={link.id} onClick={() => navigateTo(link.path)}>
+              {userLinks.map((link, index) => (
+                <StyledLinkMenu key={index} onClick={() => navigateTo(link.path)}>
                   {link.label}
                 </StyledLinkMenu>
               ))}

@@ -125,7 +125,9 @@ const ViewMyEvent = () => {
           <Box>
             <Grid container spacing={2}>
               <Grid size={12}>
-                <Typography variant="h4">{myEvent.title}</Typography>
+                <Typography variant="h4" color="primary.light">
+                  {myEvent.title}
+                </Typography>
               </Grid>
 
               <Grid size={12}>

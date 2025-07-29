@@ -11,8 +11,8 @@ const AboutUs = lazy(() => import('../components/home/AboutUs'));
 const Account = lazy(() => import('../components/account/Account'));
 const UpdateAccount = lazy(() => import('../components/account/UpdateAccount'));
 const DeleteAccount = lazy(() => import('../components/account/DeleteAccount'));
-const EventList = lazy(() => import('../components/event/EventList'));
-const EventDetail = lazy(() => import('../components/event/EventDetail'));
+const EventList = lazy(() => import('../components/event/Event'));
+const EventDetail = lazy(() => import('../components/event/ViewEvent'));
 const EventBooking = lazy(() => import('../components/event/EventBooking'));
 const MyEvent = lazy(() => import('../components/myEvent/MyEvent'));
 const CreateMyEvent = lazy(() => import('../components/myEvent/CreateMyEvent'));
@@ -91,9 +91,9 @@ const Router = () => {
 
           <Route path="/event">
             <Route index element={<EventList />} />
-            <Route path="/event/view" element={<EventDetail />} />
+            <Route path="/event/view/:eventId" element={<EventDetail />} />
             <Route
-              path="/event/booking"
+              path="/event/book/:eventId"
               element={
                 <ProtectedRoute allowedRoles={['ROLE_MEMBER']}>
                   <EventBooking />
