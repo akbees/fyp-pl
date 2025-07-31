@@ -13,11 +13,13 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import {FormEvent, useEffect, useState} from 'react';
+import {FormEvent, useContext, useEffect, useState} from 'react';
 import {useParams} from 'react-router';
 import CircularLoader from '../shared/CircularLoader';
 import EventService from '../../service/EventService';
 import * as YupFormValidator from 'yup';
+import {LoaderContext} from '../../service/LoaderProvider';
+import StripeCheckout from './StripeCheckout';
 
 type TicketType = {
   id: number;
@@ -73,9 +75,11 @@ const FormErrorDefault = {
 type BookingFormPropsType = {ticketList: TicketType[]};
 
 const BookingForm = ({ticketList}: BookingFormPropsType) => {
+  const {switchLoader} = useContext(LoaderContext);
   const [formData, setFormData] = useState<FormDataType>(FormDataDefault);
   const [formError, setFormError] = useState<FormErrorType>(FormErrorDefault);
   const [ticket, setTicket] = useState<TicketType>(TicketTypeDefault);
+  const [clientSecret, setClientSecret] = useState<string | null>(null);
 
   const formSchema = YupFormValidator.object().shape({
     ticketId: YupFormValidator.number().min(1, 'Ticket is required'),
@@ -88,7 +92,7 @@ const BookingForm = ({ticketList}: BookingFormPropsType) => {
           lastname: YupFormValidator.string().required('Lastname is required'),
         })
       )
-      .length(0, 'attendee is optional'),
+      .min(0, 'attendee is optional'),
   });
 
   const validateForm = async (): Promise<FormDataType | undefined> => {
@@ -177,7 +181,37 @@ const BookingForm = ({ticketList}: BookingFormPropsType) => {
 
     const validData = await validateForm();
 
-    console.log(validData);
+    if (validData === undefined) {
+      return;
+    }
+
+    try {
+      switchLoader(true);
+      const response = await EventService.bookEvent(validData);
+
+      if (response.status === 200) {
+        switchLoader(false);
+        setClientSecret(response.data.paymentIntent.client_secret);
+      }
+    } catch (error: any) {
+      switchLoader(false);
+
+      if (error.response.data.status == 500) {
+        setFormError(prev => ({
+          ...prev,
+          form: {error: true, message: error.response.data.message},
+        }));
+
+        return;
+      }
+
+      setFormError(prev => ({
+        ...prev,
+        form: {error: true, message: 'internal error occurred'},
+      }));
+
+      switchLoader(false);
+    }
   };
 
   return (
@@ -380,7 +414,11 @@ const BookingForm = ({ticketList}: BookingFormPropsType) => {
                       </Typography>
                     </Box>
 
-                    <Button type="submit" variant="contained" color="primary">
+                    <Button
+                      type="submit"
+                      variant="contained"
+                      color="primary"
+                      disabled={clientSecret !== null}>
                       book event
                     </Button>
                   </Box>
@@ -388,6 +426,8 @@ const BookingForm = ({ticketList}: BookingFormPropsType) => {
               </Grid>
             </Grid>
           </Box>
+
+          {clientSecret !== null ? <StripeCheckout clientSecret={clientSecret} /> : null}
         </Paper>
       </Container>
     </>
