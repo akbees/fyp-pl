@@ -113,7 +113,7 @@ final class MyEventController extends AbstractController
         {
             return $this->json(
                 ['message' => $result['message']],
-                ($result['code']) ? $result['code'] : 500
+                500
             );
         }
 

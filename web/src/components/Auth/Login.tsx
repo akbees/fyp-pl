@@ -176,6 +176,7 @@ const Login = () => {
                   endAdornment: (
                     <InputAdornment position="end">
                       <IconButton
+                        color="primary"
                         aria-label={
                           showPassword ? 'hide the password' : 'display the password'
                         }

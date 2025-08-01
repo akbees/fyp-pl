@@ -33,6 +33,4 @@ final class BookingController extends AbstractController
             200
         );
     }
-
-    // create success and failde handler
 }

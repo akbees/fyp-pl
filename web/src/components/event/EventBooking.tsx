@@ -81,6 +81,25 @@ const BookingForm = ({ticketList}: BookingFormPropsType) => {
   const [ticket, setTicket] = useState<TicketType>(TicketTypeDefault);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
 
+  const resetFormError = () => {
+    let attendeesError = [];
+
+    for (let index = 0; index < formData.attendees.length; index++) {
+      attendeesError.push({
+        firstname: {error: false, message: ''},
+        lastname: {error: false, message: ''},
+      });
+    }
+
+    setFormError({
+      ticketId: {error: false, message: ''},
+      quantity: {error: false, message: ''},
+      totalCost: {error: false, message: ''},
+      attendees: [...attendeesError],
+      form: {error: false, message: ''},
+    });
+  };
+
   const formSchema = YupFormValidator.object().shape({
     ticketId: YupFormValidator.number().min(1, 'Ticket is required'),
     quantity: YupFormValidator.number().min(1, 'Quantity is required'),
@@ -97,6 +116,7 @@ const BookingForm = ({ticketList}: BookingFormPropsType) => {
 
   const validateForm = async (): Promise<FormDataType | undefined> => {
     try {
+      resetFormError();
       const result = await formSchema.validate(formData, {
         abortEarly: false,
       });
@@ -121,6 +141,13 @@ const BookingForm = ({ticketList}: BookingFormPropsType) => {
           const attendeeIndex = Number(target[0].replace(/\D+/g, ''));
           const attendeeProp = target[1];
 
+          if (!newErrors.attendees[attendeeIndex]) {
+            newErrors.attendees[attendeeIndex] = {
+              firstname: {error: false, message: ''},
+              lastname: {error: false, message: ''},
+            };
+          }
+
           newErrors.attendees[attendeeIndex] = {
             ...newErrors.attendees[attendeeIndex],
             [attendeeProp]: {error: true, message: error.message},
@@ -135,7 +162,10 @@ const BookingForm = ({ticketList}: BookingFormPropsType) => {
   const changeTicketHandler = (value: number) => {
     const ticketIndex = ticketList.findIndex(ticket => ticket.id == value);
 
-    setTicket(ticketList[ticketIndex]);
+    setTicket({
+      ...ticketList[ticketIndex],
+      quantity: ticketList[ticketIndex].quantity - formData.quantity,
+    });
     setFormData(prev => ({...prev, ticketId: value}));
   };
 
@@ -348,14 +378,8 @@ const BookingForm = ({ticketList}: BookingFormPropsType) => {
                           type="text"
                           name="firstname"
                           value={attendee.firstname}
-                          error={
-                            formError.attendees &&
-                            formError.attendees[index].firstname.error
-                          }
-                          helperText={
-                            formError.attendees &&
-                            formError.attendees[index].firstname.message
-                          }
+                          error={formError.attendees[index].firstname.error}
+                          helperText={formError.attendees[index].firstname.message}
                           onChange={event =>
                             updateAttendeeData(event.target.value, 'firstname', index)
                           }
@@ -371,14 +395,8 @@ const BookingForm = ({ticketList}: BookingFormPropsType) => {
                           type="text"
                           name="lastname"
                           value={attendee.lastname}
-                          error={
-                            formError.attendees &&
-                            formError.attendees[index].lastname.error
-                          }
-                          helperText={
-                            formError.attendees &&
-                            formError.attendees[index].lastname.message
-                          }
+                          error={formError.attendees[index].lastname.error}
+                          helperText={formError.attendees[index].lastname.message}
                           onChange={event =>
                             updateAttendeeData(event.target.value, 'lastname', index)
                           }

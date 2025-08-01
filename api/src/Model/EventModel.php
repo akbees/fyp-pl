@@ -92,6 +92,42 @@ class EventModel
     }
 
     /**
+     * fetch event ticket by id
+     * @param int $ticketId this ticket id
+     * @return array
+     * on success return array
+     * on failure return empty array
+     */
+    public function getTicketById(): array
+    {
+        try
+        {
+            $sql = 'SELECT id, event_id as eventId, ticket_type as ticketType, ticket_price as ticketPrice, quantity FROM tbl_ticket_type';
+            $stmt = $this->connection->prepare($sql);
+            $result = $stmt->executeQuery()->fetchAssociative();
+
+            return (!empty($result)) ? $result : [];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to fetch event ticket by id: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [];
+        }
+    }
+
+    /**
      * fetch list of event ticket
      * @param int $eventId the id of the event
      * @return array
@@ -141,17 +177,16 @@ class EventModel
         try
         {
             $sql = 'INSERT INTO tbl_event
-                    (user_id, title, address, location, date, banner, event_desc, event_type, status)
+                    (user_id, title, address, location, date, capacity, banner, event_desc, event_type, status)
                     VALUES 
-                    (
-                    :userId, :title, :address, :location, :datetime, :banner, :description, :type, :status
-                    )';
+                    (:userId, :title, :address, :location, :datetime, :capacity, :banner, :description, :type, :status)';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue('userId', $userId);
             $stmt->bindValue('title', $newEvent['title']);
             $stmt->bindValue('address', $newEvent['address']);
             $stmt->bindValue('location', json_encode($newEvent['location']));
             $stmt->bindValue('datetime', $newEvent['timestamp']);
+            $stmt->bindValue('capacity', $newEvent['capacity']);
             $stmt->bindValue('banner', $newEvent['banner']);
             $stmt->bindValue('description', $newEvent['description']);
             $stmt->bindValue('type', $newEvent['type']);
@@ -461,6 +496,46 @@ class EventModel
             $this->logger->log(
                 500,
                 'failed to update event tickets: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return false;
+        }
+    }
+
+    /**
+     * update event's ticket quantity
+     * @param int $ticketId the ticket id
+     * @param int $quantity no of ticket booked
+     * @return bool true on success and false on failure
+     */
+    public function updateTicketQuantity(int $ticketId, int $quantity): bool
+    {
+        try
+        {
+            $this->connection->beginTransaction();
+            $sql = 'UPDATE tbl_ticket_type
+                    SET quantity = :quantity
+                    WHERE id = :id';
+            $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue('id', $ticketId);
+            $stmt->bindValue('quantity', $quantity);
+            $stmt->executeStatement();
+
+            return $this->connection->commit() ? true : false;
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to update ticket quantity: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),

@@ -9,7 +9,6 @@ import {
   useTheme,
 } from '@mui/material';
 import EventCard from './EventCard';
-import {useNavigate} from 'react-router';
 import {useEffect, useState} from 'react';
 import EventService from '../../service/EventService';
 import CircularLoader from '../shared/CircularLoader';

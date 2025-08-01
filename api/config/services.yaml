@@ -56,4 +56,6 @@ services:
     arguments:
       $stripeSecretKey: "%stripe.secret_key%"
       $userService: '@App\Service\UserService'
+      $bookingService: '@App\Service\BookingService'
+      $eventService: '@App\Service\EventService'
       $logger: '@Psr\Log\LoggerInterface'

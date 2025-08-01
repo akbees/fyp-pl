@@ -213,7 +213,7 @@ const ViewMyEvent = () => {
                           fontSize: '1rem',
                           color: 'primary.light',
                         }}>
-                        {myEvent.date}
+                        {myEvent.date.substring(0, 10)}
                       </Typography>
                     </Box>
 
@@ -235,7 +235,7 @@ const ViewMyEvent = () => {
                           fontSize: '1rem',
                           color: 'primary.light',
                         }}>
-                        {myEvent.date}
+                        {myEvent.date.substring(11, 16)}
                       </Typography>
                     </Box>
 

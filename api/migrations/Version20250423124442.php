@@ -20,14 +20,16 @@ final class Version20250423124442 extends AbstractMigration
     public function up(Schema $schema): void
     {
         // create table tbl_booking
+        // status can be incomplete, succeeded
         $this->addSql(
             'CREATE TABLE IF NOT EXISTS tbl_booking (
                     id int NOT NULL AUTO_INCREMENT,
                     user_id INT NOT NULL,
                     ticket_id INT NOT NULL,
-                    qty INT NOT NULL,
+                    stripe_payment_id VARCHAR(45) NOT NULL,
+                    quantity INT NOT NULL,
                     total_cost VARCHAR(45),
-                    stripe_payment_id INT NOT NULL,
+                    status VARCHAR(45),
                 PRIMARY KEY (id)
             )'
         );

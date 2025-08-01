@@ -112,6 +112,47 @@ class EventService
     }
 
     /**
+     * get event ticket By Id
+     * @param int $ticketId the ticket id
+     * @return array 
+     * return array key error return bool
+     * return array key message define error
+     * return array key data return list of event type
+     */
+    public function getTicketById($ticketId): array
+    {
+        try
+        {
+            $ticket = $this->eventModel->getTicketById($ticketId);
+            return [
+                'error' => false,
+                'data' => $ticket
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to retrieve event ticket by id: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!',
+                'data' => []
+            ];
+        }
+    }
+
+    /**
      * get list of event ticket
      * @param int $eventId the id of the event
      * @return array 
@@ -163,7 +204,7 @@ class EventService
     {
         try
         {
-            $loggedInUser = $this->userService->getJWTTokenUser()['data'];
+            $loggedInUser = $this->userService->getJWTTokenUser();
             $datetime = new DateTime(
                 $newEvent['date'] . ' ' . $newEvent['time'],
                 new DateTimeZone('GMT+4')
@@ -225,7 +266,6 @@ class EventService
             {
                 return [
                     'error' => false,
-                    'code' => 403,
                     'data' => $list
                 ];
             }
@@ -354,6 +394,60 @@ class EventService
             $this->logger->log(
                 500,
                 'failed to update event data: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+
+    /**
+     * update event ticket quantity
+     * @param int $ticketId the ticket id
+     * @param int $quantity no of ticket booked
+     * @return array
+     * return array key error return bool
+     * return array key message define error
+     */
+    public function updateTicketQuantity(int $ticketId, int $quantity)
+    {
+        try
+        {
+            $ticket = $this->getTicketById($ticketId);
+            $newQty = $ticket["data"]["quantity"] - $quantity;
+            $isEventTicketUpdated = $this->eventModel->updateTicketQuantity(
+                $ticketId,
+                $newQty
+            );
+
+            if ($isEventTicketUpdated)
+            {
+                return [
+                    'error' => false,
+                    'message' => 'Ticket quantity update successfully'
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => 'Failed to update quantity!'
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to update ticket quantity: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),
