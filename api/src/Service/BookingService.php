@@ -74,4 +74,34 @@ class BookingService
             return false;
         }
     }
+
+    /**
+     * get booking by payment id
+     * @param string $paymentId the booking stripe payment id
+     * @return array
+     */
+    function getBookingByPaymentId(string $paymentId): array
+    {
+        try
+        {
+            return $this->bookingModel->getBookingByPaymentId($paymentId);
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to fetch booking by payment id: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [];
+        }
+    }
 }

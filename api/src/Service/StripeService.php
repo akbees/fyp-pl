@@ -6,6 +6,7 @@ use \Exception;
 use App\Service\BookingService;
 use App\Service\UserService;
 use App\Service\EventService;
+use App\Service\QRcodeService;
 use Psr\Log\LoggerInterface;
 use Stripe\PaymentIntent;
 use Stripe\Webhook;
@@ -18,6 +19,7 @@ class StripeService
         private UserService $userService,
         private BookingService $bookingService,
         private EventService $eventService,
+        private QRcodeService $qrCodeService,
         private LoggerInterface $logger,
     )
     {
@@ -128,6 +130,12 @@ class StripeService
                     $paymentIntent->id,
                     'succeeded'
                 );
+
+                // get booking by payment id then generate QR Code on booking id
+                $booking = $this->bookingService->getBookingByPaymentId(
+                    $paymentIntent->id
+                );
+                $this->qrCodeService->generateQRcode($booking['id']);
 
                 if ($ticketUpdate && $statusUpdate)
                 {
