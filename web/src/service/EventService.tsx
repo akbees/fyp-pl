@@ -39,6 +39,12 @@ const EventService = {
     });
   },
 
+  getEventList: async (): Promise<any> => {
+    return await axios.get(API_BASE_URL + '/event', {
+      timeout: requestTimeout,
+    });
+  },
+
   getOrganizerEventList: async (): Promise<any> => {
     const token = localStorage.getItem('jwt_token');
     return await axios.get(API_BASE_URL + '/my-event', {
@@ -50,8 +56,14 @@ const EventService = {
   },
 
   getEvent: async (id: number): Promise<any> => {
+    return await axios.get(`${API_BASE_URL}/event/${id}`, {
+      timeout: requestTimeout,
+    });
+  },
+
+  updateEvent: async (data: MyEventType): Promise<any> => {
     const token = localStorage.getItem('jwt_token');
-    return await axios.get(`${API_BASE_URL}/my-event/${id}`, {
+    return await axios.post(API_BASE_URL + '/my-event/update', data, {
       timeout: requestTimeout,
       headers: {
         Authorization: `Bearer ${token}`,
@@ -59,9 +71,15 @@ const EventService = {
     });
   },
 
-  updateEvent: async (data: MyEventType): Promise<any> => {
+  getEventTicketList: async (eventId: number): Promise<any> => {
+    return await axios.get(API_BASE_URL + '/event/ticket/' + eventId, {
+      timeout: requestTimeout,
+    });
+  },
+
+  bookEvent: async (data: object): Promise<any> => {
     const token = localStorage.getItem('jwt_token');
-    return await axios.post(API_BASE_URL + '/my-event/update', data, {
+    return await axios.post(API_BASE_URL + '/book/create', data, {
       timeout: requestTimeout,
       headers: {
         Authorization: `Bearer ${token}`,

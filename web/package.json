@@ -17,6 +17,8 @@
     "@googlemaps/js-api-loader": "^1.16.10",
     "@mui/icons-material": "^7.1.0",
     "@mui/material": "^7.1.0",
+    "@stripe/react-stripe-js": "^3.8.1",
+    "@stripe/stripe-js": "^7.7.0",
     "@vis.gl/react-google-maps": "^1.5.4",
     "axios": "^1.9.0",
     "ckeditor5": "^46.0.0",

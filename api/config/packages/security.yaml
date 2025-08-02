@@ -28,6 +28,10 @@ security:
       pattern: ^/auth
       stateless: true
 
+    webhook:
+      pattern: ^/webhook
+      stateless: true
+
     event:
       pattern: ^/event
       stateless: true
@@ -40,6 +44,12 @@ security:
 
     myEvent:
       pattern: ^/my-event
+      access_denied_handler: App\Handler\AccessDeniedHandler
+      stateless: true
+      jwt: ~
+
+    book:
+      pattern: ^/book
       access_denied_handler: App\Handler\AccessDeniedHandler
       stateless: true
       jwt: ~
@@ -69,11 +79,13 @@ security:
     # - { path: ^/profile, roles: ROLE_USER }
     - { path: ^/login, roles: PUBLIC_ACCESS }
     - { path: ^/auth, roles: PUBLIC_ACCESS }
+    - { path: ^/webhook, roles: PUBLIC_ACCESS }
     - { path: ^/event, roles: [PUBLIC_ACCESS] }
     - { path: ^/user/register, roles: PUBLIC_ACCESS }
     - { path: ^/user, roles: IS_AUTHENTICATED_FULLY }
     - { path: ^/my-event, roles: ROLE_ORGANIZER }
     - { path: ^/role, roles: IS_AUTHENTICATED_FULLY }
+    - { path: ^/book, roles: ROLE_MEMBER }
 
 when@test:
   security:

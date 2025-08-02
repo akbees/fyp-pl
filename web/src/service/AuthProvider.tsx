@@ -7,15 +7,15 @@ type UserDataType = {username: string; role: string};
 export type AuthContextType = {
   isLoggedIn: boolean;
   userData: UserDataType;
-  login: (credential: UserLoginCredential) => Promise<unknown>;
+  login: (credential: UserLoginCredential) => Promise<any>;
   clearUserData: () => void;
 };
 
 const AuthContextDefault = {
   isLoggedIn: false,
-  userData: {username: '', role: ''},
+  userData: {username: 'Guest', role: 'Guest'},
   login: async (_credential: UserLoginCredential) => {
-    return Promise<unknown>;
+    return Promise<any>;
   },
   clearUserData: () => {},
 };
@@ -24,7 +24,10 @@ export const AuthContext = createContext<AuthContextType>(AuthContextDefault);
 
 const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
-  const [userData, setUserData] = useState<UserDataType>({username: '', role: ''});
+  const [userData, setUserData] = useState<UserDataType>({
+    username: 'Guest',
+    role: 'Guest',
+  });
   const token = localStorage.getItem('jwt_token');
 
   useEffect(() => {
@@ -59,7 +62,7 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
   const clearUserData = (): void => {
     localStorage.removeItem('jwt_token');
     setIsLoggedIn(false);
-    setUserData({username: '', role: ''});
+    setUserData({username: 'Guest', role: 'Guest'});
   };
 
   const AuthContextValue: AuthContextType = {
