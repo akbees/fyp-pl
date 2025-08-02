@@ -20,14 +20,16 @@ final class Version20250423124442 extends AbstractMigration
     public function up(Schema $schema): void
     {
         // create table tbl_booking
+        // status can be incomplete, succeeded
         $this->addSql(
             'CREATE TABLE IF NOT EXISTS tbl_booking (
                     id int NOT NULL AUTO_INCREMENT,
                     user_id INT NOT NULL,
                     ticket_id INT NOT NULL,
-                    qty INT NOT NULL,
+                    stripe_payment_id VARCHAR(45) NOT NULL,
+                    quantity INT NOT NULL,
                     total_cost VARCHAR(45),
-                    stripe_payment_id INT NOT NULL,
+                    status VARCHAR(45),
                 PRIMARY KEY (id)
             )'
         );
@@ -56,14 +58,34 @@ final class Version20250423124442 extends AbstractMigration
                 REFERENCES tbl_ticket_type (id)
                 ON DELETE CASCADE'
         );
+
+        $this->addSql(
+            'CREATE TABLE IF NOT EXISTS tbl_qrcode (
+                    id int NOT NULL AUTO_INCREMENT,
+                    booking_id INT NOT NULL,
+                    qr_code MEDIUMTEXT NOT NULL,
+                PRIMARY KEY (id)
+            )'
+        );
+
+        // make booking_id foreign key on tbl_qrcode referencing table tbl_booking
+        $this->addSql(
+            'ALTER TABLE tbl_qrcode
+                ADD CONSTRAINT FK_booking_id_qrcode
+                FOREIGN KEY (booking_id)
+                REFERENCES tbl_booking (id)
+                ON DELETE CASCADE'
+        );
     }
 
     // reverse mysql commands from method up
     public function down(Schema $schema): void
     {
-        $this->addSql('ALTER TABLE tbl_booking DROP FOREIGN KEY stripe_payment_id_UNIQUE');
+        $this->addSql('ALTER TABLE tbl_booking DROP CONSTRAINT stripe_payment_id_UNIQUE');
+        $this->addSql('ALTER TABLE tbl_qrcode DROP FOREIGN KEY FK_booking_id_qrcode');
         $this->addSql('ALTER TABLE tbl_booking DROP FOREIGN KEY FK_user_id_booking');
         $this->addSql('ALTER TABLE tbl_booking DROP FOREIGN KEY FK_ticket_id_booking');
+        $this->addSql('DROP TABLE tbl_qrcode');
         $this->addSql('DROP TABLE tbl_booking');
     }
 }

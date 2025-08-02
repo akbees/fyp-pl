@@ -17,6 +17,46 @@ class EventModel
     }
 
     /**
+     * fetch event list
+     * @return array 
+     * on success return array
+     * on failure return empty array
+     */
+    public function getEventList(): array
+    {
+        try
+        {
+            $sql = 'SELECT t1.id, t1.title, t1.address, t1.date, t1.banner, 
+                    t2.event_type AS type
+	                FROM tbl_event AS t1
+                    INNER JOIN tbl_event_type AS t2
+                    ON t1.event_type =  t2.id
+                    WHERE t1.status = 1';
+            $stmt = $this->connection->prepare($sql);
+            $result = $stmt->executeQuery()->fetchAllAssociative();
+
+            return (!empty($result)) ? $result : [];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to fetch organzier\'s event list: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [];
+        }
+    }
+
+    /**
      * fetch list of event type
      * @return array
      * on success return array
@@ -52,6 +92,82 @@ class EventModel
     }
 
     /**
+     * fetch event ticket by id
+     * @param int $ticketId this ticket id
+     * @return array
+     * on success return array
+     * on failure return empty array
+     */
+    public function getTicketById(): array
+    {
+        try
+        {
+            $sql = 'SELECT id, event_id as eventId, ticket_type as ticketType, ticket_price as ticketPrice, quantity FROM tbl_ticket_type';
+            $stmt = $this->connection->prepare($sql);
+            $result = $stmt->executeQuery()->fetchAssociative();
+
+            return (!empty($result)) ? $result : [];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to fetch event ticket by id: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [];
+        }
+    }
+
+    /**
+     * fetch list of event ticket
+     * @param int $eventId the id of the event
+     * @return array
+     * on success return array
+     * on failure return empty array
+     */
+    public function getEventTicketList(int $eventId): array
+    {
+        try
+        {
+            $sql = 'SELECT id, event_id as eventId, ticket_type as ticketType,
+                            ticket_price as price, quantity
+                    FROM tbl_ticket_type as t1
+                    WHERE t1.event_id = :eventId';
+            $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue('eventId', $eventId);
+            $result = $stmt->executeQuery()->fetchAllAssociative();
+
+            return (!empty($result)) ? $result : [];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to fetch event ticket list: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [];
+        }
+    }
+
+    /**
      * add new event
      * @param array $newEvent hold the data of the new event
      * @return bool true on success and false on failure
@@ -61,17 +177,16 @@ class EventModel
         try
         {
             $sql = 'INSERT INTO tbl_event
-                    (user_id, title, address, location, date, banner, event_desc, event_type, status)
+                    (user_id, title, address, location, date, capacity, banner, event_desc, event_type, status)
                     VALUES 
-                    (
-                    :userId, :title, :address, :location, :datetime, :banner, :description, :type, :status
-                    )';
+                    (:userId, :title, :address, :location, :datetime, :capacity, :banner, :description, :type, :status)';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue('userId', $userId);
             $stmt->bindValue('title', $newEvent['title']);
             $stmt->bindValue('address', $newEvent['address']);
             $stmt->bindValue('location', json_encode($newEvent['location']));
             $stmt->bindValue('datetime', $newEvent['timestamp']);
+            $stmt->bindValue('capacity', $newEvent['capacity']);
             $stmt->bindValue('banner', $newEvent['banner']);
             $stmt->bindValue('description', $newEvent['description']);
             $stmt->bindValue('type', $newEvent['type']);
@@ -381,6 +496,46 @@ class EventModel
             $this->logger->log(
                 500,
                 'failed to update event tickets: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return false;
+        }
+    }
+
+    /**
+     * update event's ticket quantity
+     * @param int $ticketId the ticket id
+     * @param int $quantity no of ticket booked
+     * @return bool true on success and false on failure
+     */
+    public function updateTicketQuantity(int $ticketId, int $quantity): bool
+    {
+        try
+        {
+            $this->connection->beginTransaction();
+            $sql = 'UPDATE tbl_ticket_type
+                    SET quantity = :quantity
+                    WHERE id = :id';
+            $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue('id', $ticketId);
+            $stmt->bindValue('quantity', $quantity);
+            $stmt->executeStatement();
+
+            return $this->connection->commit() ? true : false;
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to update ticket quantity: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),

@@ -16,7 +16,7 @@ type MyEventCardProps = {
 const MyEventCard = (myEvent: MyEventCardProps) => {
   const navigate = useNavigate();
 
-  const handleClick = (id: any) => {
+  const handleClick = (id: string) => {
     navigate('/my-event/view/' + id);
   };
 

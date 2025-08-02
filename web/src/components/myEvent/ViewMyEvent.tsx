@@ -125,7 +125,9 @@ const ViewMyEvent = () => {
           <Box>
             <Grid container spacing={2}>
               <Grid size={12}>
-                <Typography variant="h4">{myEvent.title}</Typography>
+                <Typography variant="h4" color="primary.light">
+                  {myEvent.title}
+                </Typography>
               </Grid>
 
               <Grid size={12}>
@@ -211,7 +213,7 @@ const ViewMyEvent = () => {
                           fontSize: '1rem',
                           color: 'primary.light',
                         }}>
-                        {myEvent.date}
+                        {myEvent.date.substring(0, 10)}
                       </Typography>
                     </Box>
 
@@ -233,7 +235,7 @@ const ViewMyEvent = () => {
                           fontSize: '1rem',
                           color: 'primary.light',
                         }}>
-                        {myEvent.date}
+                        {myEvent.date.substring(11, 16)}
                       </Typography>
                     </Box>
 

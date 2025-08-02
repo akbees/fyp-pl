@@ -65,7 +65,7 @@ const MyEvent = () => {
   const getMyEventList = async () => {
     try {
       setIsLoading(true);
-      const response = await EventService.getEventList();
+      const response = await EventService.getOrganizerEventList();
 
       if (response.status === 200) {
         setIsLoading(false);
