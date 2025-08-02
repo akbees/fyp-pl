@@ -57,9 +57,9 @@ const CheckoutForm = () => {
       switchLoader(false);
       setAlertProps({
         isVisible: true,
-        mode: 'success',
-        title: 'Success Alert',
-        message: error.message ? error.message : 'an error occurred',
+        mode: 'error',
+        title: 'Error Alert',
+        message: error.message ? error.message : 'An error occurred',
       });
 
       return;

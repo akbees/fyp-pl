@@ -28,6 +28,10 @@ security:
       pattern: ^/auth
       stateless: true
 
+    webhook:
+      pattern: ^/webhook
+      stateless: true
+
     event:
       pattern: ^/event
       stateless: true
@@ -75,6 +79,7 @@ security:
     # - { path: ^/profile, roles: ROLE_USER }
     - { path: ^/login, roles: PUBLIC_ACCESS }
     - { path: ^/auth, roles: PUBLIC_ACCESS }
+    - { path: ^/webhook, roles: PUBLIC_ACCESS }
     - { path: ^/event, roles: [PUBLIC_ACCESS] }
     - { path: ^/user/register, roles: PUBLIC_ACCESS }
     - { path: ^/user, roles: IS_AUTHENTICATED_FULLY }

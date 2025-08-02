@@ -25,7 +25,7 @@ class BookingModel
         try
         {
             $sql = 'INSERT INTO tbl_booking 
-                        (user_id, ticket_id, stripe_payment_id, quantity, total_cost, status)
+                    (user_id, ticket_id, stripe_payment_id, quantity, total_cost, status)
                     VALUES 
                     (:userId, :ticketId, :stripePaymentId, :qty, :totalCost, :status)';
             $stmt = $this->connection->prepare($sql);
