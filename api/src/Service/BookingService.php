@@ -3,20 +3,28 @@
 namespace App\Service;
 
 use App\Model\BookingModel;
+use App\Service\EventService;
+use App\Service\QrCodeService;
+use App\Service\MailerService;
+use Symfony\Component\HttpKernel\KernelInterface;
 use Psr\Log\LoggerInterface;
 use \Exception;
 
 class BookingService
 {
     public function __construct(
+        private EventService $eventService,
+        private QrCodeService $qrCodeService,
         private BookingModel $bookingModel,
+        private KernelInterface $kernel,
+        private MailerService $mailer,
         private LoggerInterface $logger,
     )
     {
     }
 
     /**
-     * create new booking
+     * register new payment intent
      * @param array $bookingData hold event booking data
      * @return bool true on success and false on failure
      */
@@ -30,7 +38,7 @@ class BookingService
         {
             $this->logger->log(
                 500,
-                'failed to create payment intent: ' . $error->getMessage(),
+                'failed to register new payment intent: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),
@@ -46,21 +54,49 @@ class BookingService
     }
 
     /**
+     * confirm booking
+     * update the ticket quantity
      * update booking status
-     * @param string $status the booking new status
-     * @return bool true on success and false on failure
+     * generate QR Code
+     * send  booking confirmation mail
+     * @param string $paymentId the booking stripe payment id
+     * @return void
      */
-    function updateStatus(string $paymentId, string $status): bool
+    function confirmBooking($paymentIntent): void
     {
         try
         {
-            return $this->bookingModel->updateStatus($paymentId, $status);
+            $metaData = $paymentIntent->metadata;
+            $ticketId = $metaData->ticket;
+
+            // get booking data by payment id
+            $booking = $this->bookingModel->getBookingByPaymentId($paymentIntent->id);
+
+            // update booking status to succeeded
+            $this->bookingModel->updateStatus($booking['bookingId'], 'succeeded');
+
+            // update event's ticket capacity decrement by quantity booked
+            $this->eventService->updateTicketQuantity(
+                $ticketId,
+                $booking['quantity']
+            );
+
+            // generate and store QR Code
+            $qrCode = $this->qrCodeService->generateQRcode($booking['bookingId']);
+            $qrCodeSaved = $this->bookingModel->addQRcode($booking['bookingId'], $qrCode);
+
+            if ($qrCodeSaved)
+            {
+                // send confirmation email
+                $booking['qrCode'] = $qrCode;
+                $this->sendConfirmationMail($booking);
+            }
         }
         catch (Exception $error)
         {
             $this->logger->log(
                 500,
-                'failed to update booking status: ' . $error->getMessage(),
+                'failed to confirm booking: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),
@@ -70,27 +106,25 @@ class BookingService
                     ],
                 ]
             );
-
-            return false;
         }
     }
 
     /**
-     * get booking by payment id
-     * @param string $paymentId the booking stripe payment id
+     * abort booking
+     * @param Object  $paymentId the booking stripe payment id
      * @return array
      */
-    function getBookingByPaymentId(string $paymentId): array
+    function abortBooking(Object $paymentIntent): void
     {
         try
         {
-            return $this->bookingModel->getBookingByPaymentId($paymentId);
+            $this->bookingModel->updateStatus($paymentIntent->id, 'failed');
         }
         catch (Exception $error)
         {
             $this->logger->log(
                 500,
-                'failed to fetch booking by payment id: ' . $error->getMessage(),
+                'failed to abort booking: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),
@@ -100,8 +134,51 @@ class BookingService
                     ],
                 ]
             );
+        }
+    }
 
-            return [];
+    /**
+     * send booking confirmation mail
+     * @param array $booking confirmed booking data
+     * @return void
+     */
+    private function sendConfirmationMail(array $booking): void
+    {
+        try
+        {
+            $filepath = $this->kernel->getProjectDir() . '/public/images/tmpQrCode.png';
+
+            if (file_exists($filepath))
+            {
+                unlink($filepath);
+            }
+
+            $qrCode = $booking['qrCode'];
+            $base64Raw = substr($qrCode, strpos($qrCode, ',') + 1);
+            $imageData = base64_decode($base64Raw);
+            file_put_contents($filepath, $imageData);
+
+            $receiver = $booking['userEmail'];
+            $subject = 'Booking Confirmation';
+            $template = '/email/confirm-booking.html.twig';
+            $this->mailer->sendMail($receiver, $subject, $template, $booking);
+
+            unlink($filepath);
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to send booking confirmation email: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
         }
     }
 }

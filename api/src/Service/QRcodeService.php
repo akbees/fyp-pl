@@ -15,7 +15,7 @@ use \Exception;
 /**
  * service to generate QR Code for booked ticket
  */
-class QRcodeService
+class QrCodeService
 {
     public function __construct(
         private BookingModel $bookingModel,
@@ -26,9 +26,10 @@ class QRcodeService
 
     /**
      * generate QR Code
-     * @return bool true on success and false on failure
+     * @param int $bookingId the id of the booking
+     * @return string QR Code in base64 format or empty string on failure
      */
-    public function generateQRcode(int $bookingId): bool
+    public function generateQRcode(int $bookingId): string
     {
         try
         {
@@ -47,9 +48,9 @@ class QRcodeService
 
             $result = $builder->build();
             $qrBase64 = base64_encode($result->getString());
-            $qrBase64Image = 'data:image/png;base64,' . $qrBase64;;
+            $qrBase64Image = 'data:image/png;base64,' . $qrBase64;
 
-            return $this->bookingModel->addQRcode($bookingId, $qrBase64Image);
+            return $qrBase64Image;
         }
         catch (Exception $error)
         {
@@ -66,7 +67,7 @@ class QRcodeService
                 ]
             );
 
-            return false;
+            return '';
         }
     }
 }

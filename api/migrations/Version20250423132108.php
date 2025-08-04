@@ -25,6 +25,9 @@ final class Version20250423132108 extends AbstractMigration
                     id INT NOT NULL AUTO_INCREMENT,
                     booking_id INT NULL DEFAULT NULL,
                     refund_status INT NULL DEFAULT NULL,
+                    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
+                    modified_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP 
+                    ON UPDATE CURRENT_TIMESTAMP,
                 PRIMARY KEY (id)
             )'
         );
