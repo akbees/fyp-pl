@@ -5,24 +5,24 @@ namespace App\Service;
 use \Exception;
 use App\Service\BookingService;
 use App\Service\UserService;
-use App\Service\EventService;
-use App\Service\QRcodeService;
 use Psr\Log\LoggerInterface;
 use Stripe\PaymentIntent;
 use Stripe\Webhook;
 use Stripe\Stripe;
 
+/**
+ * service to handle stripe transactions
+ */
 class StripeService
 {
     public function __construct(
         private string $stripeSecretKey,
         private UserService $userService,
         private BookingService $bookingService,
-        private EventService $eventService,
-        private QRcodeService $qrCodeService,
         private LoggerInterface $logger,
     )
     {
+        // config stripe secret key 
         Stripe::setApiKey($stripeSecretKey);
     }
 
@@ -34,7 +34,7 @@ class StripeService
      * return array key message define error
      * return array key data return client secret to perform payment
      */
-    function createPaymentIntent(array $bookingData): array
+    public function createPaymentIntent(array $bookingData): array
     {
         try
         {
@@ -101,52 +101,38 @@ class StripeService
         }
     }
 
+    /**
+     * handle stripe request to webhook
+     * @param string $payload the request body in string format
+     * @param string $sigHeader stripe signature from the request header 
+     * @return bool
+     */
     function webhookHandler(string $payload, string $sigHeader)
     {
         try
         {
             $webhookSecret =  $_ENV['STRIPE_WEBHOOK_SECRET'];
+            // validate request from stripe using strip webhook secret key
+            // and request header signature
             $event = Webhook::constructEvent(
                 $payload,
                 $sigHeader,
                 $webhookSecret
             );
+
+            // get PaymentIntent object
             $paymentIntent = $event->data->object;
 
             if ($event->type === 'payment_intent.succeeded')
             {
-                $metaData = $paymentIntent->metadata;
-                $ticketId = $metaData->ticket;
-                $quantity = $metaData->qty;
-
-                // update event's ticket capacity on payment completed
-                $ticketUpdate = $this->eventService->updateTicketQuantity(
-                    $ticketId,
-                    $quantity
-                );
-
-                // update booking status to succeeded
-                $statusUpdate = $this->bookingService->updateStatus(
-                    $paymentIntent->id,
-                    'succeeded'
-                );
-
-                // get booking by payment id then generate QR Code on booking id
-                $booking = $this->bookingService->getBookingByPaymentId(
-                    $paymentIntent->id
-                );
-                $this->qrCodeService->generateQRcode($booking['id']);
-
-                if ($ticketUpdate && $statusUpdate)
-                {
-                    return true;
-                }
+                // handle success booking
+                $this->bookingService->confirmBooking($paymentIntent);
             }
 
             if ($event->type === 'payment_intent.payment_failed')
             {
-
-                return $this->bookingService->updateStatus($paymentIntent->id, 'failed');
+                // handle failed booking
+                return $this->bookingService->abortBooking($paymentIntent);
             }
 
             return true;
@@ -155,7 +141,7 @@ class StripeService
         {
             $this->logger->log(
                 500,
-                'stripe webhook failed: ' . $error->getMessage(),
+                'stripe webhook failed to handle request: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),
@@ -166,7 +152,7 @@ class StripeService
                 ]
             );
 
-            return true;
+            return false;
         }
     }
 }

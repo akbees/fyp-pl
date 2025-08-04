@@ -30,6 +30,9 @@ final class Version20250423124442 extends AbstractMigration
                     quantity INT NOT NULL,
                     total_cost VARCHAR(45),
                     status VARCHAR(45),
+                    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
+                    modified_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP 
+                    ON UPDATE CURRENT_TIMESTAMP,
                 PRIMARY KEY (id)
             )'
         );
@@ -64,6 +67,7 @@ final class Version20250423124442 extends AbstractMigration
                     id int NOT NULL AUTO_INCREMENT,
                     booking_id INT NOT NULL,
                     qr_code MEDIUMTEXT NOT NULL,
+                    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
                 PRIMARY KEY (id)
             )'
         );

@@ -29,6 +29,9 @@ final class Version20250221075258 extends AbstractMigration
                     email varchar(45) NOT NULL,
                     password varchar(255) NOT NULL,
                     role_id int NOT NULL,
+                    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
+                    modified_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP 
+                    ON UPDATE CURRENT_TIMESTAMP,
                 PRIMARY KEY (id)
             )'
         );
