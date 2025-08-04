@@ -19,6 +19,7 @@ final class Version20250219164744 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
+        // https://dev.mysql.com/doc/refman/8.4/en/timestamp-initialization.html
         // create table tbl_system_log
         $this->addSql(
             'CREATE TABLE IF NOT EXISTS tbl_system_log (
@@ -28,7 +29,7 @@ final class Version20250219164744 extends AbstractMigration
                     channel VARCHAR(20) NOT NULL, 
                     error_msg VARCHAR(255) NOT NULL,
                     context LONGTEXT NOT NULL,
-                    occur_at DATETIME NOT NULL, 
+                    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
                 PRIMARY KEY(id)
             )'
         );

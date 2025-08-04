@@ -56,6 +56,9 @@ final class Version20250421145130 extends AbstractMigration
                     event_desc MEDIUMTEXT NOT NULL,
                     event_type INT,
                     status INT,
+                    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
+                    modified_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP 
+                    ON UPDATE CURRENT_TIMESTAMP,
                 PRIMARY KEY (id)
             )'
         );

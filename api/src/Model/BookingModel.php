@@ -16,7 +16,7 @@ class BookingModel
     }
 
     /**
-     * store new booking
+     * register new payment intent
      * @param array $newBooking hold the data of the new role
      * @return bool true on success and false on failure
      */
@@ -49,7 +49,7 @@ class BookingModel
         {
             $this->logger->log(
                 500,
-                'failed to store new booking: ' . $error->getMessage(),
+                'failed to register new payment intent: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),
@@ -65,8 +65,9 @@ class BookingModel
     }
 
     /**
-     * store new booking
-     * @param array $newBooking hold the data of the new role
+     * register new booking attendees
+     * @param int $bookingId the booking id
+     * @param array $attendees list of other attendees of a booking
      * @return bool true on success and false on failure
      */
     public function addBookingAttendees(int $bookingId, array $attendees): bool
@@ -96,7 +97,7 @@ class BookingModel
         {
             $this->logger->log(
                 500,
-                'failed to store new booking attendees: ' . $error->getMessage(),
+                'failed to register new booking attendees: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),
@@ -113,18 +114,19 @@ class BookingModel
 
     /**
      * update booking status
+     * @param int $bookingId the id of the booking to be updated
      * @param string $status the booking new status
      * @return bool true on success and false on failure
      */
-    public function updateStatus(string $paymentId, $status): bool
+    public function updateStatus(int $bookingId, string $status): bool
     {
         try
         {
             $sql = 'UPDATE tbl_booking
                     SET status = :status
-                    WHERE stripe_payment_id = :paymentId';
+                    WHERE id = :bookingId';
             $stmt = $this->connection->prepare($sql);
-            $stmt->bindValue('paymentId', $paymentId);
+            $stmt->bindValue('bookingId', $bookingId);
             $stmt->bindValue('status', $status);
             $affectedRowsCount = $stmt->executeStatement();
 
@@ -152,7 +154,7 @@ class BookingModel
     /**
      * store QR Code
      * @param int $bookingId hold the booking id
-     * @param string $qrCode hold theQR Code in base64 format
+     * @param string $qrCode hold the QR Code in base64 format
      * @return bool true on success and false on failure
      */
     public function addQRcode(int $bookingId, string $qrCode): bool
@@ -190,21 +192,26 @@ class BookingModel
     }
 
     /**
-     * get booking by stripe payment id
-     * @param string $stripePaymentId hold id of the payment on stripe
+     * get booking data by stripe payment id
+     * @param string $stripePaymentId hold id of the strip payment id
      * @return array
      */
     public function getBookingByPaymentId(string $paymentId): array
     {
         try
         {
-            $sql = 'SELECT id, user_id AS userId, ticket_id AS ticketId, stripe_payment_id AS
-                            stripePaymentId, quantity, total_cost As totalCost, status
-                    FROM tbl_booking 
-                    WHERE stripe_payment_id = :paymentId';
+            $sql = 'SELECT t1.id AS bookingId, t1.user_id AS userId, t1.quantity, 
+                    t1.total_cost AS totalCost, t1.status,  
+                    t2.firstname, t2.lastname, t2.email as userEmail,
+                    t3.ticket_type AS ticketType,
+                    t4.title, t4.date, t4.address
+                    FROM tbl_booking AS t1
+                    INNER JOIN tbl_user AS t2 ON t1.user_id = t2.id
+                    INNER JOIN tbl_ticket_type AS t3 ON t1.ticket_id = t3.id
+                    INNER JOIN tbl_event AS t4 ON t3.event_id = t4.id
+                    WHERE t1.stripe_payment_id = :paymentId';
 
             $stmt = $this->connection->prepare($sql);
-
             $stmt->bindValue('paymentId', $paymentId);
             $result = $stmt->executeQuery()->fetchAssociative();
 

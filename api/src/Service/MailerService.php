@@ -7,44 +7,50 @@ use Symfony\Component\Mime\Email;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Psr\Log\LoggerInterface;
 use Exception;
+use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
 class MailerService
 {
     public function __construct(
         private MailerInterface $mailer,
+        private ParameterBagInterface $parameterBag,
         private LoggerInterface $logger,
     )
     {
     }
 
     /**
-     * sending email from MailJet
+     * sending email from Mailtrap
+     * @param string $receiver the email address to sent email
+     * @param string $subject the email subject
+     * @param string $template the twig template to send
+     * @param array $contextData confirmed booking data
+     * @return bool true on success false on failure
      */
-    function sendMail()
+    function sendMail(
+        string $receiver,
+        string $subject,
+        string $template,
+        array $contextData
+    ): bool
     {
         try
         {
-            $receiver = '';
-
             $sender = $_ENV['MAILTRAP_SENDER'];
             $replyTo = $_ENV['MAILTRAP_REPLY'];
-
-            $contextData = [
-                'expiration_date' => new \DateTime('+7 days'),
-                'username' => 'user1702',
-            ];
 
             $email = (new TemplatedEmail())
                 ->from($sender)
                 ->to($receiver)
-                ->subject('User Registration')
+                ->replyTo($replyTo)
+                ->subject($subject)
                 ->priority(Email::PRIORITY_HIGH)
-                ->htmlTemplate('/email/registration.html.twig')
-                ->context([
-                    'data' => $contextData
-                ]);
+                ->htmlTemplate($template)
+                ->context($contextData);
 
             $this->mailer->send($email);
+
+            return true;
         }
         catch (Exception $error)
         {
@@ -60,6 +66,8 @@ class MailerService
                     ],
                 ]
             );
+
+            return false;
         }
     }
 }

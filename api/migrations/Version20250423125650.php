@@ -29,11 +29,21 @@ final class Version20250423125650 extends AbstractMigration
                 PRIMARY KEY (id)
             )'
         );
+
+        // make booking_id foreign key on tbl_qrcode referencing table tbl_booking
+        $this->addSql(
+            'ALTER TABLE tbl_attendee
+                ADD CONSTRAINT FK_booking_id_attendee
+                FOREIGN KEY (booking_id)
+                REFERENCES tbl_booking (id)
+                ON DELETE CASCADE'
+        );
     }
 
     // reverse mysql commands from method up
     public function down(Schema $schema): void
     {
+        $this->addSql('ALTER TABLE tbl_attendee DROP FOREIGN KEY FK_booking_id_attendee');
         $this->addSql('DROP TABLE tbl_attendee');
     }
 }
