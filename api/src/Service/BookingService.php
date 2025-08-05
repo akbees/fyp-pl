@@ -3,6 +3,7 @@
 namespace App\Service;
 
 use App\Model\BookingModel;
+use App\Service\UserService;
 use App\Service\EventService;
 use App\Service\QrCodeService;
 use App\Service\MailerService;
@@ -13,6 +14,7 @@ use \Exception;
 class BookingService
 {
     public function __construct(
+        private UserService $userService,
         private EventService $eventService,
         private QrCodeService $qrCodeService,
         private BookingModel $bookingModel,
@@ -146,6 +148,7 @@ class BookingService
     {
         try
         {
+            // $user = $this->userService->;
             $filepath = $this->kernel->getProjectDir() . '/public/images/tmpQrCode.png';
 
             if (file_exists($filepath))
@@ -179,6 +182,104 @@ class BookingService
                     ],
                 ]
             );
+        }
+    }
+
+    /**
+     * fetch all booking
+     * @return array 
+     * return array key error return bool
+     * return array key message define error
+     * return array key data return list of event
+     */
+    public function getBookingList(): array
+    {
+        try
+        {
+            $user = $this->userService->getJWTTokenUser();
+            $result = $this->bookingModel->getBookingList($user['id']);
+
+            if (!empty($result))
+            {
+                return [
+                    'error' => false,
+                    'data' => $result,
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => "failed to fetch list of booking",
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to fetch list of booking by user id: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => "an internal error occurred",
+            ];
+        }
+    }
+
+    /**
+     * fetch booking by id
+     * @param int $bookingId the booking id to be fetch
+     * @return array 
+     * return array key error return bool
+     * return array key message define error
+     * return array key data return booking data
+     */
+    public function getBookingById(int $bookingId): array
+    {
+        try
+        {
+            $result = $this->bookingModel->getBookingById($bookingId);
+
+            if (!empty($result))
+            {
+                return [
+                    'error' => false,
+                    'data' => $result,
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => "failed to fetch booking",
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to fetch booking by id: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => "an internal error occurred",
+            ];
         }
     }
 }
