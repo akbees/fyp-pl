@@ -287,21 +287,61 @@ class BookingModel
     {
         try
         {
-            $sql = "SELECT t1.id, t1.user_id, t1.ticket_id,
-                    t1.quantity, t1.total_cost, t1.status,
-                    t3.ticket_type, t3.ticket_price,
-                    t4.title, t4.address, t4.location, t4.date, t4.banner,
-                    t5.qr_code
+            $sql = "SELECT t1.id, t1.ticket_id AS ticketId, t1.quantity, 
+                    t1.total_cost AS totalCost, t1.status,
+                    t2.ticket_type AS ticketType, t2.ticket_price AS ticketPrice,
+                    t3.title, t3.address, t3.location, t3.date,
+                    t4.qr_code AS qrCode
                     FROM tbl_booking AS t1
-                    INNER JOIN tbl_user AS t2 ON t1.user_id = t2.id
-                    INNER JOIN tbl_ticket_type AS t3 ON t1.ticket_id = t3.id
-                    INNER JOIN tbl_event AS t4 ON t3.event_id = t4.id
-                    INNER JOIN tbl_qrcode AS t5 ON t1.id = t5.booking_id
+                    INNER JOIN tbl_ticket_type AS t2 ON t1.ticket_id = t2.id
+                    INNER JOIN tbl_event AS t3 ON t2.event_id = t3.id
+                    INNER JOIN tbl_qrcode AS t4 ON t1.id = t4.booking_id
                     WHERE t1.id = :id";
 
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue('id', $bookingId);
-            $result = $stmt->executeQuery()->fetchAssociative();
+            $booking = $stmt->executeQuery()->fetchAssociative();
+
+            $attendees = $this->getBookingAttendees($bookingId);
+            $booking['attendees'] = $attendees;
+
+            return $booking;
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to fetch booking by id: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [];
+        }
+    }
+
+    /**
+     * get booking attendees list by booking id
+     * @param int $id hold id of the booking
+     * @return array
+     */
+    public function getBookingAttendees(int $bookingId): array
+    {
+        try
+        {
+            $sql = "SELECT id, firstname, lastname
+                    FROM tbl_attendee
+                    WHERE booking_id = :bookingId";
+
+            $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue('bookingId', $bookingId);
+            $result = $stmt->executeQuery()->fetchAllAssociative();
 
             return (!empty($result)) ? $result : [];
         }
@@ -309,7 +349,7 @@ class BookingModel
         {
             $this->logger->log(
                 500,
-                'failed to fetch booking by id: ' . $error->getMessage(),
+                'failed to fetch booking attendees list: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),

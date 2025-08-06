@@ -71,7 +71,7 @@ final class BookingController extends AbstractController
         }
 
         return $this->json(
-            ['data' => $result['data']],
+            $result['data'],
             200
         );
     }

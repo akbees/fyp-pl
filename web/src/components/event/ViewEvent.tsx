@@ -74,7 +74,7 @@ const ViewEvent = () => {
     }
   };
 
-  const toggleDisplay = (event: React.MouseEvent<HTMLElement>, value: string) => {
+  const toggleTapDisplay = (event: React.MouseEvent<HTMLElement>, value: string) => {
     event.preventDefault();
     setDisplay(prev => (value === '' ? prev : value));
   };
@@ -92,7 +92,7 @@ const ViewEvent = () => {
           <Typography variant="h3">Event</Typography>
         </Box>
 
-        {error !== null ? (
+        {!isLoading && error !== null ? (
           <Box
             sx={{
               display: 'flex',
@@ -108,7 +108,7 @@ const ViewEvent = () => {
                 fontWeight: 'bold',
                 px: 1,
               }}>
-              {error + ', ' + isLoading}
+              {error}
             </Typography>
           </Box>
         ) : null}
@@ -145,7 +145,7 @@ const ViewEvent = () => {
                   sx={{color: '#000000ff', '&:active': {color: '#000000ff'}}}>
                   <ToggleButton
                     value="detail"
-                    onChange={toggleDisplay}
+                    onChange={toggleTapDisplay}
                     sx={{
                       color: 'primary.light',
                       '&.Mui-selected': {
@@ -157,7 +157,7 @@ const ViewEvent = () => {
 
                   <ToggleButton
                     value="ticket"
-                    onChange={toggleDisplay}
+                    onChange={toggleTapDisplay}
                     sx={{
                       color: 'primary.light',
                       '&.Mui-selected': {
@@ -169,7 +169,7 @@ const ViewEvent = () => {
 
                   <ToggleButton
                     value="location"
-                    onChange={toggleDisplay}
+                    onChange={toggleTapDisplay}
                     sx={{
                       color: 'primary.light',
                       '&.Mui-selected': {
@@ -354,35 +354,39 @@ const ViewEvent = () => {
                     sx={{backgroundColor: 'background.alternate', p: 3}}>
                     <Typography variant="h5">{'location'}</Typography>
 
-                    <APIProvider
-                      apiKey={VITE_GOOGLE_API_KEY}
-                      onLoad={() => console.log('Maps API has loaded.')}>
-                      <Map
-                        mapId={VITE_GOOGLE_MAP_ID}
-                        style={{width: '100%', height: '70vH'}}
-                        defaultCenter={{
-                          lat: eventData.location.lat,
-                          lng: eventData.location.lng,
-                        }}
-                        defaultZoom={10}
-                        gestureHandling={'greedy'}
-                        disableDefaultUI={true}>
-                        <AdvancedMarker
-                          key={'eventLocation'}
-                          position={{
+                    <Box sx={{width: 'auto', maxWidth: '700px', marginX: 'auto', mb: 3}}>
+                      <APIProvider
+                        apiKey={VITE_GOOGLE_API_KEY}
+                        onLoad={() => console.log('Maps API has loaded.')}>
+                        <Map
+                          mapId={VITE_GOOGLE_MAP_ID}
+                          style={{width: '100%', height: '70vH'}}
+                          defaultCenter={{
                             lat: eventData.location.lat,
                             lng: eventData.location.lng,
                           }}
-                          clickable={false}>
-                          <Pin
-                            scale={1.4}
-                            background={'#754ccd'}
-                            glyphColor={'#000'}
-                            borderColor={'#bb449d'}
-                          />
-                        </AdvancedMarker>
-                      </Map>
-                    </APIProvider>
+                          defaultZoom={10}
+                          scrollwheel={false}
+                          gestureHandling={'greedy'}
+                          disableDefaultUI={false}
+                          zoomControl={true}>
+                          <AdvancedMarker
+                            key={'eventLocation'}
+                            position={{
+                              lat: eventData.location.lat,
+                              lng: eventData.location.lng,
+                            }}
+                            clickable={false}>
+                            <Pin
+                              scale={1.4}
+                              background={'#754ccd'}
+                              glyphColor={'#000'}
+                              borderColor={'#bb449d'}
+                            />
+                          </AdvancedMarker>
+                        </Map>
+                      </APIProvider>
+                    </Box>
                   </Paper>
                 </Grid>
               ) : null}

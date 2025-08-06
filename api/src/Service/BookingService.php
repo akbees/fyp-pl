@@ -246,13 +246,16 @@ class BookingService
     {
         try
         {
-            $result = $this->bookingModel->getBookingById($bookingId);
+            $myBooking = $this->bookingModel->getBookingById($bookingId);
+            // $attendees = $this->bookingModel->getAttendees($bookingId);
 
-            if (!empty($result))
+            if (!empty($myBooking))
             {
+                $location = json_decode($myBooking['location']);
+                $myBooking['location'] = $location;
                 return [
                     'error' => false,
-                    'data' => $result,
+                    'data' => $myBooking,
                 ];
             }
 
