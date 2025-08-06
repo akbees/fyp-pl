@@ -91,27 +91,15 @@ const Login = () => {
     switchLoader(true);
     const response: any = await login(validCredentials);
 
-    if (response.status == 200) {
-      switchLoader(false);
-
-      if (response.role == 'ROLE_ADMIN') {
-        navigate('/admin', {replace: true});
-      } else {
-        navigate('/', {replace: true});
-      }
+    if (response.status === 200 && response.isAdmin) {
+      window.location.replace('/admin');
     }
 
-    if (response.status == 401) {
-      switchLoader(false);
-      setFormError(prev => ({
-        ...prev,
-        form: {error: true, message: response.response.data.message},
-      }));
-
-      return;
+    if (response.status === 200 && !response.isAdmin) {
+      window.location.replace('/');
     }
 
-    if (response.status == 500) {
+    if (response.status > 400) {
       switchLoader(false);
       setFormError(prev => ({
         ...prev,
@@ -123,10 +111,11 @@ const Login = () => {
 
     setFormError(prev => ({
       ...prev,
-      form: {error: true, message: 'Internal server error occurred'},
+      form: {error: true, message: 'An error occurred'},
     }));
 
     switchLoader(false);
+    return;
   };
 
   return (

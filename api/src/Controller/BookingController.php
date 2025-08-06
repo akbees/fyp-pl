@@ -39,7 +39,7 @@ final class BookingController extends AbstractController
     }
 
     #[Route('/my-booking', methods: ['GET'], name: 'my_booking_list')]
-    public function getMyBooking(): JsonResponse
+    public function getMyBookingList(): JsonResponse
     {
         $result = $this->bookingService->getBookingList();
 
@@ -58,7 +58,7 @@ final class BookingController extends AbstractController
     }
 
     #[Route('/my-booking/{bookingId}', methods: ['GET'], name: 'my_booking_id')]
-    public function bookingListByUserId(string $bookingId): JsonResponse
+    public function getBookingById(string $bookingId): JsonResponse
     {
         $result = $this->bookingService->getBookingById($bookingId);
 
