@@ -47,7 +47,7 @@ class LoggerDbHandler extends AbstractProcessingHandler
             'channel' => $logData['channel'],
             'message' => $logData['message'],
             'context' => json_encode($logData['context']),
-            'occurAt' => $timestamp
+            'createdAt' => $timestamp
         ]);
     }
 }

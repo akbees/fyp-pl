@@ -87,35 +87,35 @@ const Login = () => {
       // check if credentials are valid
       return;
     }
-    try {
-      switchLoader(true);
-      const response: any = await login(validCredentials);
 
-      if (response.status == 200) {
-        switchLoader(false);
+    switchLoader(true);
+    const response: any = await login(validCredentials);
 
-        if (response.role == 'ROLE_ADMIN') {
-          navigate('/admin', {replace: true});
-        } else {
-          navigate('/', {replace: true});
-        }
-      }
-    } catch (error: any) {
+    if (response.status === 200 && response.isAdmin) {
+      window.location.replace('/admin');
+    }
+
+    if (response.status === 200 && !response.isAdmin) {
+      window.location.replace('/');
+    }
+
+    if (response.status > 400) {
       switchLoader(false);
-      if (error.response.data.status == 500 || error.response.data.status == 401) {
-        setFormError(prev => ({
-          ...prev,
-          form: {error: true, message: error.response.data.message},
-        }));
-
-        return;
-      }
-
       setFormError(prev => ({
         ...prev,
-        form: {error: true, message: 'internal error occurred'},
+        form: {error: true, message: response.response.data.message},
       }));
+
+      return;
     }
+
+    setFormError(prev => ({
+      ...prev,
+      form: {error: true, message: 'An error occurred'},
+    }));
+
+    switchLoader(false);
+    return;
   };
 
   return (

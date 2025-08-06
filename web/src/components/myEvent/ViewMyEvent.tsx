@@ -45,7 +45,7 @@ const ViewMyEvent = () => {
   const [myEvent, setMyEvent] = useState<MyEventType | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [display, setDisplay] = useState<string>('detail');
+  const [tabDisplay, setTabDisplay] = useState<string>('detail');
 
   useEffect(() => {
     if (myEvent === null) {
@@ -74,9 +74,9 @@ const ViewMyEvent = () => {
     }
   };
 
-  const toggleDisplay = (event: React.MouseEvent<HTMLElement>, value: string) => {
+  const toggleTabDisplay = (event: React.MouseEvent<HTMLElement>, value: string) => {
     event.preventDefault();
-    setDisplay(prev => (value === '' ? prev : value));
+    setTabDisplay(prev => (value === '' ? prev : value));
   };
 
   return (
@@ -145,13 +145,13 @@ const ViewMyEvent = () => {
               <Grid size={12} sx={{display: 'flex', justifyContent: 'center'}}>
                 <ToggleButtonGroup
                   color="info"
-                  value={display}
+                  value={tabDisplay}
                   exclusive
                   aria-label="Platform"
                   sx={{color: '#000000ff', '&:active': {color: '#000000ff'}}}>
                   <ToggleButton
                     value="detail"
-                    onChange={toggleDisplay}
+                    onChange={toggleTabDisplay}
                     sx={{
                       color: 'primary.light',
                       '&.Mui-selected': {
@@ -163,7 +163,7 @@ const ViewMyEvent = () => {
 
                   <ToggleButton
                     value="ticket"
-                    onChange={toggleDisplay}
+                    onChange={toggleTabDisplay}
                     sx={{
                       color: 'primary.light',
                       '&.Mui-selected': {
@@ -175,7 +175,7 @@ const ViewMyEvent = () => {
 
                   <ToggleButton
                     value="location"
-                    onChange={toggleDisplay}
+                    onChange={toggleTabDisplay}
                     sx={{
                       color: 'primary.light',
                       '&.Mui-selected': {
@@ -188,7 +188,7 @@ const ViewMyEvent = () => {
               </Grid>
 
               {/* display details */}
-              {display === 'detail' ? (
+              {tabDisplay === 'detail' ? (
                 <Grid size={12}>
                   <Paper
                     elevation={0}
@@ -303,7 +303,7 @@ const ViewMyEvent = () => {
               ) : null}
 
               {/* display tickets */}
-              {display === 'ticket' ? (
+              {tabDisplay === 'ticket' ? (
                 <Grid size={12}>
                   <Paper
                     elevation={0}
@@ -340,42 +340,46 @@ const ViewMyEvent = () => {
               ) : null}
 
               {/* display location */}
-              {display === 'location' ? (
+              {tabDisplay === 'location' ? (
                 <Grid size={12}>
                   <Paper
                     elevation={0}
                     sx={{backgroundColor: 'background.alternate', p: 3}}>
                     <Typography variant="h5">{'location'}</Typography>
 
-                    <APIProvider
-                      apiKey={VITE_GOOGLE_API_KEY}
-                      onLoad={() => console.log('Maps API has loaded.')}>
-                      <Map
-                        mapId={VITE_GOOGLE_MAP_ID}
-                        style={{width: '100%', height: '70vH'}}
-                        defaultCenter={{
-                          lat: myEvent.location.lat,
-                          lng: myEvent.location.lng,
-                        }}
-                        defaultZoom={10}
-                        gestureHandling={'greedy'}
-                        disableDefaultUI={true}>
-                        <AdvancedMarker
-                          key={'eventLocation'}
-                          position={{
+                    <Box sx={{width: 'auto', maxWidth: '700px', marginX: 'auto', mb: 3}}>
+                      <APIProvider
+                        apiKey={VITE_GOOGLE_API_KEY}
+                        onLoad={() => console.log('Maps API has loaded.')}>
+                        <Map
+                          mapId={VITE_GOOGLE_MAP_ID}
+                          style={{width: '100%', height: '70vH'}}
+                          defaultCenter={{
                             lat: myEvent.location.lat,
                             lng: myEvent.location.lng,
                           }}
-                          clickable={false}>
-                          <Pin
-                            scale={1.4}
-                            background={'#754ccd'}
-                            glyphColor={'#000'}
-                            borderColor={'#bb449d'}
-                          />
-                        </AdvancedMarker>
-                      </Map>
-                    </APIProvider>
+                          defaultZoom={10}
+                          scrollwheel={false}
+                          gestureHandling={'greedy'}
+                          disableDefaultUI={false}
+                          zoomControl={true}>
+                          <AdvancedMarker
+                            key={'eventLocation'}
+                            position={{
+                              lat: myEvent.location.lat,
+                              lng: myEvent.location.lng,
+                            }}
+                            clickable={false}>
+                            <Pin
+                              scale={1.4}
+                              background={'#754ccd'}
+                              glyphColor={'#000'}
+                              borderColor={'#bb449d'}
+                            />
+                          </AdvancedMarker>
+                        </Map>
+                      </APIProvider>
+                    </Box>
                   </Paper>
                 </Grid>
               ) : null}

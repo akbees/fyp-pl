@@ -24,18 +24,6 @@ security:
         success_handler: lexik_jwt_authentication.handler.authentication_success
         failure_handler: lexik_jwt_authentication.handler.authentication_failure
 
-    auth:
-      pattern: ^/auth
-      stateless: true
-
-    webhook:
-      pattern: ^/webhook
-      stateless: true
-
-    event:
-      pattern: ^/event
-      stateless: true
-
     user:
       pattern: ^/user
       access_denied_handler: App\Handler\AccessDeniedHandler
@@ -54,11 +42,21 @@ security:
       stateless: true
       jwt: ~
 
+    myBooking:
+      pattern: ^/my-booking
+      access_denied_handler: App\Handler\AccessDeniedHandler
+      stateless: true
+      jwt: ~
+
     role:
       pattern: ^/role
       access_denied_handler: App\Handler\AccessDeniedHandler
       stateless: true
       jwt: ~
+
+    openApi:
+      pattern: ^/
+      stateless: true
 
     main:
       lazy: true
@@ -77,15 +75,13 @@ security:
   access_control:
     # - { path: ^/admin, roles: ROLE_ADMIN }
     # - { path: ^/profile, roles: ROLE_USER }
-    - { path: ^/login, roles: PUBLIC_ACCESS }
-    - { path: ^/auth, roles: PUBLIC_ACCESS }
-    - { path: ^/webhook, roles: PUBLIC_ACCESS }
-    - { path: ^/event, roles: [PUBLIC_ACCESS] }
-    - { path: ^/user/register, roles: PUBLIC_ACCESS }
-    - { path: ^/user, roles: IS_AUTHENTICATED_FULLY }
-    - { path: ^/my-event, roles: ROLE_ORGANIZER }
-    - { path: ^/role, roles: IS_AUTHENTICATED_FULLY }
     - { path: ^/book, roles: ROLE_MEMBER }
+    - { path: ^/my-booking, roles: ROLE_MEMBER }
+    - { path: ^/my-event, roles: ROLE_ORGANIZER }
+    - { path: ^/user, roles: IS_AUTHENTICATED_FULLY }
+    - { path: ^/role, roles: IS_AUTHENTICATED_FULLY }
+    - { path: ^/login, roles: PUBLIC_ACCESS }
+    - { path: ^/, roles: PUBLIC_ACCESS }
 
 when@test:
   security:
