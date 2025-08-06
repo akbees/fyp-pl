@@ -40,22 +40,25 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
   }, []);
 
   const login = async (credentials: UserLoginCredential): Promise<any> => {
-    return await UserService.userLogin(credentials)
-      .then((response: any) => {
-        if (response.status === 200) {
-          const token = response.data.token;
-          localStorage.setItem('jwt_token', token);
-          const decode: {username: string; roles: string[]} = jwtDecode(token);
+    try {
+      const response = await UserService.userLogin(credentials);
 
-          setIsLoggedIn(true);
-          setUserData({username: decode.username, role: decode.roles[0]});
+      if (response.status === 200) {
+        const token = response.data.token;
+        localStorage.setItem('jwt_token', token);
+        const decode: {username: string; roles: string[]} = jwtDecode(token);
 
-          return response;
-        }
-      })
-      .catch(error => {
-        return error;
-      });
+        setIsLoggedIn(true);
+        setUserData({username: decode.username, role: decode.roles[0]});
+
+        return {
+          status: response.status,
+          isAdmin: decode.roles[0] === 'ROLE_ADMIN' ? true : false,
+        };
+      }
+    } catch (error: any) {
+      return error;
+    }
   };
 
   // clear user data and token from localstorage

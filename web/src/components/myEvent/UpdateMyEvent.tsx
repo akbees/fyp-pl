@@ -555,46 +555,53 @@ const UpdateMyEventForm = ({myEvent, eventTypeList}: UpdateMyEventFormProps) => 
               </Grid>
 
               <Grid size={12}>
-                <APIProvider
-                  apiKey={VITE_GOOGLE_API_KEY}
-                  onLoad={() => console.log('Maps API has loaded.')}>
-                  <Map
-                    mapId={VITE_GOOGLE_MAP_ID}
-                    style={{width: '100%', height: '70vH'}}
-                    defaultCenter={{lat: LocationDefault.lat, lng: LocationDefault.lng}}
-                    defaultZoom={10}
-                    gestureHandling={'greedy'}
-                    disableDefaultUI={true}
-                    onClick={onMapClickHandler}>
-                    <AdvancedMarker
-                      key={'eventLocation'}
-                      position={{lat: formData.location.lat, lng: formData.location.lng}}
-                      clickable={true}>
-                      <Pin
-                        scale={1.4}
-                        background={'#754ccd'}
-                        glyphColor={'#000'}
-                        borderColor={'#bb449d'}
-                      />
-                    </AdvancedMarker>
-                  </Map>
-                </APIProvider>
+                <Box sx={{width: 'auto', maxWidth: '700px', marginX: 'auto', mb: 3}}>
+                  <APIProvider
+                    apiKey={VITE_GOOGLE_API_KEY}
+                    onLoad={() => console.log('Maps API has loaded.')}>
+                    <Map
+                      mapId={VITE_GOOGLE_MAP_ID}
+                      style={{width: '100%', height: '70vH'}}
+                      defaultCenter={{lat: LocationDefault.lat, lng: LocationDefault.lng}}
+                      defaultZoom={10}
+                      scrollwheel={false}
+                      gestureHandling={'greedy'}
+                      disableDefaultUI={true}
+                      zoomControl={true}
+                      onClick={onMapClickHandler}>
+                      <AdvancedMarker
+                        key={'eventLocation'}
+                        position={{
+                          lat: formData.location.lat,
+                          lng: formData.location.lng,
+                        }}
+                        clickable={true}>
+                        <Pin
+                          scale={1.4}
+                          background={'#754ccd'}
+                          glyphColor={'#000'}
+                          borderColor={'#bb449d'}
+                        />
+                      </AdvancedMarker>
+                    </Map>
+                  </APIProvider>
 
-                {formError.location.error ? (
-                  <Typography
-                    variant="body1"
-                    color="error"
-                    sx={{fontSize: '0.65rem', marginLeft: '15px', marginTop: '5px'}}>
-                    {formError.location.message}
-                  </Typography>
-                ) : (
-                  <Typography
-                    variant="body1"
-                    color="info"
-                    sx={{fontSize: '0.65rem', marginLeft: '15px', marginTop: '5px'}}>
-                    {'click on the map to pick location'}
-                  </Typography>
-                )}
+                  {formError.location.error ? (
+                    <Typography
+                      variant="body1"
+                      color="error"
+                      sx={{fontSize: '0.65rem', marginLeft: '15px', marginTop: '5px'}}>
+                      {formError.location.message}
+                    </Typography>
+                  ) : (
+                    <Typography
+                      variant="body1"
+                      color="info"
+                      sx={{fontSize: '0.65rem', marginLeft: '15px', marginTop: '5px'}}>
+                      {'click on the map to pick location'}
+                    </Typography>
+                  )}
+                </Box>
               </Grid>
 
               <Grid size={6} spacing={1}>

@@ -20,7 +20,6 @@ const ViewMyEvent = lazy(() => import('../components/myEvent/ViewMyEvent'));
 const UpdateMyEvent = lazy(() => import('../components/myEvent/UpdateMyEvent'));
 const MyBooking = lazy(() => import('../components/myBooking/MyBooking'));
 const ViewMyBooking = lazy(() => import('../components/myBooking/ViewMyBooking'));
-const CancelMyBooking = lazy(() => import('../components/myBooking/CancelMyBooking'));
 
 // admin components
 const AdminLayout = lazy(() => import('../layout/AdminLayout'));
@@ -150,18 +149,10 @@ const Router = () => {
               }
             />
             <Route
-              path="/my-booking/view"
+              path="/my-booking/view/:bookingId"
               element={
                 <ProtectedRoute allowedRoles={['ROLE_MEMBER']}>
                   <ViewMyBooking />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/my-booking/cancel"
-              element={
-                <ProtectedRoute allowedRoles={['ROLE_MEMBER']}>
-                  <CancelMyBooking />
                 </ProtectedRoute>
               }
             />
