@@ -87,11 +87,7 @@ export const colorStyles = StyleSheet.create({
 export const layoutStyles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'flex-start',
-    alignItems: 'center',
     backgroundColor: 'rgb(20, 20, 20)',
-    // backgroundColor: 'rgb(37, 37, 37)',
-    paddingBottom: 40,
   },
   row: {
     flexDirection: 'row',
@@ -108,15 +104,21 @@ export const layoutStyles = StyleSheet.create({
   boxVCenter: {
     justifyContent: 'center',
   },
+  boxVLeft: {
+    justifyContent: 'flex-start',
+  },
   boxVTop: {
     justifyContent: 'flex-start',
   },
+  itemSpaceBetween: {justifyContent: 'space-between', alignItems: 'center'},
 });
 
 // form styles
 export const formStyles = StyleSheet.create({
   form: {
     flexDirection: 'column',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
     width: '90%',
     borderColor: 'teal',
   },
@@ -167,7 +169,7 @@ export const textStyles = StyleSheet.create({
     fontSize: 30,
     fontWeight: 800,
     marginTop: 5,
-    marginBottom: 15,
+    marginBottom: 8,
   },
   headerTitle: {
     fontSize: 23,

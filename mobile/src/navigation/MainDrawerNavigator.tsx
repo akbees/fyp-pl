@@ -18,10 +18,10 @@ function MainDrawerNavigator() {
   const Drawer = createDrawerNavigator<MainDrawerNavParamList>();
   return (
     <Drawer.Navigator
-      initialRouteName="Home"
+      initialRouteName="EventScreens"
       defaultStatus="closed"
       backBehavior="none"
-      drawerContent={props => CustomDrawerLayout({...props})}
+      drawerContent={(props: any) => CustomDrawerLayout({...props})}
       screenOptions={{
         headerTitleStyle: textStyles.headerTitle,
         headerStyle: {
@@ -35,7 +35,6 @@ function MainDrawerNavigator() {
           fontSize: 20,
         },
       }}>
-      <Drawer.Screen name="Home" component={HomeScreen} />
       <Drawer.Screen
         name="EventScreens"
         component={EventStackNavigation}

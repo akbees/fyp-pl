@@ -97,6 +97,8 @@ const LoginScreen = () => {
         ...prev,
         form: {error: true, message: response.response.data.message},
       }));
+
+      return;
     }
 
     if (response.status === 500) {
@@ -105,11 +107,22 @@ const LoginScreen = () => {
         ...prev,
         form: {error: true, message: 'Internal server error occurred'},
       }));
+
+      return;
     }
+
+    switchLoader(false);
+    setFormError(prev => ({
+      ...prev,
+      form: {error: true, message: 'An error occurred'},
+    }));
+
+    return;
   };
 
   return (
-    <View style={layoutStyles.container}>
+    <View
+      style={[layoutStyles.container, layoutStyles.boxHCenter, layoutStyles.boxVLeft]}>
       <View style={[layoutStyles.boxHCenter, layoutStyles.column]}>
         <Image style={styles.appLogo} source={require('../../images/logo.png')} />
         <Text style={[textStyles.title, colorStyles.alternate]}>Login</Text>
