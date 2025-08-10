@@ -204,6 +204,29 @@ const ViewMyEvent = () => {
                           fontWeight: 'bold',
                           mr: 1,
                         }}>
+                        {'address: '}
+                      </Typography>
+
+                      <Typography
+                        variant="body1"
+                        sx={{
+                          fontSize: '1rem',
+                          color: 'primary.light',
+                          textTransform: 'capitalize',
+                        }}>
+                        {myEvent.address}
+                      </Typography>
+                    </Box>
+
+                    <Box sx={{display: 'flex', justifyContent: 'flex-start'}}>
+                      <Typography
+                        variant="body1"
+                        sx={{
+                          fontSize: '1rem',
+                          textTransform: 'capitalize',
+                          fontWeight: 'bold',
+                          mr: 1,
+                        }}>
                         {'date: '}
                       </Typography>
 
@@ -317,7 +340,7 @@ const ViewMyEvent = () => {
                             <TableRow>
                               <TableCell>Type</TableCell>
                               <TableCell align="center">Price (Rs)</TableCell>
-                              <TableCell align="center">Quantity</TableCell>
+                              <TableCell align="center">Seats (available)</TableCell>
                             </TableRow>
                           </TableHead>
 

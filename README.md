@@ -22,6 +22,9 @@ npm run dev
 npm run format
 
 ## React Native App
+### clean gradle
+cd android
+gradlew clean
 ### Run react native app:
 cd mobile
 npm install
