@@ -85,6 +85,37 @@ const ViewEvent = () => {
     }
   };
 
+  const getHtmlDesc = (desc: string) => {
+    return `
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style> 
+          body {
+            font-family: Arial;
+            padding: 10px;
+            background-color: rgb(20, 20, 20);
+            color:'#c2afe9';
+            padding:0; margin:0;
+            overflow:hidden;
+            height:auto;
+          }
+          img {            
+            max-width: 100%;
+            height: auto;
+            display: block;
+          }
+        </style>
+      </head>
+      <body>
+        ${desc !== null ? desc : 'no description'}
+      </body>
+    </html>
+  `;
+  };
+
   return (
     <>
       <Container>
@@ -198,6 +229,29 @@ const ViewEvent = () => {
                           fontWeight: 'bold',
                           mr: 1,
                         }}>
+                        {'address: '}
+                      </Typography>
+
+                      <Typography
+                        variant="body1"
+                        sx={{
+                          fontSize: '1rem',
+                          color: 'primary.light',
+                          textTransform: 'capitalize',
+                        }}>
+                        {eventData.address}
+                      </Typography>
+                    </Box>
+
+                    <Box sx={{display: 'flex', justifyContent: 'flex-start'}}>
+                      <Typography
+                        variant="body1"
+                        sx={{
+                          fontSize: '1rem',
+                          textTransform: 'capitalize',
+                          fontWeight: 'bold',
+                          mr: 1,
+                        }}>
                         {'date: '}
                       </Typography>
 
@@ -242,28 +296,6 @@ const ViewEvent = () => {
                           fontWeight: 'bold',
                           mr: 1,
                         }}>
-                        {'capacity: '}
-                      </Typography>
-
-                      <Typography
-                        variant="body1"
-                        sx={{
-                          fontSize: '1rem',
-                          color: 'primary.light',
-                        }}>
-                        {eventData.capacity}
-                      </Typography>
-                    </Box>
-
-                    <Box sx={{display: 'flex', justifyContent: 'flex-start'}}>
-                      <Typography
-                        variant="body1"
-                        sx={{
-                          fontSize: '1rem',
-                          textTransform: 'capitalize',
-                          fontWeight: 'bold',
-                          mr: 1,
-                        }}>
                         {'type: '}
                       </Typography>
 
@@ -272,6 +304,7 @@ const ViewEvent = () => {
                         sx={{
                           fontSize: '1rem',
                           color: 'primary.light',
+                          textTransform: 'capitalize',
                         }}>
                         {eventData.type}
                       </Typography>
@@ -290,7 +323,11 @@ const ViewEvent = () => {
                         {'description'}
                       </Typography>
 
-                      <div dangerouslySetInnerHTML={{__html: eventData.description}} />
+                      <div
+                        dangerouslySetInnerHTML={{
+                          __html: getHtmlDesc(eventData.description),
+                        }}
+                      />
                     </Box>
                   </Paper>
                 </Grid>
@@ -317,7 +354,7 @@ const ViewEvent = () => {
                             <TableRow>
                               <TableCell>Type</TableCell>
                               <TableCell align="center">Price (Rs)</TableCell>
-                              <TableCell align="center">Quantity</TableCell>
+                              <TableCell align="center">Seats (available)</TableCell>
                             </TableRow>
                           </TableHead>
 

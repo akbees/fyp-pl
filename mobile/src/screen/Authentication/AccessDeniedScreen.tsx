@@ -8,7 +8,8 @@ import {colors, colorStyles, layoutStyles, textStyles} from '../../style';
 const AccessDeniedScreen = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackNavParamList>>();
   return (
-    <View style={layoutStyles.container}>
+    <View
+      style={[layoutStyles.container, layoutStyles.boxHCenter, layoutStyles.boxVLeft]}>
       <View style={styles.rowTopPadding}>
         <Text style={[textStyles.title, colorStyles.error, styles.titleMargin]}>
           Access Denied

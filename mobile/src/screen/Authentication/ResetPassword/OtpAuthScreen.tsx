@@ -60,7 +60,8 @@ const OtpAuthScreen = ({navigation, route}: any) => {
   };
 
   return (
-    <View style={layoutStyles.container}>
+    <View
+      style={[layoutStyles.container, layoutStyles.boxHCenter, layoutStyles.boxVLeft]}>
       <View style={[layoutStyles.boxHCenter, layoutStyles.column]}>
         <Image style={styles.appLogo} source={require('../../../images/logo.png')} />
         <Text style={[textStyles.title, colorStyles.alternate]}>Validate OTP</Text>
@@ -130,6 +131,3 @@ const styles = StyleSheet.create({
 });
 
 export default OtpAuthScreen;
-// countdown timer
-// validate otp -> done
-// redirect to new password screen

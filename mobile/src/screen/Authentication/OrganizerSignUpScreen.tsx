@@ -156,7 +156,12 @@ const OrganizerSignUpScreen = () => {
     <>
       <KeyboardAvoidingView behavior="height" style={{flex: 1}}>
         <ScrollView contentContainerStyle={{flexGrow: 1, justifyContent: 'flex-end'}}>
-          <View style={layoutStyles.container}>
+          <View
+            style={[
+              layoutStyles.container,
+              layoutStyles.boxHCenter,
+              layoutStyles.boxVLeft,
+            ]}>
             <View style={[layoutStyles.boxHCenter, layoutStyles.column]}>
               <Image style={styles.appLogo} source={require('../../images/logo.png')} />
               <Text style={[textStyles.title, colorStyles.alternate]}>

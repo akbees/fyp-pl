@@ -1,5 +1,5 @@
-const {getDefaultConfig, mergeConfig} = require('@react-native/metro-config');
-const {wrapWithReanimatedMetroConfig} = require('react-native-reanimated/metro-config');
+const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');
+const { wrapWithReanimatedMetroConfig } = require('react-native-reanimated/metro-config');
 
 /**
  * Metro configuration
@@ -7,8 +7,8 @@ const {wrapWithReanimatedMetroConfig} = require('react-native-reanimated/metro-c
  *
  * @type {import('@react-native/metro-config').MetroConfig}
  */
-const config = {};
+const config = mergeConfig(getDefaultConfig(__dirname), {
+    // Your custom Metro config options go here if needed
+});
 
 module.exports = wrapWithReanimatedMetroConfig(config);
-
-module.exports = mergeConfig(getDefaultConfig(__dirname), config);
