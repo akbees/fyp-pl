@@ -121,9 +121,6 @@ class OTPService
                 ];
             }
 
-            // drop if otp valid
-            $this->dropOTP($otpData['id']);
-
             return [
                 'error' => false,
                 'expired' => false,
@@ -155,7 +152,7 @@ class OTPService
 
     /**
      * drop otp by id
-     * @param string $id hold the otp id
+     * @param int $id hold the otp id
      * @return bool
      * return true on success
      * return false on failure
