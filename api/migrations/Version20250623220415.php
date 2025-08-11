@@ -26,7 +26,6 @@ final class Version20250623220415 extends AbstractMigration
                     user_id INT NOT NULL,
                     otp VARCHAR(70) NOT NULL,
                     created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
-                    modified_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP 
                     ON UPDATE CURRENT_TIMESTAMP,
                 PRIMARY KEY (`id`) 
             )"

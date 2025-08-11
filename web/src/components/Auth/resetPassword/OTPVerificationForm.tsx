@@ -70,7 +70,7 @@ const OTPVerificationForm = () => {
               Validate OTP
             </Typography>
             <Typography variant="body1" align="center" color="info">
-              check message for verification PIN
+              verification PIN was sent via SMS
             </Typography>
 
             {formError.form.error ? (

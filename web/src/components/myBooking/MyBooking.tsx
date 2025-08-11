@@ -43,7 +43,7 @@ const MyBookingList = ({myBookingList}: MyBookListProps) => {
           <Typography variant="h5">{'My Booking List'}</Typography>
 
           <Box sx={{display: 'flex', justifyContent: 'center', pt: 4}}>
-            <TableContainer component={Paper} sx={{width: '50vw'}}>
+            <TableContainer component={Paper} sx={{width: '70vw'}}>
               <Table sx={{width: '100%'}} aria-label="simple table">
                 <TableHead>
                   <TableRow>
@@ -69,14 +69,24 @@ const MyBookingList = ({myBookingList}: MyBookListProps) => {
                         },
                       }}
                       onClick={() => showBooking(row.id)}>
-                      <TableCell>{row.id}</TableCell>
+                      <TableCell width={25}>{row.id}</TableCell>
                       <TableCell align="center">{row.title}</TableCell>
-                      <TableCell align="center">{row.ticketType}</TableCell>
-                      <TableCell align="center">{row.quantity}</TableCell>
-                      <TableCell align="center">{row.date.substring(0, 10)}</TableCell>
-                      <TableCell align="center">{row.date.substring(11, 16)}</TableCell>
-                      <TableCell align="center">{row.status}</TableCell>
-                      <TableCell align="center">
+                      <TableCell width={90} align="center">
+                        {row.ticketType}
+                      </TableCell>
+                      <TableCell width={70} align="center">
+                        {row.quantity}
+                      </TableCell>
+                      <TableCell width={90} align="center">
+                        {row.date.substring(0, 10)}
+                      </TableCell>
+                      <TableCell width={50} align="center">
+                        {row.date.substring(11, 16)}
+                      </TableCell>
+                      <TableCell width={80} align="center">
+                        {row.status}
+                      </TableCell>
+                      <TableCell width={70} align="center">
                         <Button variant="outlined" color="info">
                           View
                         </Button>

@@ -52,7 +52,7 @@ final class UserController extends AbstractController
         );
     }
 
-    #[Route('/user/register/member', methods: ['POST'], name: 'user_new_member')]
+    #[Route('/register/member', methods: ['POST'], name: 'user_new_member')]
     public function addNewMember(Request $request): JsonResponse
     {
         $newUser = json_decode($request->getContent(), true);
@@ -65,7 +65,7 @@ final class UserController extends AbstractController
         );
     }
 
-    #[Route('/user/register/organizer', methods: ['POST'], name: 'user_new_organizer')]
+    #[Route('/register/organizer', methods: ['POST'], name: 'user_new_organizer')]
     public function addNewOrganizer(Request $request): JsonResponse
     {
         $newUser = json_decode($request->getContent(), true);
