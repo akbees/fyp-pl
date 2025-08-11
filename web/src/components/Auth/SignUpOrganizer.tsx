@@ -68,7 +68,7 @@ const SignUpOrganizer = () => {
     lastname: YupFormValidator.string().required(),
     mobileNo: YupFormValidator.string()
       .required()
-      .matches(/^\d{3}$/, 'accept 8 numbers only'),
+      .matches(/^\d{8}$/, 'accept 8 numbers only'),
     email: YupFormValidator.string()
       .required('email is required')
       .matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'invalid email'),
@@ -224,7 +224,7 @@ const SignUpOrganizer = () => {
               variant="outlined"
               type="text"
               required
-              name="username"
+              name="email"
               value={formData.email}
               error={formError.email.error}
               helperText={formError.email.message}

@@ -99,7 +99,6 @@ const ViewEvent = () => {
             background-color: rgb(20, 20, 20);
             color:'#c2afe9';
             padding:0; margin:0;
-            overflow:hidden;
             height:auto;
           }
           img {            
@@ -348,7 +347,7 @@ const ViewEvent = () => {
                         alignItems: 'center',
                         pt: 4,
                       }}>
-                      <TableContainer component={Paper} sx={{width: '30vw', mb: 4}}>
+                      <TableContainer component={Paper} sx={{width: '40vw', mb: 4}}>
                         <Table sx={{width: '100%'}} aria-label="simple table">
                           <TableHead>
                             <TableRow>

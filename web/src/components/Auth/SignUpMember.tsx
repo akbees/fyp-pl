@@ -68,7 +68,7 @@ const SignUpMember = () => {
     lastname: YupFormValidator.string().required(),
     mobileNo: YupFormValidator.string()
       .required()
-      .matches(/^\d{3}$/, 'accept 8 numbers only'),
+      .matches(/^\d{8}$/, 'accept 8 numbers only'),
     email: YupFormValidator.string()
       .required('email is required')
       .matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'invalid email'),
@@ -132,6 +132,7 @@ const SignUpMember = () => {
         title: 'Alert',
         message: response.data.message,
       });
+      return;
     }
 
     if (response.status == 500) {
@@ -140,7 +141,13 @@ const SignUpMember = () => {
         ...prev,
         form: {error: true, message: response.message},
       }));
+      return;
     }
+
+    setFormError(prev => ({
+      ...prev,
+      form: {error: true, message: 'an error occurred'},
+    }));
   };
 
   const closeAlertDialog = () => {
@@ -225,7 +232,7 @@ const SignUpMember = () => {
               variant="outlined"
               type="text"
               required
-              name="username"
+              name="email"
               value={formData.email}
               error={formError.email.error}
               helperText={formError.email.message}
