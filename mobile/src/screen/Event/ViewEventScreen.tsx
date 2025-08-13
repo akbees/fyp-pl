@@ -208,9 +208,7 @@ const ViewEventScreen = ({route, navigation}: any) => {
               <Button
                 title="Book Event"
                 color={colors.primary.main}
-                onPress={() => {
-                  console.log('book');
-                }}
+                onPress={() => navigation.navigate('BookingEvent', {eventId: event?.id})}
               />
             </View>
 

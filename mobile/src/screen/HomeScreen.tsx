@@ -1,6 +1,6 @@
 import React, {useContext, useState} from 'react';
 import {View, Text, Button} from 'react-native';
-import CustomAlert from '../component/CustomAlert';
+import CustomAlert, {AlertMode} from '../component/CustomAlert';
 import {LoaderContext} from '../service/LoaderProvider';
 import {colorStyles, layoutStyles, textStyles} from '../style';
 
@@ -50,7 +50,7 @@ const HomeScreen = () => {
 
       <CustomAlert
         isVisible={isAlertVisible}
-        mode="success"
+        mode={AlertMode.SUCCESS}
         title={title}
         message={message}
         closeAlert={() => updateAlertVisibility(false)}

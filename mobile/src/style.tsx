@@ -4,6 +4,8 @@ import {StyleSheet} from 'react-native';
 export const colors = {
   headerTintColor: '#c2afe9',
   headerBg: '#0d0d0d',
+  bg: 'rgb(20,20,20)',
+  alternateBg: 'rgba(50, 50, 50, 1)',
   primary: {
     main: '#754ccd',
     light: '#c2afe9',
@@ -67,7 +69,7 @@ export const colorStyles = StyleSheet.create({
     backgroundColor: colors.secondary.main,
   },
   alternateBg: {
-    backgroundColor: '#0d0d0d',
+    backgroundColor: colors.alternateBg,
   },
   infoBg: {
     backgroundColor: colors.info.main,
@@ -87,7 +89,7 @@ export const colorStyles = StyleSheet.create({
 export const layoutStyles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: 'rgb(20, 20, 20)',
+    backgroundColor: colors.bg,
   },
   row: {
     flexDirection: 'row',
@@ -156,8 +158,10 @@ export const formStyles = StyleSheet.create({
     paddingLeft: 10,
   },
   formMessage: {
+    color: '#000000',
     alignItems: 'center',
     fontSize: 18,
+    fontWeight: 'bold',
     borderRadius: 10,
     padding: 4,
   },

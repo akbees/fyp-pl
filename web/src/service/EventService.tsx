@@ -76,16 +76,6 @@ const EventService = {
       timeout: requestTimeout,
     });
   },
-
-  bookEvent: async (data: object): Promise<any> => {
-    const token = localStorage.getItem('jwt_token');
-    return await axios.post(API_BASE_URL + '/book/create', data, {
-      timeout: requestTimeout,
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-  },
 };
 
 export default EventService;

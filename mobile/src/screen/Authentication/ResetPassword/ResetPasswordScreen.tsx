@@ -4,7 +4,7 @@ import {colors, colorStyles, formStyles, layoutStyles, textStyles} from '../../.
 import * as YupFormValidator from 'yup';
 import {LoaderContext} from '../../../service/LoaderProvider';
 import UserService from '../../../service/UserService';
-import CustomAlert, {CustomAlertProps} from '../../../component/CustomAlert';
+import CustomAlert, {AlertMode, CustomAlertProps} from '../../../component/CustomAlert';
 
 type FormInputType = {password: string; confirmPassword: string};
 
@@ -16,7 +16,7 @@ type RPasswordFormErrorType = {
 
 const DefaultAlertProps: CustomAlertProps = {
   isVisible: false,
-  mode: 'info',
+  mode: AlertMode.INFO,
   title: '',
   message: '',
   closeAlert: () => {},
@@ -109,7 +109,7 @@ const ResetPasswordScreen = ({navigation, route}: any) => {
         setAlertProps(prev => ({
           ...prev,
           isVisible: true,
-          mode: 'success',
+          mode: AlertMode.INFO,
           title: 'Success Alert',
           message: response.data.message,
         }));
