@@ -35,9 +35,20 @@ const BookingService = {
       },
     });
   },
+
   getMyBookingById: async (id: number): Promise<any> => {
     const token = localStorage.getItem('jwt_token');
     return await axios.get(API_BASE_URL + '/my-booking/' + id, {
+      timeout: requestTimeout,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  },
+
+  bookEvent: async (data: object): Promise<any> => {
+    const token = localStorage.getItem('jwt_token');
+    return await axios.post(API_BASE_URL + '/book/create', data, {
       timeout: requestTimeout,
       headers: {
         Authorization: `Bearer ${token}`,

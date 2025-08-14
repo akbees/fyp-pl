@@ -8,7 +8,7 @@ import {colors, textStyles} from '../style';
 
 export type MyBookingStackNavParamList = {
   ListMyBooking: undefined;
-  ViewMyBooking: undefined;
+  ViewMyBooking: {bookingId: number};
   UpdateMyBooking: undefined;
 };
 

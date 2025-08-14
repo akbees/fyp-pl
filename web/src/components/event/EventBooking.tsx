@@ -20,6 +20,7 @@ import EventService from '../../service/EventService';
 import * as YupFormValidator from 'yup';
 import {LoaderContext} from '../../service/LoaderProvider';
 import StripeCheckout from './StripeCheckout';
+import BookingService from '../../service/BookingService';
 
 type TicketType = {
   id: number;
@@ -81,7 +82,7 @@ const BookingForm = ({ticketList}: BookingFormPropsType) => {
   const [ticket, setTicket] = useState<TicketType>(TicketTypeDefault);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
 
-  const resetFormError = () => {
+  const getFormDefaultError = (): FormErrorType => {
     let attendeesError = [];
 
     for (let index = 0; index < formData.attendees.length; index++) {
@@ -91,19 +92,19 @@ const BookingForm = ({ticketList}: BookingFormPropsType) => {
       });
     }
 
-    setFormError({
+    return {
       ticketId: {error: false, message: ''},
       quantity: {error: false, message: ''},
       totalCost: {error: false, message: ''},
       attendees: [...attendeesError],
       form: {error: false, message: ''},
-    });
+    };
   };
 
   const formSchema = YupFormValidator.object().shape({
     ticketId: YupFormValidator.number().min(1, 'Ticket is required'),
     quantity: YupFormValidator.number().min(1, 'Quantity is required'),
-    totalCost: YupFormValidator.number().required('Ticket is required'),
+    totalCost: YupFormValidator.number(),
     attendees: YupFormValidator.array()
       .of(
         YupFormValidator.object().shape({
@@ -116,17 +117,19 @@ const BookingForm = ({ticketList}: BookingFormPropsType) => {
 
   const validateForm = async (): Promise<FormDataType | undefined> => {
     try {
-      resetFormError();
       const result = await formSchema.validate(formData, {
         abortEarly: false,
       });
 
       if (result !== undefined) {
+        const formDefaultError = getFormDefaultError();
+        setFormError({...formDefaultError});
         return result as FormDataType;
       }
     } catch (e: any) {
       const errors = e.inner;
-      let newErrors = {...formError};
+      const formDefaultError = getFormDefaultError();
+      let newErrors = {...formDefaultError};
 
       errors.forEach((error: any) => {
         if (!error.path.includes('attendees')) {
@@ -162,11 +165,8 @@ const BookingForm = ({ticketList}: BookingFormPropsType) => {
   const changeTicketHandler = (value: number) => {
     const ticketIndex = ticketList.findIndex(ticket => ticket.id == value);
 
-    setTicket({
-      ...ticketList[ticketIndex],
-      quantity: ticketList[ticketIndex].quantity - formData.quantity,
-    });
-    setFormData(prev => ({...prev, ticketId: value}));
+    setTicket({...ticketList[ticketIndex]});
+    setFormData(prev => ({...prev, ticketId: value, quantity: 0, attendees: []}));
   };
 
   const setQuantity = (value: number) => {
@@ -217,7 +217,7 @@ const BookingForm = ({ticketList}: BookingFormPropsType) => {
 
     try {
       switchLoader(true);
-      const response = await EventService.bookEvent(validData);
+      const response = await BookingService.bookEvent(validData);
 
       if (response.status === 200) {
         switchLoader(false);
