@@ -118,15 +118,13 @@ const ViewEventScreen = ({route, navigation}: any) => {
     <ScrollView contentContainerStyle={{flexGrow: 1}}>
       <View style={layoutStyles.container}>
         <View style={layoutStyles.row}>
-          {error !== '' ? <Text style={styles.errorMessage}>{error}</Text> : null}
+          <Text style={[textStyles.title, colorStyles.secondary, {marginLeft: 24}]}>
+            {event && event?.title}
+          </Text>
         </View>
 
         <View style={layoutStyles.row}>
-          <Text style={[textStyles.title, colorStyles.secondary, {marginLeft: 24}]}>
-            {event && event?.title.length > 50
-              ? event.title.slice(0, 50) + '...'
-              : event?.title}
-          </Text>
+          {error !== '' ? <Text style={styles.errorMessage}>{error}</Text> : null}
         </View>
 
         <View style={layoutStyles.row}>

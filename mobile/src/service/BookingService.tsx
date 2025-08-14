@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
-import { API_BASE_URL } from '../env';
+import {API_BASE_URL} from '../env';
 
 // timeout in if no response in 30 seconds (in milliseconds: 30000)
 const requestTimeout = 60000;

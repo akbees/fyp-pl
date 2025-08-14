@@ -276,7 +276,7 @@ const BookingEventScreen = () => {
           isVisible: true,
           mode: AlertMode.SUCCESS,
           title: 'Success Alert',
-          message: 'Payment complete',
+          message: 'Payment completed Successfully',
         });
       }
     }
@@ -600,7 +600,7 @@ const styles = StyleSheet.create({
   attendeeRow: {
     marginBottom: 20,
     borderRadius: 8,
-    backgroundColor: 'rgba(40, 40, 40, 1)',
+    backgroundColor: 'rgba(194, 175, 233, 0.1)',
   },
 });
 
