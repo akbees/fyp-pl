@@ -30,7 +30,7 @@ const Login = () => {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState<UserLoginCredential>({
-    username: 'admin@mailto.com',
+    username: 'organizer@mailto.com',
     password: 'secretKey',
   });
   const [formError, setFormError] = useState<LoginFormErrorType>({

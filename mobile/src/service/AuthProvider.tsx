@@ -41,6 +41,10 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
     useNavigation<BottomTabNavigationProp<BottomTabNavParamList>>();
 
   useEffect(() => {
+    setLoginState();
+  }, []);
+
+  useEffect(() => {
     if (!isLoggedIn) {
       bottomTabNavigation.reset({
         index: 0,
@@ -48,6 +52,17 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
       });
     }
   }, [bottomTabNavigation, isLoggedIn]);
+
+  const setLoginState = async () => {
+    const token = await getToken();
+
+    // set login status if has token
+    if (token !== null) {
+      const decode: any = jwtDecode(token);
+      setIsLoggedIn(true);
+      setUserData({email: decode.username, role: decode.roles[0]});
+    }
+  };
 
   // storing jwt token in asyncStorage
   const storeToken = async (token: string): Promise<boolean> => {

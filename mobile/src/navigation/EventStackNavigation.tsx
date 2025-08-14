@@ -1,17 +1,20 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import ListEventScreen from '../screen/Event/ListEventScreen';
 import ViewEventScreen from '../screen/Event/ViewEventScreen';
 import BookingEventScreen from '../screen/Event/BookingEventScreen';
 import {colors, textStyles} from '../style';
+import {AuthContext} from '../service/AuthProvider';
+import AccessDeniedScreen from '../screen/Authentication/AccessDeniedScreen';
 
 export type EventStackNavParamList = {
   Events: undefined;
   ViewEvent: undefined;
-  BookingEvent: undefined;
+  BookingEvent: {eventId: number};
 };
 
 function EventStackNavigation() {
+  const {hasAccess} = useContext(AuthContext);
   const Stack = createNativeStackNavigator<EventStackNavParamList>();
 
   return (
@@ -27,7 +30,11 @@ function EventStackNavigation() {
       }}>
       <Stack.Screen name="Events" component={ListEventScreen} />
       <Stack.Screen name="ViewEvent" component={ViewEventScreen} />
-      <Stack.Screen name="BookingEvent" component={BookingEventScreen} />
+      {hasAccess(['ROLE_MEMBER']) ? (
+        <Stack.Screen name="BookingEvent" component={BookingEventScreen} />
+      ) : (
+        <Stack.Screen name="BookingEvent" component={AccessDeniedScreen} />
+      )}
     </Stack.Navigator>
   );
 }

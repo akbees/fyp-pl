@@ -483,7 +483,7 @@ class UserService
             if ($isReset)
             {
                 // clear user otp from db
-                $this->otpService->dropOTP($email);
+                $this->otpService->dropOTPByEmail($email);
 
                 return [
                     'error' => false,

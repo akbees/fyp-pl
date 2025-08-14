@@ -78,7 +78,7 @@ class OTPService
             {
                 return [
                     'error' => true,
-                    'message' => 'No OTP found for this account!'
+                    'message' => 'Invalid OTP!'
                 ];
             }
 
@@ -112,14 +112,18 @@ class OTPService
             // check if user has past expiry time
             if ($now > $expiryTime)
             {
+                // if otp expired drop it
+                $this->dropOTP($otpData['id']);
+
                 return [
                     'error' => true,
-                    'message' => 'OTP has expired!',
+                    'expired' => true,
                 ];
             }
 
             return [
                 'error' => false,
+                'expired' => false,
                 'message' => 'OTP is valid!',
             ];
         }
@@ -140,29 +144,62 @@ class OTPService
 
             return [
                 'error' => true,
+                'expired' => false,
                 'message' => 'Internal server error!'
             ];
         }
     }
 
     /**
-     * drop otp for user by email
-     * @param string $email hold the email of the user
-     * @return bool;
+     * drop otp by id
+     * @param int $id hold the otp id
+     * @return bool
      * return true on success
      * return false on failure
      */
-    public function dropOTP(string $email): bool
+    public function dropOTP(int $id): bool
     {
         try
         {
-            return $this->OTPModel->dropOTP($email);
+            return $this->OTPModel->dropOTP($id);
         }
         catch (Exception $error)
         {
             $this->logger->log(
                 500,
-                'failed to drop otp: ' . $error->getMessage(),
+                'failed to drop otp by otp id: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return false;
+        }
+    }
+
+    /**
+     * drop otp for user by email
+     * @param string $email hold the email of the user
+     * @return bool
+     * return true on success
+     * return false on failure
+     */
+    public function dropOTPByEmail(string $email): bool
+    {
+        try
+        {
+            return $this->OTPModel->dropOTPByEmail($email);
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to drop otp by email: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),

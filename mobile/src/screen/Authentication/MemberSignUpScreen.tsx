@@ -17,7 +17,7 @@ import * as YupFormValidator from 'yup';
 import {LoaderContext} from '../../service/LoaderProvider';
 import {colors, colorStyles, formStyles, layoutStyles, textStyles} from '../../style';
 import UserService from '../../service/UserService';
-import CustomAlert, {CustomAlertProps} from '../../component/CustomAlert';
+import CustomAlert, {AlertMode, CustomAlertProps} from '../../component/CustomAlert';
 
 type FormInputType = {
   firstname: string;
@@ -56,7 +56,7 @@ const MemberSignUpScreen = () => {
   });
   const [alertProps, setAlertProps] = useState<CustomAlertProps>({
     isVisible: false,
-    mode: 'success',
+    mode: AlertMode.INFO,
     title: '',
     message: '',
   });
@@ -130,7 +130,7 @@ const MemberSignUpScreen = () => {
         switchLoader(false);
         setAlertProps({
           isVisible: true,
-          mode: 'success',
+          mode: AlertMode.SUCCESS,
           title: 'Success Alert',
           message: response.data.message,
         });
@@ -148,7 +148,7 @@ const MemberSignUpScreen = () => {
   };
 
   const closeAlert = () => {
-    setAlertProps({isVisible: false, mode: 'success', title: '', message: ''});
+    setAlertProps({isVisible: false, mode: AlertMode.INFO, title: '', message: ''});
     navigation.replace('Login');
   };
 

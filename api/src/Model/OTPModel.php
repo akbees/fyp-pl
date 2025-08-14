@@ -136,13 +136,51 @@ class OTPModel
     }
 
     /**
-     * drop record for user by user email
+     * drop otp by id
+     * @param string $id the otp id
+     * @return bool
+     * on success return true
+     * on failure return false
+     */
+    public function dropOTP(int $id): bool
+    {
+        try
+        {
+            $sql = 'DELETE FROM tbl_otp
+                    WHERE id = :otpId';
+            $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue('otpId', $id);
+            $affectedRowsCount = $stmt->executeStatement();
+
+            return ($affectedRowsCount > 0) ? true : false;
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to drop otp by otp id: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return false;
+        }
+    }
+
+    /**
+     * drop drop otp by user email
      * @param string $email the email of the user
      * @return bool
      * on success return true
      * on failure return false
      */
-    public function dropOTP(string $email): bool
+    public function dropOTPByEmail(string $email): bool
     {
         try
         {

@@ -180,6 +180,7 @@ const NewPasswordForm = () => {
                   endAdornment: (
                     <InputAdornment position="end">
                       <IconButton
+                        color="primary"
                         aria-label={
                           showCPassword ? 'hide the password' : 'display the password'
                         }
@@ -212,6 +213,7 @@ const NewPasswordForm = () => {
                   endAdornment: (
                     <InputAdornment position="end">
                       <IconButton
+                        color="primary"
                         aria-label={
                           showCPassword ? 'hide the password' : 'display the password'
                         }

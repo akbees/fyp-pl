@@ -2,9 +2,16 @@ import React from 'react';
 import {Modal, View, Text, StyleSheet, Pressable} from 'react-native';
 import {colorStyles} from '../style';
 
+export enum AlertMode {
+  SUCCESS = 'success',
+  ERROR = 'error',
+  WARNING = 'warning',
+  INFO = 'info',
+}
+
 export type CustomAlertProps = {
   isVisible: boolean;
-  mode: 'success' | 'error' | 'warning' | 'info';
+  mode: AlertMode;
   title: string;
   message: string;
   closeAlert?: () => void;

@@ -1,7 +1,6 @@
 import React from 'react';
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import CustomDrawerLayout from './CustomDrawerLayout';
-import HomeScreen from '../screen/HomeScreen';
 import ContactUsScreen from '../screen/ContactUsScreen';
 import AboutUsScreen from '../screen/AboutUsScreen';
 import EventStackNavigation from './EventStackNavigation';

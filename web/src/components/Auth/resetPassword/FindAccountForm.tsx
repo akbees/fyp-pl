@@ -14,7 +14,7 @@ const FindAccountForm = () => {
   const {findAccount, setStep, setEmail} = useContext(ResetPasswordContext);
   const {switchLoader} = useContext(LoaderContext);
   const navigate = useNavigate();
-  const [inputValue, setInputValue] = useState('member@mailto.com');
+  const [inputValue, setInputValue] = useState('organizer@mailto.com');
   const [emailError, setEmailError] = useState('');
   const [formError, setFormError] = useState<FormErrorType>({
     email: {error: false, message: ''},
