@@ -1,5 +1,5 @@
 import React, {useContext, useState} from 'react';
-import {View, Text, Button} from 'react-native';
+import {View, Text, Button, Image, StyleSheet} from 'react-native';
 import CustomAlert, {AlertMode} from '../component/CustomAlert';
 import {LoaderContext} from '../service/LoaderProvider';
 import {colorStyles, layoutStyles, textStyles} from '../style';
@@ -29,34 +29,22 @@ const HomeScreen = () => {
 
   return (
     <View style={layoutStyles.container}>
-      <Text style={[textStyles.text1]}>HomeScreen</Text>
-      <Text style={textStyles.text1}>Find an Event</Text>
-      <Text style={textStyles.text1}>Upcoming Events</Text>
-      <Text style={textStyles.text1}>Browse By Category</Text>
-      <Text style={textStyles.text1}>Why Choose Program Locale</Text>
-      <Text style={textStyles.text1}>Our Partners</Text>
-      <Button title="Show loader" onPress={() => showLoader(true)} />
-      <Button title="Show alert" onPress={() => showAlert()} />
-
-      <View style={[layoutStyles.boxHCenter]}>
-        <Text style={[textStyles.text1, colorStyles.primary]}>primary</Text>
-        <Text style={[textStyles.text1, colorStyles.secondary]}>secondary</Text>
-        <Text style={[textStyles.text1, colorStyles.alternate]}>alternate</Text>
-        <Text style={[textStyles.text1, colorStyles.info]}>info</Text>
-        <Text style={[textStyles.text1, colorStyles.success]}>success</Text>
-        <Text style={[textStyles.text1, colorStyles.warning]}>warning</Text>
-        <Text style={[textStyles.text1, colorStyles.error]}>error</Text>
+      <View style={[layoutStyles.column, layoutStyles.boxHCenter]}>
+        <Image style={styles.appLogo} source={require('../images/logo.png')} />
+        <Text style={[textStyles.title, colorStyles.primary]}>Welcome to</Text>
+        <Text style={[textStyles.title, colorStyles.primary]}>Program Locale</Text>
+        <Text style={[textStyles.title, colorStyles.primary]}>Event Booking App</Text>
       </View>
-
-      <CustomAlert
-        isVisible={isAlertVisible}
-        mode={AlertMode.SUCCESS}
-        title={title}
-        message={message}
-        closeAlert={() => updateAlertVisibility(false)}
-      />
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  appLogo: {
+    marginTop: 40,
+    width: 150,
+    height: 150,
+  },
+});
 
 export default HomeScreen;
