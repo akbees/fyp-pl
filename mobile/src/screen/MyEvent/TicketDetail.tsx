@@ -4,6 +4,7 @@ import {colors, colorStyles, layoutStyles, textStyles} from '../../style';
 import {RouteProp, useRoute} from '@react-navigation/native';
 import {MyEventStackNavParamList} from '../../navigation/MyEventStackNavigation';
 import MatIcon from 'react-native-vector-icons/MaterialIcons';
+import FA from 'react-native-vector-icons/FontAwesome6';
 
 type TicketDetailsRouteProp = RouteProp<MyEventStackNavParamList, 'TicketDetails'>;
 
@@ -59,7 +60,10 @@ const TicketDetail = ({}: any) => {
         <View style={styles.content}>
           <View style={layoutStyles.row}>
             <Text style={styles.contentDataLabel}>{'Ticket Holder:'}</Text>
-            <Text style={styles.contentTextValue}>{ticket.ticketHolder}</Text>
+            <Text style={styles.contentTextValue}>
+              <FA name="user" style={styles.icon} />
+              {' ' + ticket.ticketHolder}
+            </Text>
           </View>
 
           {ticket.attendees.length > 0 ? (
@@ -69,7 +73,8 @@ const TicketDetail = ({}: any) => {
               <View style={[layoutStyles.column]}>
                 {ticket.attendees.map((attendee, index) => (
                   <Text key={index} style={styles.contentTextValue}>
-                    {attendee.firstname + ' ' + attendee.lastname}
+                    <FA name="user" style={styles.icon} />
+                    {' ' + attendee.firstname + ' ' + attendee.lastname}
                   </Text>
                 ))}
               </View>
@@ -108,6 +113,10 @@ const styles = StyleSheet.create({
     textAlign: 'left',
     color: colors.primary.light,
     textTransform: 'capitalize',
+  },
+  icon: {
+    fontSize: 20,
+    color: colors.secondary.main,
   },
 });
 

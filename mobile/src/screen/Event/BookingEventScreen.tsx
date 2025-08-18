@@ -17,11 +17,10 @@ import {LoaderContext} from '../../service/LoaderProvider';
 import BookingService from '../../service/BookingService';
 import EventService from '../../service/EventService';
 import CustomAlert, {AlertMode, CustomAlertProps} from '../../component/CustomAlert';
-import {MyBookingStackNavParamList} from '../../navigation/MyBookingStackNavigation';
-import {NativeStackNavigationProp} from '@react-navigation/native-stack';
-import {useStripe} from '@stripe/stripe-react-native';
+import {StripeProvider, useStripe} from '@stripe/stripe-react-native';
 import {BottomTabNavigationProp} from '@react-navigation/bottom-tabs';
 import {BottomTabNavParamList} from '../../navigation/BottomTabNavigation';
+import {STRIPE_PUBLISHABLE_KEY} from '../../env';
 
 type BookingEventRouteProp = RouteProp<EventStackNavParamList, 'BookingEvent'>;
 
@@ -96,7 +95,6 @@ const BookingEventScreen = () => {
   const [formData, setFormData] = useState<FormDataType>(FormDataDefault);
   const [formError, setFormError] = useState<FormErrorType>(FormErrorDefault);
   const [reqError, setReqError] = useState<String>('');
-  const [clientSecret, setClientSecret] = useState<string>('');
   const [alertProps, setAlertProps] = useState<CustomAlertProps>(AlertDefaultProps);
   const {initPaymentSheet, presentPaymentSheet} = useStripe();
 
@@ -105,12 +103,6 @@ const BookingEventScreen = () => {
       getEventTicketList(eventId);
     }
   }, []);
-
-  useEffect(() => {
-    if (clientSecret !== '') {
-      initializePaymentSheet();
-    }
-  }, [clientSecret]);
 
   const getEventTicketList = async (eventId: number) => {
     try {
@@ -254,31 +246,44 @@ const BookingEventScreen = () => {
     setFormData(prev => ({...prev, attendees: attendeeList}));
   };
 
-  const initializePaymentSheet = async () => {
-    const {error} = await initPaymentSheet({
+  const initializePaymentSheet = async (clientSecret: string) => {
+    // renaming error to initError to avoid variable conflict
+    // with presentPaymentSheet returned error
+    const {error: initError} = await initPaymentSheet({
       merchantDisplayName: 'FYP-PL',
       paymentIntentClientSecret: clientSecret,
     });
+
+    if (initError) {
+      setAlertProps({
+        isVisible: true,
+        mode: AlertMode.ERROR,
+        title: 'Payment Init Error Alert',
+        message: initError.message,
+      });
+      return;
+    }
+
+    const {error} = await presentPaymentSheet();
 
     if (error) {
       setAlertProps({
         isVisible: true,
         mode: AlertMode.ERROR,
-        title: 'Error Alert',
+        title: 'PaymentSheet Error Alert',
         message: error.message,
       });
+      return;
     }
 
     if (!error) {
-      const {error: presentError} = await presentPaymentSheet();
-      if (!presentError) {
-        setAlertProps({
-          isVisible: true,
-          mode: AlertMode.SUCCESS,
-          title: 'Success Alert',
-          message: 'Payment completed Successfully',
-        });
-      }
+      setAlertProps({
+        isVisible: true,
+        mode: AlertMode.SUCCESS,
+        title: 'Payment Success Alert',
+        message: 'Payment completed Successfully',
+      });
+      return;
     }
   };
 
@@ -294,11 +299,11 @@ const BookingEventScreen = () => {
 
       if (response.status === 200) {
         switchLoader(false);
-        setClientSecret(response.data.paymentIntent.client_secret);
-        initializePaymentSheet();
+        initializePaymentSheet(response.data.paymentIntent.client_secret);
       }
     } catch (error: any) {
       switchLoader(false);
+
       if (error.response.data.status == 500) {
         setFormError(prev => ({
           ...prev,
@@ -306,11 +311,11 @@ const BookingEventScreen = () => {
         }));
         return;
       }
+
       setFormError(prev => ({
         ...prev,
         form: {error: true, message: 'internal error occurred'},
       }));
-      switchLoader(false);
     }
   };
 
@@ -333,200 +338,210 @@ const BookingEventScreen = () => {
   };
 
   return (
-    <ScrollView contentContainerStyle={{flexGrow: 1}}>
-      <View style={layoutStyles.container}>
-        <Text style={[textStyles.title, colorStyles.secondary, {marginLeft: 24}]}>
-          Booking Event
-        </Text>
+    <StripeProvider publishableKey={STRIPE_PUBLISHABLE_KEY}>
+      <ScrollView contentContainerStyle={{flexGrow: 1}}>
+        <View style={layoutStyles.container}>
+          <Text style={[textStyles.title, colorStyles.secondary, {marginLeft: 24}]}>
+            Booking Event
+          </Text>
 
-        {reqError !== '' ? (
-          <View style={[layoutStyles.row, layoutStyles.boxHCenter]}>
-            <Text style={[textStyles.text1, formStyles.errorMessage]}>{reqError}</Text>
-          </View>
-        ) : null}
-
-        {formError.form.error ? (
-          <View style={[layoutStyles.column, layoutStyles.boxHCenter]}>
-            <Text style={[textStyles.text1, formStyles.formMessage, colorStyles.errorBg]}>
-              {formError.form.message}
-            </Text>
-          </View>
-        ) : null}
-
-        {ticketList !== null ? (
-          <View style={(layoutStyles.column, styles.bookForm)}>
-            <View style={formStyles.row}>
-              <Text style={[textStyles.text1, colorStyles.primary]}>Ticket Type</Text>
-
-              <Dropdown
-                // https://github.com/hoaphantn7604/react-native-element-dropdown?tab=readme-ov-file
-                data={ticketList}
-                labelField="ticketType" // data props to be display on list
-                valueField="id" // data props to be use as option value
-                placeholder="Select Ticket Type"
-                value={formData.ticketId}
-                onChange={item => changeTicketHandler(item.id)}
-                style={styles.dropdown}
-                maxHeight={300}
-                backgroundColor="rgba(0,0,0,0)"
-                iconStyle={styles.iconStyle}
-                placeholderStyle={styles.placeholderStyle}
-                selectedTextStyle={styles.selectedTextStyle}
-                containerStyle={styles.dropList}
-                itemContainerStyle={styles.dropListItem}
-                itemTextStyle={styles.dropItemText}
-                activeColor="rgba(70, 70, 70, 1)"
-              />
-              {formError.ticketId.error ? (
-                <Text style={formStyles.errorMessage}>{formError.ticketId.message}</Text>
-              ) : null}
+          {reqError !== '' ? (
+            <View style={[layoutStyles.row, layoutStyles.boxHCenter]}>
+              <Text style={[textStyles.text1, formStyles.errorMessage]}>{reqError}</Text>
             </View>
+          ) : null}
 
-            <View style={formStyles.row}>
-              <Text style={[textStyles.text1, colorStyles.primary]}>
-                {`Capacity : ${ticket.quantity - formData.quantity} available seats`}
+          {formError.form.error ? (
+            <View style={[layoutStyles.column, layoutStyles.boxHCenter]}>
+              <Text
+                style={[textStyles.text1, formStyles.formMessage, colorStyles.errorBg]}>
+                {formError.form.message}
               </Text>
             </View>
+          ) : null}
 
-            <View style={formStyles.row}>
-              <Text style={[textStyles.text1, colorStyles.primary]}>Quantity</Text>
+          {ticketList !== null ? (
+            <View style={(layoutStyles.column, styles.bookForm)}>
+              <View style={formStyles.row}>
+                <Text style={[textStyles.text1, colorStyles.primary]}>Ticket Type</Text>
 
-              <View style={[layoutStyles.row, layoutStyles.boxVLeft]}>
-                <Pressable
-                  disabled={formData.quantity === 0}
-                  onPress={() => setQuantity(formData.quantity - 1)}>
-                  <Text
-                    style={[
-                      styles.tabBtn,
-                      styles.firstTabBtn,
-                      formData.quantity === 0
-                        ? colorStyles.alternateBg
-                        : colorStyles.infoBg,
-                    ]}>
-                    {'-'}
+                <Dropdown
+                  // https://github.com/hoaphantn7604/react-native-element-dropdown?tab=readme-ov-file
+                  data={ticketList}
+                  labelField="ticketType" // data props to be display on list
+                  valueField="id" // data props to be use as option value
+                  placeholder="Select Ticket Type"
+                  value={formData.ticketId}
+                  onChange={item => changeTicketHandler(item.id)}
+                  style={styles.dropdown}
+                  maxHeight={300}
+                  backgroundColor="rgba(0,0,0,0)"
+                  iconStyle={styles.iconStyle}
+                  placeholderStyle={styles.placeholderStyle}
+                  selectedTextStyle={styles.selectedTextStyle}
+                  containerStyle={styles.dropList}
+                  itemContainerStyle={styles.dropListItem}
+                  itemTextStyle={styles.dropItemText}
+                  activeColor="rgba(70, 70, 70, 1)"
+                />
+                {formError.ticketId.error ? (
+                  <Text style={formStyles.errorMessage}>
+                    {formError.ticketId.message}
                   </Text>
-                </Pressable>
-
-                <Pressable>
-                  <Text
-                    style={[styles.tabBtn, textStyles.text1, colorStyles.alternateBg]}>
-                    {formData.quantity}
-                  </Text>
-                </Pressable>
-
-                <Pressable
-                  disabled={formData.quantity === ticket.quantity}
-                  onPress={() => setQuantity(formData.quantity + 1)}>
-                  <Text
-                    style={[
-                      styles.tabBtn,
-                      styles.lastTabBtn,
-                      formData.quantity === ticket.quantity
-                        ? colorStyles.alternateBg
-                        : colorStyles.infoBg,
-                    ]}>
-                    {'+'}
-                  </Text>
-                </Pressable>
+                ) : null}
               </View>
 
-              {formError.quantity.error ? (
-                <Text style={formStyles.errorMessage}>{formError.quantity.message}</Text>
-              ) : null}
-            </View>
-
-            {formData.attendees.length > 0 ? (
               <View style={formStyles.row}>
-                <Text style={[textStyles.text1, colorStyles.primary, {marginBottom: 10}]}>
-                  Other Attendees:
+                <Text style={[textStyles.text1, colorStyles.primary]}>
+                  {`Capacity : ${ticket.quantity - formData.quantity} available seats`}
+                </Text>
+              </View>
+
+              <View style={formStyles.row}>
+                <Text style={[textStyles.text1, colorStyles.primary]}>Quantity</Text>
+
+                <View style={[layoutStyles.row, layoutStyles.boxVLeft]}>
+                  <Pressable
+                    disabled={formData.quantity === 0}
+                    onPress={() => setQuantity(formData.quantity - 1)}>
+                    <Text
+                      style={[
+                        styles.tabBtn,
+                        styles.firstTabBtn,
+                        formData.quantity === 0
+                          ? colorStyles.alternateBg
+                          : colorStyles.infoBg,
+                      ]}>
+                      {'-'}
+                    </Text>
+                  </Pressable>
+
+                  <Pressable>
+                    <Text
+                      style={[styles.tabBtn, textStyles.text1, colorStyles.alternateBg]}>
+                      {formData.quantity}
+                    </Text>
+                  </Pressable>
+
+                  <Pressable
+                    disabled={formData.quantity === ticket.quantity}
+                    onPress={() => setQuantity(formData.quantity + 1)}>
+                    <Text
+                      style={[
+                        styles.tabBtn,
+                        styles.lastTabBtn,
+                        formData.quantity === ticket.quantity
+                          ? colorStyles.alternateBg
+                          : colorStyles.infoBg,
+                      ]}>
+                      {'+'}
+                    </Text>
+                  </Pressable>
+                </View>
+
+                {formError.quantity.error ? (
+                  <Text style={formStyles.errorMessage}>
+                    {formError.quantity.message}
+                  </Text>
+                ) : null}
+              </View>
+
+              {formData.attendees.length > 0 ? (
+                <View style={formStyles.row}>
+                  <Text
+                    style={[textStyles.text1, colorStyles.primary, {marginBottom: 10}]}>
+                    Other Attendees:
+                  </Text>
+
+                  {formData.attendees?.map((attendee, index) => (
+                    <View key={index} style={[layoutStyles.column, styles.attendeeRow]}>
+                      <View style={styles.textInput}>
+                        <TextInput
+                          style={[
+                            formError.attendees[index].firstname.error
+                              ? formStyles.inputError
+                              : formStyles.input,
+                          ]}
+                          placeholder="Firstname"
+                          keyboardType="default"
+                          value={attendee.firstname}
+                          onChangeText={newText =>
+                            updateAttendeeData(newText, 'firstname', index)
+                          }
+                        />
+
+                        {formError.attendees[index].firstname.error ? (
+                          <Text style={formStyles.errorMessage}>
+                            {formError.attendees[index].firstname.message}
+                          </Text>
+                        ) : null}
+                      </View>
+
+                      <View style={styles.textInput}>
+                        <TextInput
+                          style={[
+                            styles.textInput,
+                            formError.attendees[index].lastname.error
+                              ? formStyles.inputError
+                              : formStyles.input,
+                          ]}
+                          placeholder="Lastname"
+                          keyboardType="default"
+                          value={attendee.lastname}
+                          onChangeText={newText =>
+                            updateAttendeeData(newText, 'lastname', index)
+                          }
+                        />
+
+                        {formError.attendees[index].lastname.error ? (
+                          <Text style={formStyles.errorMessage}>
+                            {formError.attendees[index].lastname.message}
+                          </Text>
+                        ) : null}
+                      </View>
+                    </View>
+                  ))}
+                </View>
+              ) : null}
+
+              <View style={formStyles.row}>
+                <Text style={[textStyles.text1, colorStyles.primary]}>
+                  {`Ticket Price : Rs ${ticket.price}`}
+                </Text>
+              </View>
+
+              <View style={formStyles.row}>
+                <Text style={[textStyles.text1, colorStyles.primary]}>
+                  {`Total Cost : Rs ${formData.totalCost}`}
                 </Text>
 
-                {formData.attendees?.map((attendee, index) => (
-                  <View key={index} style={[layoutStyles.column, styles.attendeeRow]}>
-                    <View style={styles.textInput}>
-                      <TextInput
-                        style={[
-                          formError.attendees[index].firstname.error
-                            ? formStyles.inputError
-                            : formStyles.input,
-                        ]}
-                        placeholder="Firstname"
-                        keyboardType="default"
-                        value={attendee.firstname}
-                        onChangeText={newText =>
-                          updateAttendeeData(newText, 'firstname', index)
-                        }
-                      />
-
-                      {formError.attendees[index].firstname.error ? (
-                        <Text style={formStyles.errorMessage}>
-                          {formError.attendees[index].firstname.message}
-                        </Text>
-                      ) : null}
-                    </View>
-
-                    <View style={styles.textInput}>
-                      <TextInput
-                        style={[
-                          styles.textInput,
-                          formError.attendees[index].lastname.error
-                            ? formStyles.inputError
-                            : formStyles.input,
-                        ]}
-                        placeholder="Lastname"
-                        keyboardType="default"
-                        value={attendee.lastname}
-                        onChangeText={newText =>
-                          updateAttendeeData(newText, 'lastname', index)
-                        }
-                      />
-
-                      {formError.attendees[index].lastname.error ? (
-                        <Text style={formStyles.errorMessage}>
-                          {formError.attendees[index].lastname.message}
-                        </Text>
-                      ) : null}
-                    </View>
-                  </View>
-                ))}
+                {formError.totalCost.error ? (
+                  <Text style={formStyles.formMessage}>
+                    {formError.totalCost.message}
+                  </Text>
+                ) : null}
               </View>
-            ) : null}
 
-            <View style={formStyles.row}>
-              <Text style={[textStyles.text1, colorStyles.primary]}>
-                {`Ticket Price : Rs ${ticket.price}`}
-              </Text>
+              <View style={formStyles.row}>
+                <Button
+                  title="Book Event"
+                  color={colors.primary.main}
+                  onPress={bookingHandler}
+                />
+              </View>
             </View>
+          ) : null}
+        </View>
 
-            <View style={formStyles.row}>
-              <Text style={[textStyles.text1, colorStyles.primary]}>
-                {`Total Cost : Rs ${formData.totalCost}`}
-              </Text>
-
-              {formError.totalCost.error ? (
-                <Text style={formStyles.formMessage}>{formError.totalCost.message}</Text>
-              ) : null}
-            </View>
-
-            <View style={formStyles.row}>
-              <Button
-                title="Book Event"
-                color={colors.primary.main}
-                onPress={bookingHandler}
-              />
-            </View>
-          </View>
-        ) : null}
-      </View>
-
-      <CustomAlert
-        isVisible={alertProps.isVisible}
-        mode={alertProps.mode}
-        title={alertProps.title}
-        message={alertProps.message}
-        closeAlert={() => closeAlert()}
-      />
-    </ScrollView>
+        <CustomAlert
+          isVisible={alertProps.isVisible}
+          mode={alertProps.mode}
+          title={alertProps.title}
+          message={alertProps.message}
+          closeAlert={() => closeAlert()}
+        />
+      </ScrollView>
+    </StripeProvider>
   );
 };
 
