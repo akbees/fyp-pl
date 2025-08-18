@@ -7,10 +7,14 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Service\EventService;
+use App\Service\BookingService;;
 
 final class MyEventController extends AbstractController
 {
-    public function __construct(private EventService $eventService)
+    public function __construct(
+        private EventService $eventService,
+        private BookingService $bookingService
+    )
     {
     }
 
@@ -133,6 +137,25 @@ final class MyEventController extends AbstractController
         return $this->json(
             ['message' => $result['message']],
             ($result['error']) ? 500 : 200
+        );
+    }
+
+    #[Route('/my-event/ticket/{bookingId}', methods: ['GET'], name: 'my_event_ticket')]
+    public function getTicketByBookingId(string $bookingId): JsonResponse
+    {
+        $result = $this->bookingService->getTicketByBookingId($bookingId);
+
+        if ($result['error'])
+        {
+            return $this->json(
+                ['message' => $result['message']],
+                500
+            );
+        }
+
+        return $this->json(
+            $result['data'],
+            200
         );
     }
 }

@@ -52,6 +52,8 @@ function BottomTabNavigation() {
         tabBarInactiveTintColor: colors.secondary.light,
         tabBarStyle: {backgroundColor: colors.headerBg},
         animation: 'none',
+        // goto initial route of nested navigation on blur
+        popToTopOnBlur: true,
       }}>
       {!isLoggedIn || hasAccess(['ROLE_MEMBER']) ? (
         <Tab.Screen
@@ -59,10 +61,14 @@ function BottomTabNavigation() {
           component={MyBookingStackNavigation}
           options={{
             title: 'My Booking',
-            // goto initial route of nested navigation on blur
-            popToTopOnBlur: true,
             tabBarIcon: ({focused, color, size}) => bookmarkIcon({focused, color, size}),
           }}
+          listeners={({navigation}) => ({
+            tabPress: e => {
+              e.preventDefault();
+              navigation.reset({routes: [{name: 'MyBooking'}]});
+            },
+          })}
         />
       ) : null}
 
@@ -72,10 +78,14 @@ function BottomTabNavigation() {
           component={MyEventStackNavigation}
           options={{
             title: 'My Events',
-            // goto initial route of nested navigation on blur
-            popToTopOnBlur: true,
             tabBarIcon: ({focused, color, size}) => listIcon({focused, color, size}),
           }}
+          listeners={({navigation}) => ({
+            tabPress: e => {
+              e.preventDefault();
+              navigation.reset({routes: [{name: 'MyEventScreens'}]});
+            },
+          })}
         />
       ) : null}
 
@@ -99,6 +109,12 @@ function BottomTabNavigation() {
         options={{
           tabBarIcon: ({focused, color, size}) => userIcon({focused, color, size}),
         }}
+        listeners={({navigation}) => ({
+          tabPress: e => {
+            e.preventDefault();
+            navigation.reset({routes: [{name: 'Account'}]});
+          },
+        })}
       />
     </Tab.Navigator>
   );

@@ -4,7 +4,6 @@ import {
   View,
   Text,
   StyleSheet,
-  Button,
   TouchableOpacity,
   Image,
   ScrollView,
@@ -15,6 +14,7 @@ import {colors, colorStyles, formStyles, layoutStyles, textStyles} from '../../s
 import {LoaderContext} from '../../service/LoaderProvider';
 import BookingService from '../../service/BookingService';
 import MapView, {Marker, PROVIDER_GOOGLE} from 'react-native-maps';
+import FA from 'react-native-vector-icons/FontAwesome6';
 
 const LocationDefault = {lat: -20.26444, lng: 57.568343};
 
@@ -84,13 +84,13 @@ const ViewMyBookingScreen = () => {
           <Text style={[textStyles.title, colorStyles.secondary, {marginLeft: 24}]}>
             My Booking Details
           </Text>
-
-          {error !== null ? (
-            <View style={[layoutStyles.row, layoutStyles.boxHCenter]}>
-              <Text style={formStyles.errorMessage}>{error}</Text>
-            </View>
-          ) : null}
         </View>
+
+        {error !== null ? (
+          <View style={[layoutStyles.column, layoutStyles.boxHCenter]}>
+            <Text style={formStyles.errorMessage}>{error}</Text>
+          </View>
+        ) : null}
 
         {myBooking !== null ? (
           <View style={layoutStyles.column}>
@@ -172,19 +172,34 @@ const ViewMyBookingScreen = () => {
                 <Text style={[textStyles.title, colorStyles.alternate, {marginTop: 25}]}>
                   Other Attendees:
                 </Text>
+                {myBooking.attendees.length === 0 ? (
+                  <Text style={[textStyles.text1, colorStyles.info]}>
+                    This booking has no other attendee
+                  </Text>
+                ) : null}
 
-                <FlatList
-                  data={myBooking.attendees}
-                  renderItem={({item, index}) => (
-                    <View style={[layoutStyles.row, {marginHorizontal: 20}]}>
-                      <Text style={[textStyles.text2, colorStyles.primary]}>
-                        {`${item.firstname} ${item.lastname}`}
-                      </Text>
-                    </View>
-                  )}
-                  keyExtractor={item => item.id.toString()}
-                  scrollEnabled={false} // disable FlatList's scroll
-                />
+                {myBooking.attendees.length > 0 ? (
+                  <FlatList
+                    data={myBooking.attendees}
+                    renderItem={({item, index}) => (
+                      <View
+                        key={index}
+                        style={[layoutStyles.row, {marginHorizontal: 20}]}>
+                        <Text
+                          style={[
+                            textStyles.text2,
+                            colorStyles.primary,
+                            {textTransform: 'capitalize'},
+                          ]}>
+                          <FA name="user" style={styles.icon} />
+                          {` ${item.firstname} ${item.lastname}`}
+                        </Text>
+                      </View>
+                    )}
+                    keyExtractor={item => item.id.toString()}
+                    scrollEnabled={false} // disable FlatList's scroll
+                  />
+                ) : null}
               </View>
             ) : null}
 
@@ -281,6 +296,10 @@ const styles = StyleSheet.create({
   mapView: {
     height: 450,
     marginHorizontal: 20,
+  },
+  icon: {
+    fontSize: 20,
+    color: colors.secondary.main,
   },
 });
 

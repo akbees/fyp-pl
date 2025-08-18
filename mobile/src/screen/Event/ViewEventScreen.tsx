@@ -14,6 +14,7 @@ import EventService from '../../service/EventService';
 import {colors, colorStyles, layoutStyles, textStyles} from '../../style';
 import {WebView} from 'react-native-webview';
 import MapView, {Marker, PROVIDER_GOOGLE} from 'react-native-maps';
+import {AuthContext} from '../../service/AuthProvider';
 
 const LocationDefault = {lat: -20.26444, lng: 57.568343};
 
@@ -35,6 +36,7 @@ type EventType = {
 const ViewEventScreen = ({route, navigation}: any) => {
   const {eventId} = route.params;
   const {switchLoader} = useContext(LoaderContext);
+  const {userData} = useContext(AuthContext);
   const [event, setEvent] = useState<EventType | null>(null);
   const [error, setError] = useState<string>('');
   const [tapDisplay, setTabDisplay] = useState<string>('details');
@@ -203,11 +205,15 @@ const ViewEventScreen = ({route, navigation}: any) => {
             <View style={[layoutStyles.row, layoutStyles.itemSpaceBetween]}>
               <Text style={[textStyles.title, colorStyles.alternate]}>Tickets:</Text>
 
-              <Button
-                title="Book Event"
-                color={colors.primary.main}
-                onPress={() => navigation.navigate('BookingEvent', {eventId: event?.id})}
-              />
+              {userData.role === 'ROLE_MEMBER' || userData.role === '' ? (
+                <Button
+                  title="Book Event"
+                  color={colors.primary.main}
+                  onPress={() =>
+                    navigation.navigate('BookingEvent', {eventId: event?.id})
+                  }
+                />
+              ) : null}
             </View>
 
             {event && event.tickets.length > 0 ? (

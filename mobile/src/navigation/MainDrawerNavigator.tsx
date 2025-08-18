@@ -5,6 +5,7 @@ import ContactUsScreen from '../screen/ContactUsScreen';
 import AboutUsScreen from '../screen/AboutUsScreen';
 import EventStackNavigation from './EventStackNavigation';
 import {colors, textStyles} from '../style';
+import HomeScreen from '../screen/HomeScreen';
 
 export type MainDrawerNavParamList = {
   Home: undefined;
@@ -17,7 +18,7 @@ function MainDrawerNavigator() {
   const Drawer = createDrawerNavigator<MainDrawerNavParamList>();
   return (
     <Drawer.Navigator
-      initialRouteName="EventScreens"
+      initialRouteName="Home"
       defaultStatus="closed"
       backBehavior="none"
       drawerContent={(props: any) => CustomDrawerLayout({...props})}
@@ -34,6 +35,13 @@ function MainDrawerNavigator() {
           fontSize: 20,
         },
       }}>
+      <Drawer.Screen
+        name="Home"
+        component={HomeScreen}
+        options={{
+          title: 'Home',
+        }}
+      />
       <Drawer.Screen
         name="EventScreens"
         component={EventStackNavigation}
