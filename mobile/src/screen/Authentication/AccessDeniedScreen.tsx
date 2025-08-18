@@ -24,7 +24,7 @@ const AccessDeniedScreen = () => {
         </Text>
       </View>
 
-      {isLoggedIn ? (
+      {!isLoggedIn ? (
         <>
           <Text style={[textStyles.text1, colorStyles.alternate, textStyles.textCenter]}>
             Login required to have access

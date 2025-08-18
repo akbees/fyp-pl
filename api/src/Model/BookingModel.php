@@ -280,7 +280,7 @@ class BookingModel
 
     /**
      * get booking data by id
-     * @param int $id hold id of the booking
+     * @param int $bookingId hold id of the booking
      * @return array
      */
     public function getBookingById(int $bookingId): array
@@ -312,6 +312,55 @@ class BookingModel
             $this->logger->log(
                 500,
                 'failed to fetch booking by id: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [];
+        }
+    }
+
+    /**
+     * get booked ticket data by booking id
+     * @param int $bookingId hold id of the booking
+     * @return array
+     */
+    public function getTicketByBookingId(int $bookingId): array
+    {
+        try
+        {
+            $sql = "SELECT t1.id AS bookingId, t1.ticket_id AS ticketId, t1.quantity, 
+                        t1.total_cost AS totalCost, t1.status, 
+                        CONCAT(t2.firstname, ' ',  t2.lastname) AS ticketHolder,
+                        t3.event_id AS eventId, t3.ticket_type AS ticketType, 
+                        t3.ticket_price AS ticketPrice
+                    FROM tbl_booking AS t1
+                    INNER JOIN tbl_user AS t2
+                    ON t2.id = t1.user_id
+                    INNER JOIN tbl_ticket_type AS t3
+                    ON t3.id = t1.ticket_id
+                    WHERE t1.id =:id";
+
+            $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue('id', $bookingId);
+            $ticketData = $stmt->executeQuery()->fetchAssociative();
+
+            $attendees = $this->getBookingAttendees($bookingId);
+            $ticketData['attendees'] = $attendees;
+
+            return $ticketData;
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to fetch ticket data by booking id: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),

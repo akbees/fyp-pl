@@ -209,7 +209,7 @@ class BookingService
 
             return [
                 'error' => true,
-                'message' => "failed to fetch list of booking",
+                'message' => "no booking found",
             ];
         }
         catch (Exception $error)
@@ -247,7 +247,6 @@ class BookingService
         try
         {
             $myBooking = $this->bookingModel->getBookingById($bookingId);
-            // $attendees = $this->bookingModel->getAttendees($bookingId);
 
             if (!empty($myBooking))
             {
@@ -269,6 +268,55 @@ class BookingService
             $this->logger->log(
                 500,
                 'failed to fetch booking by id: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => "an internal error occurred",
+            ];
+        }
+    }
+
+    /**
+     * fetch booked ticket by booking id
+     * @param int $bookingId the booking id to be fetch
+     * @return array 
+     * return array key error return bool
+     * return array key message define error
+     * return array key data return ticket data
+     */
+    public function getTicketByBookingId(int $bookingId): array
+    {
+        try
+        {
+            $myBooking = $this->bookingModel->getTicketByBookingId($bookingId);
+
+            if (!empty($myBooking))
+            {
+                return [
+                    'error' => false,
+                    'data' => $myBooking,
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => "ticket data not found",
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to fetch ticket data by booking id: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),

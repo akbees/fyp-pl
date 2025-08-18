@@ -67,8 +67,7 @@ const MyBookingList = ({myBookingList}: MyBookListProps) => {
                         '&:hover': {
                           backgroundColor: 'rgba(22, 22, 22, 1)',
                         },
-                      }}
-                      onClick={() => showBooking(row.id)}>
+                      }}>
                       <TableCell width={25}>{row.id}</TableCell>
                       <TableCell align="center">{row.title}</TableCell>
                       <TableCell width={90} align="center">
@@ -87,7 +86,10 @@ const MyBookingList = ({myBookingList}: MyBookListProps) => {
                         {row.status}
                       </TableCell>
                       <TableCell width={70} align="center">
-                        <Button variant="outlined" color="info">
+                        <Button
+                          variant="outlined"
+                          color="info"
+                          onClick={() => showBooking(row.id)}>
                           View
                         </Button>
                       </TableCell>

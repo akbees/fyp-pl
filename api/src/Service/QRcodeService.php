@@ -37,7 +37,7 @@ class QrCodeService
                 writer: new PngWriter(),
                 writerOptions: [],
                 validateResult: false,
-                data: 'ACCESS_ID: ' . $bookingId,
+                data: json_encode(['ACCESS_ID' => $bookingId]),
                 encoding: new Encoding('UTF-8'),
                 errorCorrectionLevel: ErrorCorrectionLevel::High,
                 size: 190,

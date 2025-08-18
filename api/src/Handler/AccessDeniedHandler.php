@@ -39,7 +39,7 @@ class AccessDeniedHandler implements AccessDeniedHandlerInterface
                     'trace' => $accessDeniedException->getTrace()
                 ]
             ),
-            'occurAt' => $timestamp
+            'createdAt' => $timestamp
         ]);
 
         return new Response(
