@@ -77,9 +77,13 @@ const UserService = {
     });
   },
 
-  updateUser: async (id: number, updatedData: Partial<User>): Promise<any> => {
-    return await axios.put(`${API_BASE_URL}/${id}`, updatedData, {
+  updateUser: async (updatedData: Partial<User>): Promise<any> => {
+    const token = localStorage.getItem('jwt_token');
+    return await axios.post(`${API_BASE_URL}/user/edit`, updatedData, {
       timeout: requestTimeout,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     });
   },
 

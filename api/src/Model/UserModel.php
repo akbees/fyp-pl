@@ -227,22 +227,20 @@ class UserModel
      * @param array $newData hold the new data of the user
      * @return bool true on success and false on failure
      */
-    public function update(int $id, array $newData): bool
+    public function update(array $newData): bool
     {
         try
         {
             $sql = 'UPDATE tbl_user SET 
-                        firstname = :firstname, lastname = :lastname, mobile_no = :mobileNo, 
-                        email = :email, password = :password, role_id = :roleId
+                        firstname = :firstname, lastname = :lastname, 
+                        mobile_no = :mobileNo, email = :email
                     WHERE id = :id';
             $stmt = $this->connection->prepare($sql);
-            $stmt->bindValue('id', $id);
+            $stmt->bindValue('id', $newData['id']);
             $stmt->bindValue('firstname', $newData['firstname']);
             $stmt->bindValue('lastname', $newData['lastname']);
             $stmt->bindValue('mobileNo', $newData['mobileNo']);
             $stmt->bindValue('email', $newData['email']);
-            $stmt->bindValue('password', $newData['password']);
-            $stmt->bindValue('roleId', $newData['roleId']);
             $affectedRowsCount = $stmt->executeStatement();
 
             return ($affectedRowsCount > 0) ? true : false;

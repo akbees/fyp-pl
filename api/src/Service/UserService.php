@@ -378,18 +378,17 @@ class UserService
     }
 
     /**
-     * update user by id
-     * @param int $id hold the id of the user
+     * update user data
      * @param array $newData hold the new data of the user
      * @return array
      * return array key error return bool
      * return array key message define error
      */
-    public function updateUser(int $id, array $newData): array
+    public function updateUser(array $newData): array
     {
         try
         {
-            $isSuccess = $this->userModel->update($id, $newData);
+            $isSuccess = $this->userModel->update($newData);
 
             if ($isSuccess)
             {

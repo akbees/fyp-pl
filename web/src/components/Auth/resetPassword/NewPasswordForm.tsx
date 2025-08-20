@@ -147,7 +147,7 @@ const NewPasswordForm = () => {
               paddingY: '20px',
               paddingX: '15px',
             }}>
-            <Typography variant="h4" align="center">
+            <Typography variant="h5" align="center">
               New Password
             </Typography>
             <Typography variant="body1" align="center" color="info">

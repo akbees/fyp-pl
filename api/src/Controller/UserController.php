@@ -97,11 +97,11 @@ final class UserController extends AbstractController
         );
     }
 
-    #[Route('/user/{id}/edit', methods: ['POST'], name: 'user_update')]
-    public function updateUser(int $id, Request $request): JsonResponse
+    #[Route('/user/edit', methods: ['POST'], name: 'user_update')]
+    public function updateUser(Request $request): JsonResponse
     {
         $newData = json_decode($request->getContent(), true);
-        $result = $this->userService->updateUser($id, $newData);
+        $result = $this->userService->updateUser($newData);
 
         return $this->json(
             ['message' => $result['message']],

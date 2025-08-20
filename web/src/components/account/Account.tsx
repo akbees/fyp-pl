@@ -16,7 +16,6 @@ const ConfirmDialogDefaultProps = {
 const Account = () => {
   const navigate = useNavigate();
   const {switchLoader} = useContext(LoaderContext);
-  const {clearUserData} = useContext(AuthContext);
   const [userData, setUserData] = useState<User | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);

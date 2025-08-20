@@ -10,7 +10,6 @@ const ContactUs = lazy(() => import('../components/home/ContactUs'));
 const AboutUs = lazy(() => import('../components/home/AboutUs'));
 const Account = lazy(() => import('../components/account/Account'));
 const UpdateAccount = lazy(() => import('../components/account/UpdateAccount'));
-const DeleteAccount = lazy(() => import('../components/account/DeleteAccount'));
 const EventList = lazy(() => import('../components/event/Event'));
 const EventDetail = lazy(() => import('../components/event/ViewEvent'));
 const EventBooking = lazy(() => import('../components/event/EventBooking'));
@@ -75,14 +74,6 @@ const Router = () => {
               element={
                 <ProtectedRoute allowedRoles={['ROLE_ORGANIZER', 'ROLE_MEMBER']}>
                   <UpdateAccount />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/account/delete"
-              element={
-                <ProtectedRoute allowedRoles={['ROLE_ORGANIZER', 'ROLE_MEMBER']}>
-                  <DeleteAccount />
                 </ProtectedRoute>
               }
             />

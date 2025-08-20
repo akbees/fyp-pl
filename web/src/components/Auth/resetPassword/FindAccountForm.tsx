@@ -87,7 +87,7 @@ const FindAccountForm = () => {
               paddingY: '20px',
               paddingX: '15px',
             }}>
-            <Typography variant="h4" align="center">
+            <Typography variant="h5" align="center">
               Find Account
             </Typography>
             <Typography variant="body1" align="center" color="info">
