@@ -461,7 +461,7 @@ class UserService
                 // inform admin of account deletion request
                 $mailedToAdmin = $this->mailerService->sendMailToAdmin(
                     'Delete User Account Request',
-                    '/email/account-deletion-request.html.twig',
+                    '/email/delete-account-request.html.twig',
                     $userData
                 );
 
@@ -469,7 +469,7 @@ class UserService
                 $mailedToMember = $this->mailerService->sendMail(
                     $user['data']['email'],
                     'Delete User Account Request',
-                    '/email/confirm-deletion-request.html.twig',
+                    '/email/acknowledge-deletion-request.html.twig',
                     $userData
                 );
 
