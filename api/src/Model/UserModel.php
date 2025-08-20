@@ -98,13 +98,62 @@ class UserModel
     {
         try
         {
-            $sql = 'SELECT u.id, u.firstname, u.lastname, u.mobile_no, u.email, u.password, u.role_id, r.user_role, r.role_desc 
+            $sql = 'SELECT u.id, u.firstname, u.lastname, u.mobile_no as mobileNo, 
+                            u.email, u.password, u.role_id as roleId, 
+                            u.is_active as isActive, 
+                            r.user_role as userRole, r.role_desc as roleDesc
                     FROM tbl_user AS u
                         INNER JOIN tbl_role AS r 
                             ON u.role_id = r.id
-                    WHERE u.email = :email';
+                    WHERE u.email = :email AND is_active = :isActive';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue("email", $email);
+            $stmt->bindValue("isActive", 1); // fetch active only
+            $result = $stmt->executeQuery()->fetchAssociative();
+
+            return (is_array($result)) ? $result : [];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to fetch user by email: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [];
+        }
+    }
+
+    /**
+     * get inactive user by email
+     * @param string $email the email of the user to be fetch
+     * @return array
+     * on success return array
+     * on failure return empty array
+     */
+    public function getInActiveUser(string $email): array
+    {
+        try
+        {
+            $sql = 'SELECT u.id, u.firstname, u.lastname, u.mobile_no as mobileNo, 
+                            u.email, u.password, u.role_id as roleId, 
+                            u.is_active as isActive, 
+                            r.user_role as userRole, r.role_desc as roleDesc
+                    FROM tbl_user AS u
+                        INNER JOIN tbl_role AS r 
+                            ON u.role_id = r.id
+                    WHERE u.email = :email AND is_active = :isActive';
+            $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue("email", $email);
+            $stmt->bindValue("isActive", 0); // fetch inactive
             $result = $stmt->executeQuery()->fetchAssociative();
 
             return (is_array($result)) ? $result : [];
@@ -138,9 +187,9 @@ class UserModel
         try
         {
             $sql = 'INSERT INTO tbl_user
-                    (firstname, lastname, mobile_no, email, password, role_id)
+                    (firstname, lastname, mobile_no, email, password, role_id, is_active)
                     VALUES 
-                    (:firstname, :lastname, :mobileNo, :email, :password, :roleId)';
+                    (:firstname, :lastname, :mobileNo, :email, :password, :roleId, :isActive)';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue('firstname', $newUser['firstname']);
             $stmt->bindValue('lastname', $newUser['lastname']);
@@ -148,6 +197,7 @@ class UserModel
             $stmt->bindValue('email', $newUser['email']);
             $stmt->bindValue('password', $newUser['hashPassword']);
             $stmt->bindValue('roleId', $newUser['roleId']);
+            $stmt->bindValue('isActive', 1); // set user to active by default
             $affectedRowsCount = $stmt->executeStatement();
 
             return ($affectedRowsCount > 0) ? true : false;
@@ -202,6 +252,44 @@ class UserModel
             $this->logger->log(
                 500,
                 'failed to update user: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return false;
+        }
+    }
+
+    /**
+     * set user as inactive
+     * @param int $id hold the id of the user
+     * @return bool true on success and false on failure
+     */
+    public function setInActive(int $id): bool
+    {
+        try
+        {
+            $sql = 'UPDATE tbl_user SET 
+                        is_active = :isActive
+                    WHERE id = :id';
+            $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue('id', $id);
+            $stmt->bindValue('isActive', 0); // set to inactive
+            $affectedRowsCount = $stmt->executeStatement();
+
+            return ($affectedRowsCount > 0) ? true : false;
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to set user inactive: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),

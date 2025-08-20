@@ -29,6 +29,7 @@ final class Version20250221075258 extends AbstractMigration
                     email varchar(45) NOT NULL,
                     password varchar(255) NOT NULL,
                     role_id int NOT NULL,
+                    is_active int NOT NULL,
                     created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
                     modified_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP 
                     ON UPDATE CURRENT_TIMESTAMP,
@@ -56,13 +57,13 @@ final class Version20250221075258 extends AbstractMigration
         // password is "secretKey"
         $this->addSql(
             'INSERT INTO tbl_user
-                    (firstname, lastname, mobile_no, email, password, role_id)
+                    (firstname, lastname, mobile_no, email, password, role_id, is_active)
                 VALUES
-                    ("Admin", "System", "58283757", "admin@mailto.com", "$2y$15$jDxAAMcUVxtLRHbcE8nfyemxdwUoqp3YUd2CLXRrD5DeQgCFpFd9e", 1),
+                    ("Admin", "System", "58283757", "admin@mailto.com", "$2y$15$jDxAAMcUVxtLRHbcE8nfyemxdwUoqp3YUd2CLXRrD5DeQgCFpFd9e", 1, 1),
                     ("Jerry", "Walker", "58283757", "organizer@mailto.com", 
-                    "$2y$15$RvRqiaes.JooSPrev4Va5u6VqbUon8lY//Sk54tbLMTrQ9CgXNvKq", 2),
+                    "$2y$15$RvRqiaes.JooSPrev4Va5u6VqbUon8lY//Sk54tbLMTrQ9CgXNvKq", 2, 1),
                     ("Tom", "Little", "58283757", "member@mailto.com", 
-                    "$2y$15$Qih.SABsv0sDUib/uOqf5e9XolzcojecY80JDQXt26kvlC0y812ZC", 3)'
+                    "$2y$15$Qih.SABsv0sDUib/uOqf5e9XolzcojecY80JDQXt26kvlC0y812ZC", 3, 1)'
         );
     }
 
