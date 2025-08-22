@@ -4,9 +4,12 @@ namespace App\Service;
 
 use Symfony\Bundle\SecurityBundle\Security;
 use App\Model\UserModel;
+use App\Security\JWTManager;
+use App\Security\User;
 use Psr\Log\LoggerInterface;
 use App\Security\PasswordHasher;
 use \Exception;
+use DateTimeImmutable;
 
 /**
  * service to connect with model and serve controller for handling request on user
@@ -18,8 +21,11 @@ class UserService
         private LoggerInterface $logger,
         private PasswordHasher $hasher,
         private SmsService $SmsService,
+        private MailerService $mailerService,
         private OTPService $otpService,
         private Security $security,
+        private JWTManager $jwtManager,
+        private User $user,
     )
     {
     }
@@ -44,6 +50,63 @@ class UserService
             $this->logger->log(
                 500,
                 'failed to get logged in user from token: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!',
+                'data' => []
+            ];
+        }
+    }
+
+    /**
+     * get current user data
+     * @return array
+     * return array key error return bool
+     * return array key message define error
+     * return array key data return user array
+     */
+    public function getUserData(): array
+    {
+        try
+        {
+            $email = $this->security->getUser()->getUserIdentifier();
+            $result = $this->getUserByEmail($email);
+
+            if ($result['error'])
+            {
+                return [
+                    'error' => true,
+                    'message' => $result['message']
+                ];
+            }
+
+            return [
+                'error' => false,
+                'message' => $result['message'],
+                'data' => [
+                    'id' => $result['data']['id'],
+                    'firstname' => $result['data']['firstname'],
+                    'lastname' => $result['data']['lastname'],
+                    'email' => $result['data']['email'],
+                    'mobileNo' => $result['data']['mobileNo'],
+                ]
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to get current user data: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),
@@ -216,6 +279,58 @@ class UserService
     }
 
     /**
+     * get inactive user
+     * @param string $email the email of the user to be fetch
+     * @return array
+     * return array key error return bool
+     * return array key message define error
+     * return array key data return user data
+     */
+    public function getInActiveUser(string $email): array
+    {
+        try
+        {
+            $result = $this->userModel->getInActiveUser($email);
+
+            if (empty($result))
+            {
+                return [
+                    'error' => true,
+                    'message' => 'Failed to fetch user data!',
+                    'data' => []
+                ];
+            }
+
+            return [
+                'error' => false,
+                'message' => 'User found!',
+                'data' => $result
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to retrieve inactive user: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!',
+                'data' => []
+            ];
+        }
+    }
+
+    /**
      * add new user
      * @param array $newUser hold the data of the new user
      * @return array
@@ -267,30 +382,56 @@ class UserService
     }
 
     /**
-     * update user by id
-     * @param int $id hold the id of the user
+     * update user data
      * @param array $newData hold the new data of the user
      * @return array
      * return array key error return bool
      * return array key message define error
      */
-    public function updateUser(int $id, array $newData): array
+    public function updateUser(array $newData): array
     {
         try
         {
-            $isSuccess = $this->userModel->update($id, $newData);
+            $isSuccess = $this->userModel->update($newData);
 
-            if ($isSuccess)
+            if (!$isSuccess)
+            {
+                return [
+                    'error' => true,
+                    'message' => 'User data not updated'
+                ];
+            }
+
+            // fetch user with new data by new email (email possibly changed)
+            $userData = $this->getUserByEmail($newData["email"]);
+
+            // create user of type UserInterface
+            $this->user->setFirstname($userData['data']['firstname']);
+            $this->user->setLastname($userData['data']['lastname']);
+            $this->user->setMobileNo($userData['data']['mobileNo']);
+            $this->user->setRoleId($userData['data']['roleId']);
+            $this->user->setEmail($userData['data']['email']);
+            $this->user->setPassword($userData['data']['password']);
+            $this->user->setRoles([$userData['data']['userRole']]);
+            $this->user->setIsActive($userData['data']['isActive']);
+
+            // generate new token
+            $newToken = $this->jwtManager->genUserToken($this->user);
+
+            // check if token has two dot(.)
+            if (preg_match('/^[^.]+\.[^.]+\.[^.]+$/', $newToken))
             {
                 return [
                     'error' => false,
-                    'message' => 'User data updated successfully!'
+                    "data" => [
+                        'newToken' => $newToken
+                    ]
                 ];
             }
 
             return [
                 'error' => true,
-                'message' => 'Failed to update user data!'
+                'message' => 'an error occurred while updating user data!'
             ];
         }
         catch (Exception $error)
@@ -316,7 +457,95 @@ class UserService
     }
 
     /**
-     * drop user record by id
+     * process user account deletion
+     * @param int $id hold the id of the user
+     * @return array
+     * return array key error return bool
+     * return array key message define error
+     * return array key data
+     */
+    public function setInActive(int $id): array
+    {
+        try
+        {
+            $isInActive = $this->userModel->setInActive($id);
+
+            if (!$isInActive)
+            {
+                return [
+                    'error' => true,
+                    'message' => 'Failed to process account deletion request!'
+                ];
+            }
+
+            $userOutput = $this->getUserById($id);
+            $user = $userOutput['data'];
+            $user['userEmail'] = $user['email'];
+
+            $dt = new DateTimeImmutable();
+            $datetime = $dt->setTimezone(
+                new \DateTimeZone('GMT+4')
+            )->format('Y-m-d H:i:s');
+            $user['requestedAt'] = $datetime;
+
+            $user['supportUrl'] = $_ENV['SUPPORT_URL'];
+
+            // email template cannot have email param
+            unset($user['email']);
+
+            // inform admin of account deletion request
+            $mailedToAdmin = $this->mailerService->sendMailToAdmin(
+                'Delete User Account Request',
+                '/email/delete-account-request.html.twig',
+                $user
+            );
+
+            // confirm receipt of deletion request
+            $mailedToMember = $this->mailerService->sendMail(
+                $user['userEmail'],
+                'Delete User Account Request',
+                '/email/acknowledge-deletion-request.html.twig',
+                $user
+            );
+
+            if (!$mailedToAdmin && !$mailedToMember)
+            {
+                // if mail not sent to admin and member/organizer
+                return [
+                    'error' => true,
+                    'message' => 'Failed to process account deletion request!'
+                ];
+            }
+
+            return [
+                'error' => false,
+                'data' => ['isInActive' => true]
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'Failed to process account deletion request!: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+
+    /**
+     * drop user
      * @param int $id hold the id of the user
      * @return array
      * return array key error return bool

@@ -100,7 +100,10 @@ export const layoutStyles = StyleSheet.create({
   boxHCenter: {
     alignItems: 'center',
   },
-  boxHleft: {
+  boxHLeft: {
+    alignItems: 'flex-start',
+  },
+  boxHRight: {
     alignItems: 'flex-start',
   },
   boxVCenter: {
@@ -108,6 +111,9 @@ export const layoutStyles = StyleSheet.create({
   },
   boxVLeft: {
     justifyContent: 'flex-start',
+  },
+  boxVRight: {
+    justifyContent: 'flex-end',
   },
   boxVTop: {
     justifyContent: 'flex-start',
@@ -174,10 +180,12 @@ export const textStyles = StyleSheet.create({
     fontWeight: 800,
     marginTop: 5,
     marginBottom: 8,
+    textTransform: 'capitalize',
   },
   headerTitle: {
     fontSize: 23,
     fontWeight: 800,
+    textTransform: 'capitalize',
   },
   link: {
     fontSize: 20,
@@ -187,7 +195,6 @@ export const textStyles = StyleSheet.create({
   text1: {
     fontSize: 20,
     fontWeight: 400,
-    color: '#ffffff',
   },
   text2: {
     fontSize: 20,
@@ -195,5 +202,16 @@ export const textStyles = StyleSheet.create({
   },
   textCenter: {
     textAlign: 'center',
+  },
+  errorMessage: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    textTransform: 'capitalize',
+    paddingVertical: 3,
+    paddingHorizontal: 5,
+    marginHorizontal: 20,
+    marginVertical: 10,
+    backgroundColor: colors.error.main,
+    borderRadius: 8,
   },
 });

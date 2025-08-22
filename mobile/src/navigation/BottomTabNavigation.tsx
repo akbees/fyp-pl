@@ -3,12 +3,12 @@ import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome6';
-import AccountDrawerNavigator from './AccountDrawerNavigator';
 import MainDrawerNavigator from './MainDrawerNavigator';
 import MyEventStackNavigation from './MyEventStackNavigation';
 import MyBookingStackNavigation from './MyBookingStackNavigation';
 import {AuthContext} from '../service/AuthProvider';
 import {colors} from '../style';
+import AccountStackNavigation from './AccountStackNavigation';
 
 export type BottomTabNavParamList = {
   Main: undefined;
@@ -105,7 +105,7 @@ function BottomTabNavigation() {
       />
       <Tab.Screen
         name="Account"
-        component={AccountDrawerNavigator}
+        component={AccountStackNavigation}
         options={{
           tabBarIcon: ({focused, color, size}) => userIcon({focused, color, size}),
         }}

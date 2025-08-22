@@ -13,7 +13,6 @@ import {ChangeEvent, FormEvent, useContext, useState} from 'react';
 import * as YupFormValidator from 'yup';
 import {UserLoginCredential} from '../../service/UserService';
 import {AuthContext} from '../../service/AuthProvider';
-import {useNavigate} from 'react-router';
 import {LoaderContext} from '../../service/LoaderProvider';
 import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
@@ -27,7 +26,6 @@ type LoginFormErrorType = {
 const Login = () => {
   const {switchLoader} = useContext(LoaderContext);
   const {login} = useContext(AuthContext);
-  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState<UserLoginCredential>({
     username: 'organizer@mailto.com',
@@ -135,7 +133,7 @@ const Login = () => {
               paddingY: '20px',
               paddingX: '15px',
             }}>
-            <Typography variant="h4" align="center">
+            <Typography variant="h5" align="center">
               Login
             </Typography>
             {formError.form.error ? (

@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: 10,
     borderColor: 'rgb(70, 70, 70)',
-    borderWidth: 2,
+    borderWidth: 1,
   },
   header: {
     alignItems: 'flex-start',

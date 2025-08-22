@@ -163,7 +163,7 @@ class BookingService
 
             $receiver = $booking['userEmail'];
             $subject = 'Booking Confirmation';
-            $template = '/email/confirm-booking.html.twig';
+            $template = '/email/booking-confirmation.html.twig';
             $this->mailer->sendMail($receiver, $subject, $template, $booking);
 
             unlink($filepath);

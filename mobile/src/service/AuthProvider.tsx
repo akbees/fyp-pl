@@ -14,6 +14,7 @@ export type AuthContextType = {
   login: (credential: UserLoginCredential) => Promise<any>;
   logout: () => void;
   hasAccess: (allowedRoles: Array<string>) => boolean;
+  refreshToken: (token: string) => void;
 };
 
 const AuthContextDefault = {
@@ -24,6 +25,7 @@ const AuthContextDefault = {
   },
   logout: () => {},
   hasAccess: ([]) => false,
+  refreshToken: (_token: string) => {},
 };
 
 const userDataDefault = {
@@ -129,12 +131,22 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
     return isLoggedIn && allowedRoles.includes(userData.role);
   };
 
+  // replace token with a new valid token
+  const refreshToken = async (newToken: string) => {
+    const isStored = await storeToken(newToken);
+
+    if (isStored) {
+      setLoginState();
+    }
+  };
+
   const AuthContextValue: AuthContextType = {
     isLoggedIn: isLoggedIn,
     userData: userData,
     login: login,
     logout: logout,
     hasAccess: hasAccess,
+    refreshToken: refreshToken,
   };
 
   return <AuthContext.Provider value={AuthContextValue}>{children}</AuthContext.Provider>;

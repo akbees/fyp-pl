@@ -24,7 +24,7 @@ class JWTCreatedListener
         $user = $this->userService->getUserByEmail($event->getUser()->getUserIdentifier());
 
         // Add custom data on jwt token
-        $payload['roleId'] = $user["data"]["role_id"];
+        $payload['roleId'] = $user["data"]["roleId"];
 
         $event->setData($payload);
     }

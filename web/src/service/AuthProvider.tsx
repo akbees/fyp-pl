@@ -9,6 +9,7 @@ export type AuthContextType = {
   userData: UserDataType;
   login: (credential: UserLoginCredential) => Promise<any>;
   clearUserData: () => void;
+  refreshToken: (token: string) => void;
 };
 
 const AuthContextDefault = {
@@ -18,6 +19,7 @@ const AuthContextDefault = {
     return Promise<any>;
   },
   clearUserData: () => {},
+  refreshToken: (_token: string) => {},
 };
 
 export const AuthContext = createContext<AuthContextType>(AuthContextDefault);
@@ -68,11 +70,17 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
     setUserData({username: 'Guest', role: 'Guest'});
   };
 
+  // replace token with a new valid token
+  const refreshToken = async (newToken: string) => {
+    localStorage.setItem('jwt_token', newToken);
+  };
+
   const AuthContextValue: AuthContextType = {
     isLoggedIn: isLoggedIn,
     userData: userData,
     login: login,
     clearUserData: clearUserData,
+    refreshToken: refreshToken,
   };
 
   return (
