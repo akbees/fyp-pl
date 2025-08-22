@@ -33,6 +33,25 @@ final class UserController extends AbstractController
         );
     }
 
+    #[Route('/user/current', methods: ['GET'], name: 'user_get_current')]
+    public function getUserData(): JsonResponse
+    {
+        $result = $this->userService->getUserData();
+
+        if ($result['error'])
+        {
+            return $this->json(
+                ['message' => $result['message']],
+                500
+            );
+        }
+
+        return $this->json(
+            $result['data'],
+            200
+        );
+    }
+
     #[Route('/user/{id}', methods: ['GET'], name: 'user_get_single')]
     public function getUserById(int $id): JsonResponse
     {
@@ -78,19 +97,27 @@ final class UserController extends AbstractController
         );
     }
 
-    #[Route('/user/{id}/edit', methods: ['POST'], name: 'user_update')]
-    public function updateUser(int $id, Request $request): JsonResponse
+    #[Route('/user/edit', methods: ['POST'], name: 'user_update')]
+    public function updateUser(Request $request): JsonResponse
     {
         $newData = json_decode($request->getContent(), true);
-        $result = $this->userService->updateUser($id, $newData);
+        $result = $this->userService->updateUser($newData);
+
+        if ($result['error'])
+        {
+            return $this->json(
+                ['message' => $result['message']],
+                500
+            );
+        }
 
         return $this->json(
-            ['message' => $result['message']],
-            ($result['error']) ? 500 : 200
+            $result['data'],
+            200
         );
     }
 
-    #[Route('/user/{id}/delete', methods: ['GET'], name: 'user_remove')]
+    #[Route('/user/{id}', methods: ['DELETE'], name: 'user_remove')]
     public function removeUser(int $id): JsonResponse
     {
         $result = $this->userService->removeUser($id);
@@ -98,6 +125,24 @@ final class UserController extends AbstractController
         return $this->json(
             ['message' => $result['message']],
             ($result['error']) ? 500 : 200
+        );
+    }
+    #[Route('/user/delete/{id}', methods: ['GET'], name: 'user_set_inactive')]
+    public function removeUserReq(int $id): JsonResponse
+    {
+        $result = $this->userService->setInActive($id);
+
+        if ($result['error'])
+        {
+            return $this->json(
+                ['message' => $result['message']],
+                500
+            );
+        }
+
+        return $this->json(
+            $result['data'],
+            200
         );
     }
 }

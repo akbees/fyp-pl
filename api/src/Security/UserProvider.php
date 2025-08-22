@@ -42,11 +42,12 @@ class UserProvider implements UserProviderInterface, PasswordUpgraderInterface
 
         $this->user->setFirstname($result['data']['firstname']);
         $this->user->setLastname($result['data']['lastname']);
-        $this->user->setMobileNo($result['data']['mobile_no']);
-        $this->user->setRoleId($result['data']['role_id']);
+        $this->user->setMobileNo($result['data']['mobileNo']);
+        $this->user->setRoleId($result['data']['roleId']);
         $this->user->setEmail($result['data']['email']);
         $this->user->setPassword($result['data']['password']);
-        $this->user->setRoles([$result['data']['user_role']]);
+        $this->user->setRoles([$result['data']['userRole']]);
+        $this->user->setIsActive($result['data']['isActive']);
 
         return $this->user;
     }

@@ -47,11 +47,21 @@ const UserService = {
     });
   },
 
-  getAllUsers: async (): Promise<User[]> => {
+  getUserData: async (): Promise<any> => {
+    const token = localStorage.getItem('jwt_token');
+    return await axios.get(`${API_BASE_URL}/user/current`, {
+      timeout: requestTimeout,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  },
+
+  getAllUsers: async (): Promise<any> => {
     return await axios.get(API_BASE_URL, {timeout: requestTimeout});
   },
 
-  getUserById: async (id: number): Promise<User> => {
+  getUserById: async (id: number): Promise<any> => {
     return await axios.get(`${API_BASE_URL}/${id}`, {timeout: requestTimeout});
   },
 
@@ -67,14 +77,24 @@ const UserService = {
     });
   },
 
-  updateUser: async (id: number, updatedData: Partial<User>): Promise<User> => {
-    return await axios.put(`${API_BASE_URL}/${id}`, updatedData, {
+  updateUser: async (updatedData: Partial<User>): Promise<any> => {
+    const token = localStorage.getItem('jwt_token');
+    return await axios.post(`${API_BASE_URL}/user/edit`, updatedData, {
       timeout: requestTimeout,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     });
   },
 
-  deleteUser: async (id: number): Promise<any> => {
-    return await axios.delete(`${API_BASE_URL}/${id}`, {timeout: requestTimeout});
+  deleteUserReq: async (id: number): Promise<any> => {
+    const token = localStorage.getItem('jwt_token');
+    return await axios.get(`${API_BASE_URL}/user/delete/${id}`, {
+      timeout: requestTimeout,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
   },
 };
 

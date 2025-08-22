@@ -66,7 +66,7 @@ const OTPVerificationForm = () => {
               paddingY: '20px',
               paddingX: '15px',
             }}>
-            <Typography variant="h4" align="center">
+            <Typography variant="h5" align="center">
               Validate OTP
             </Typography>
             <Typography variant="body1" align="center" color="info">

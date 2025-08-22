@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Confirm Booking</title>
+  </head>
+  <body style="padding: 0; margin: 0">
+    <table
+      width="100%"
+      cellpadding="5px"
+      cellspacing="0"
+      style="
+        background-color: rgb(37, 37, 37);
+        font-family: 'verdana';
+        font-size: 12pt;
+        color: #c2afe9;
+      "
+    >
+      <tr>
+        <td style="background-color: rgba(187, 68, 157, 0.3)">
+          <table width="100%" cellpadding="5px" cellspacing="0" style="color: #c2afe9">
+            <tr>
+              <td style="text-align: center; padding: 10px">
+                <img src="{{ email.image('@images/logo.png') }}" alt="logo" />
+              </td>
+            </tr>
+            <tr>
+              <td style="text-align: center; color: #c2afe9">
+                <h1>Account Deletion Request</h1>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p style="color: #c2afe9">Hello Admin,</p>
+          <p style="color: #c2afe9">The following user has requested to delete its account:</p>
+
+          <ul>
+            <li style="color: #c2afe9">
+              <strong>Name: </strong>
+              {{ firstname | capitalize ~ ' ' ~ lastname | capitalize }}
+            </li>
+            <li style="color: #c2afe9"><strong>Email: </strong>{{ userEmail }}</li>
+            <li style="color: #c2afe9"><strong>Mobile No: </strong>{{ mobile_no }}</li>
+            <li style="color: #c2afe9">
+              <strong>Requested At: </strong>
+              {{ requestedAt | date('h:i a') }} on {{ requestedAt | date('d F Y') }}
+            </li>
+          </ul>
+
+          <p style="color: #c2afe9">Please review the request and take the necessary actions.</p>
+          <p style="color: #c2afe9">Thank you,</p>
+          <p style="color: #c2afe9">Program Local App</p>
+        </td>
+      </tr>
+      <tr>
+        <td style="background-color: #2e2e2e; padding-bottom: 25px">
+          <table width="100%" cellpadding="5px" cellspacing="0" style="color: #c2afe9">
+            <tr>
+              <td style="text-align: center">
+                <h2>Find Us On</h2>
+              </td>
+            </tr>
+            <tr>
+              <td style="text-align: center">
+                <a
+                  href="http://www.facebook.com"
+                  target="_blank"
+                  style="margin: 10px; text-decoration: none"
+                >
+                  <img
+                    src="{{ email.image('@images/facebook.png') }}"
+                    alt="Facebook logo"
+                    style="width: 45px"
+                  />
+                </a>
+
+                <a
+                  href="http://www.youtube.com"
+                  target="_blank"
+                  style="margin: 10px; text-decoration: none"
+                >
+                  <img
+                    src="{{ email.image('@images/youtube.png') }}"
+                    alt="Youtube logo"
+                    style="width: 45px"
+                /></a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

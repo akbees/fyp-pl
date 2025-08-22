@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Confirm Booking</title>
+  </head>
+  <body style="padding: 0; margin: 0">
+    <table
+      width="100%"
+      cellpadding="5px"
+      cellspacing="0"
+      style="
+        background-color: rgb(37, 37, 37);
+        font-family: 'verdana';
+        font-size: 12pt;
+        color: #c2afe9;
+      "
+    >
+      <tr>
+        <td style="background-color: rgba(187, 68, 157, 0.3)">
+          <table width="100%" cellpadding="5px" cellspacing="0" style="color: #c2afe9">
+            <tr>
+              <td style="text-align: center; padding: 10px">
+                <img src="{{ email.image('@images/logo.png') }}" alt="logo" />
+              </td>
+            </tr>
+            <tr>
+              <td style="text-align: center; color: #c2afe9">
+                <h1>Booking Confirmation</h1>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p style="color: #c2afe9">Hi {{ firstname | capitalize ~ ' ' ~ lastname | capitalize }},</p>
+          <p style="color: #c2afe9">We confirm your Booking for: {{ title | capitalize }}</p>
+          <p style="color: #c2afe9">Event Details:</p>
+
+          <ul>
+            <li style="color: #c2afe9">Date: {{ date | date('Y-m-d') }}</li>
+            <li style="color: #c2afe9">Time: {{ date | date('H:i') }}</li>
+            <li style="color: #c2afe9">Location: {{ address }}</li>
+          </ul>
+
+          <p style="color: #c2afe9">Please use this QR Code to have access to the event.</p>
+
+          <img
+            src="{{ email.image('@images/tmpQrCode.png') }}"
+            alt="qrCode"
+            style="margin-left: 50px"
+          />
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p style="display: inline-block; color: #c2afe9"">For any queries contact us at:</p>
+          <a
+            href="https://www.google.com/"
+            target="_blank"
+            style="display: inline-block; color: #bb449d; text-decoration: underline"
+          >
+            Program Locale
+          </a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p style="color: #c2afe9">
+            Please note that each attendee might need their Id Card for identification if required.
+          </p>
+          <p style="color: #c2afe9">Thanks for doing business with us.</p>
+          <p style="color: #c2afe9">Admin Team</p>
+        </td>
+      </tr>
+      <tr>
+        <td style="background-color: #2e2e2e; padding-bottom: 25px">
+          <table width="100%" cellpadding="5px" cellspacing="0" style="color: #c2afe9">
+            <tr>
+              <td style="text-align: center">
+                <h2>Find Us On</h2>
+              </td>
+            </tr>
+            <tr>
+              <td style="text-align: center">
+                <a
+                  href="http://www.facebook.com"
+                  target="_blank"
+                  style="margin: 10px; text-decoration: none"
+                >
+                  <img
+                    src="{{ email.image('@images/facebook.png') }}"
+                    alt="Facebook logo"
+                    style="width: 45px"
+                  />
+                </a>
+
+                <a
+                  href="http://www.youtube.com"
+                  target="_blank"
+                  style="margin: 10px; text-decoration: none"
+                >
+                  <img
+                    src="{{ email.image('@images/youtube.png') }}"
+                    alt="Youtube logo"
+                    style="width: 45px"
+                /></a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

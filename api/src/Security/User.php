@@ -12,6 +12,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private $mobileNo;
     private $roleId;
     private $email;
+    private $isActive;
 
     /**
      * @var list<string> The user roles
@@ -67,6 +68,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setRoleId(string $roleId): static
     {
         $this->roleId = $roleId;
+
+        return $this;
+    }
+
+    public function getIsActive(): ?string
+    {
+        return $this->isActive;
+    }
+
+    public function setIsActive(bool $isActive): static
+    {
+        $this->isActive = $isActive;
 
         return $this;
     }

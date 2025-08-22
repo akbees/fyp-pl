@@ -177,7 +177,7 @@ const SignUpMember = () => {
               paddingY: '20px',
               paddingX: '15px',
             }}>
-            <Typography variant="h4" align="center">
+            <Typography variant="h5" align="center">
               Member Sign Up
             </Typography>
 

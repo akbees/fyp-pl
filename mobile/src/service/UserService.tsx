@@ -1,5 +1,6 @@
 import axios from 'axios';
 import {API_BASE_URL} from '../env';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // timeout in if no response in 60 seconds (in milliseconds: 30000)
 const requestTimeout = 60000;
@@ -41,6 +42,16 @@ const UserService = {
     });
   },
 
+  getUserData: async (): Promise<any> => {
+    const token = await AsyncStorage.getItem('jwt_token');
+    return await axios.get(`${API_BASE_URL}/user/current`, {
+      timeout: requestTimeout,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  },
+
   getAllUsers: async (): Promise<User[]> => {
     return await axios.get(API_BASE_URL + '/user', {
       timeout: requestTimeout,
@@ -65,15 +76,23 @@ const UserService = {
     });
   },
 
-  updateUser: async (id: number, updatedData: object): Promise<User> => {
-    return await axios.put(API_BASE_URL + '/user/' + id + '/edit', updatedData, {
+  updateUser: async (updatedData: Partial<User>): Promise<any> => {
+    const token = await AsyncStorage.getItem('jwt_token');
+    return await axios.post(`${API_BASE_URL}/user/edit`, updatedData, {
       timeout: requestTimeout,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     });
   },
 
-  deleteUser: async (id: number): Promise<any> => {
-    return await axios.delete(API_BASE_URL + '/user/' + id, {
+  deleteUserReq: async (id: number): Promise<any> => {
+    const token = await AsyncStorage.getItem('jwt_token');
+    return await axios.get(`${API_BASE_URL}/user/delete/${id}`, {
       timeout: requestTimeout,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     });
   },
 };
