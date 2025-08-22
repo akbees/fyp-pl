@@ -6,6 +6,7 @@ import UserService, {User} from '../../service/UserService';
 import {LoaderContext} from '../../service/LoaderProvider';
 import * as YupFormValidator from 'yup';
 import AlertDialog, {AlertDialogProps} from '../alert/AlertDialog';
+import {AuthContext} from '../../service/AuthProvider';
 
 type FormDataType = {
   id: number;
@@ -55,6 +56,7 @@ type UpdateAccountFormProps = {
 const UpdateAccountForm = ({userData}: UpdateAccountFormProps) => {
   const navigate = useNavigate();
   const {switchLoader} = useContext(LoaderContext);
+  const {refreshToken} = useContext(AuthContext);
   const [formData, setFormData] = useState<FormDataType>(FormDataDefault);
   const [formError, setFormError] = useState<FormErrorType>(FormErrorDefault);
   const [alertProps, setAlertProps] = useState(AlertDialogDefault);
@@ -126,6 +128,8 @@ const UpdateAccountForm = ({userData}: UpdateAccountFormProps) => {
 
       if (response.status === 200) {
         switchLoader(false);
+        refreshToken(response.data.newToken);
+
         setAlertProps({
           isVisible: true,
           mode: 'success',
@@ -157,7 +161,8 @@ const UpdateAccountForm = ({userData}: UpdateAccountFormProps) => {
       title: '',
       message: '',
     });
-    navigate('/account', {replace: true});
+
+    window.location.replace('/account');
   };
 
   return (
