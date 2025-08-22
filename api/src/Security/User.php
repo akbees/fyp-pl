@@ -74,7 +74,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getIsActive(): ?string
     {
-        return $this->roleId;
+        return $this->isActive;
     }
 
     public function setIsActive(bool $isActive): static

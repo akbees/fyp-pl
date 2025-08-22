@@ -109,7 +109,7 @@ const ListMyBookingScreen = () => {
         </View>
 
         {error !== null ? (
-          <View style={[layoutStyles.row, layoutStyles.boxHCenter]}>
+          <View style={[layoutStyles.row, layoutStyles.boxVCenter]}>
             <Text style={formStyles.errorMessage}>{error}</Text>
           </View>
         ) : null}

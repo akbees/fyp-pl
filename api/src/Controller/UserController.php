@@ -103,9 +103,17 @@ final class UserController extends AbstractController
         $newData = json_decode($request->getContent(), true);
         $result = $this->userService->updateUser($newData);
 
+        if ($result['error'])
+        {
+            return $this->json(
+                ['message' => $result['message']],
+                500
+            );
+        }
+
         return $this->json(
-            ['message' => $result['message']],
-            ($result['error']) ? 500 : 200
+            $result['data'],
+            200
         );
     }
 

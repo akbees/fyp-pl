@@ -5,7 +5,6 @@ import {useContext, useEffect, useState} from 'react';
 import UserService, {User} from '../../service/UserService';
 import ConfirmDialog, {ConfirmDialogProps} from '../alert/ConfirmDialog';
 import {LoaderContext} from '../../service/LoaderProvider';
-import {AuthContext} from '../../service/AuthProvider';
 
 const ConfirmDialogDefaultProps = {
   isVisible: false,
@@ -50,16 +49,16 @@ const Account = () => {
     }
   };
 
-  const closeDialog = () => {
-    setConfirmDialogProp(ConfirmDialogDefaultProps);
-  };
-
   const deleteUserHandler = () => {
     setConfirmDialogProp({
       isVisible: true,
       title: 'Confirm delete request',
       message: 'Are you sure to delete account?',
     });
+  };
+
+  const closeDialog = () => {
+    setConfirmDialogProp(ConfirmDialogDefaultProps);
   };
 
   const deleteUserReq = async () => {

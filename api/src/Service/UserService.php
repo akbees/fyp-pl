@@ -4,6 +4,8 @@ namespace App\Service;
 
 use Symfony\Bundle\SecurityBundle\Security;
 use App\Model\UserModel;
+use App\Security\JWTManager;
+use App\Security\User;
 use Psr\Log\LoggerInterface;
 use App\Security\PasswordHasher;
 use \Exception;
@@ -22,6 +24,8 @@ class UserService
         private MailerService $mailerService,
         private OTPService $otpService,
         private Security $security,
+        private JWTManager $jwtManager,
+        private User $user,
     )
     {
     }
@@ -390,17 +394,44 @@ class UserService
         {
             $isSuccess = $this->userModel->update($newData);
 
-            if ($isSuccess)
+            if (!$isSuccess)
+            {
+                return [
+                    'error' => true,
+                    'message' => 'User data not updated'
+                ];
+            }
+
+            // fetch user with new data by new email (email possibly changed)
+            $userData = $this->getUserByEmail($newData["email"]);
+
+            // create user of type UserInterface
+            $this->user->setFirstname($userData['data']['firstname']);
+            $this->user->setLastname($userData['data']['lastname']);
+            $this->user->setMobileNo($userData['data']['mobileNo']);
+            $this->user->setRoleId($userData['data']['roleId']);
+            $this->user->setEmail($userData['data']['email']);
+            $this->user->setPassword($userData['data']['password']);
+            $this->user->setRoles([$userData['data']['userRole']]);
+            $this->user->setIsActive($userData['data']['isActive']);
+
+            // generate new token
+            $newToken = $this->jwtManager->genUserToken($this->user);
+
+            // check if token has two dot(.)
+            if (preg_match('/^[^.]+\.[^.]+\.[^.]+$/', $newToken))
             {
                 return [
                     'error' => false,
-                    'message' => 'User data updated successfully!'
+                    "data" => [
+                        'newToken' => $newToken
+                    ]
                 ];
             }
 
             return [
                 'error' => true,
-                'message' => 'Failed to update user data!'
+                'message' => 'an error occurred while updating user data!'
             ];
         }
         catch (Exception $error)
@@ -437,53 +468,58 @@ class UserService
     {
         try
         {
-
             $isInActive = $this->userModel->setInActive($id);
 
-            if ($isInActive)
+            if (!$isInActive)
             {
-                $user = $this->getUserById($id);
-                $userData = $user['data'];
-                $userData['userEmail'] = $userData['email'];
+                return [
+                    'error' => true,
+                    'message' => 'Failed to process account deletion request!'
+                ];
+            }
 
-                $dt = new DateTimeImmutable();
-                $datetime = $dt->setTimezone(
-                    new \DateTimeZone('GMT+4')
-                )->format('Y-m-d H:i:s');
-                $userData['requestedAt'] = $datetime;
+            $userOutput = $this->getUserById($id);
+            $user = $userOutput['data'];
+            $user['userEmail'] = $user['email'];
 
-                $userData['supportUrl'] = $_ENV['SUPPORT_URL'];
+            $dt = new DateTimeImmutable();
+            $datetime = $dt->setTimezone(
+                new \DateTimeZone('GMT+4')
+            )->format('Y-m-d H:i:s');
+            $user['requestedAt'] = $datetime;
 
-                // email template cannot have email param
-                unset($userData['email']);
+            $user['supportUrl'] = $_ENV['SUPPORT_URL'];
 
-                // inform admin of account deletion request
-                $mailedToAdmin = $this->mailerService->sendMailToAdmin(
-                    'Delete User Account Request',
-                    '/email/delete-account-request.html.twig',
-                    $userData
-                );
+            // email template cannot have email param
+            unset($user['email']);
 
-                // confirm receipt of deletion request
-                $mailedToMember = $this->mailerService->sendMail(
-                    $user['data']['email'],
-                    'Delete User Account Request',
-                    '/email/acknowledge-deletion-request.html.twig',
-                    $userData
-                );
+            // inform admin of account deletion request
+            $mailedToAdmin = $this->mailerService->sendMailToAdmin(
+                'Delete User Account Request',
+                '/email/delete-account-request.html.twig',
+                $user
+            );
 
-                if ($mailedToAdmin && $mailedToMember)
-                {
-                    return [
-                        'error' => false,
-                        'data' => ['isInActive' => true]
-                    ];
-                }
+            // confirm receipt of deletion request
+            $mailedToMember = $this->mailerService->sendMail(
+                $user['userEmail'],
+                'Delete User Account Request',
+                '/email/acknowledge-deletion-request.html.twig',
+                $user
+            );
+
+            if (!$mailedToAdmin && !$mailedToMember)
+            {
+                // if mail not sent to admin and member/organizer
+                return [
+                    'error' => true,
+                    'message' => 'Failed to process account deletion request!'
+                ];
             }
 
             return [
-                'error' => true,
-                'message' => 'Failed to process account deletion request!'
+                'error' => false,
+                'data' => ['isInActive' => true]
             ];
         }
         catch (Exception $error)
