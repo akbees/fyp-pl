@@ -16,11 +16,10 @@ import {StyledLinkNav, StyledLinkMenu} from '../../theme/StyledLink';
 import {AuthContext} from '../../service/AuthProvider';
 
 const pages = [
-  {label: 'theme', path: '/theme', access: ['Guest']},
   {
     label: 'events',
     path: '/event',
-    access: ['Guest', 'ROLE_MEMBER'],
+    access: ['Guest', 'ROLE_MEMBER, ROLE_ORGANIZER'],
   },
   {label: 'my booking', path: '/my-booking', access: ['ROLE_MEMBER']},
   {label: 'my event', path: '/my-event', access: ['ROLE_ORGANIZER']},
@@ -48,7 +47,7 @@ const userLinks = [
 ];
 
 const MainNavbar = () => {
-  const {clearUserData, userData, isLoggedIn} = useContext(AuthContext);
+  const {clearUserData, userData} = useContext(AuthContext);
   const navigate = useNavigate();
   const location = useLocation();
   const theme = useTheme();

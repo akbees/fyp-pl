@@ -424,7 +424,8 @@ class UserService
                 return [
                     'error' => false,
                     "data" => [
-                        'newToken' => $newToken
+                        'newToken' => $newToken,
+                        'message' => 'user data updated successfully'
                     ]
                 ];
             }
