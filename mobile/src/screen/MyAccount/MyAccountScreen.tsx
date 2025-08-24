@@ -100,7 +100,7 @@ const MyAccountScreen = ({navigation}: any) => {
       <View style={layoutStyles.container}>
         <View style={layoutStyles.row}>
           <Text style={[textStyles.title, colorStyles.secondary, {marginLeft: 24}]}>
-            MyAccountScreen
+            My Account
           </Text>
         </View>
 
