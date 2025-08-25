@@ -89,7 +89,8 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   action: {
-    alignItems: 'flex-end',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   title: {
     fontSize: 25,

@@ -19,7 +19,7 @@ const pages = [
   {
     label: 'events',
     path: '/event',
-    access: ['Guest', 'ROLE_MEMBER, ROLE_ORGANIZER'],
+    access: ['Guest', 'ROLE_MEMBER', 'ROLE_ORGANIZER'],
   },
   {label: 'my booking', path: '/my-booking', access: ['ROLE_MEMBER']},
   {label: 'my event', path: '/my-event', access: ['ROLE_ORGANIZER']},

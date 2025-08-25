@@ -625,7 +625,7 @@ class UserService
             }
 
             $msg = "Your verification code is: {$otp}";
-            $response = $this->SmsService->sendSMS($msg, $user["mobile_no"]);
+            $response = $this->SmsService->sendSMS($msg, $user["mobileNo"]);
 
             if (!$response["error"])
             {

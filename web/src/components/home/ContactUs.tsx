@@ -59,13 +59,16 @@ const ContactUs = () => {
   });
 
   const formValidation = async (): Promise<undefined | FormDataType> => {
+    let formErrors = FormErrorDefault;
     const validation = await formValidationSchema
       .validate(formData, {abortEarly: false})
       .catch(errors => {
         errors.inner.forEach((error: any) => {
           const newError = {error: true, message: error.message};
-          setFormError(prev => ({...prev, [error.path]: newError}));
+          formErrors = {...formErrors, [error.path]: newError};
         });
+
+        setFormError(formErrors);
       });
 
     if (validation === undefined) {

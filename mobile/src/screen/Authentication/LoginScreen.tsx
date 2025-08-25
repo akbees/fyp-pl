@@ -182,7 +182,7 @@ const LoginScreen = () => {
           <Pressable onPress={() => navigation.navigate('MemberSignUp')}>
             <Text style={textStyles.link}>Sign Up</Text>
           </Pressable>
-          <Text style={textStyles.text1}> instead?</Text>
+          <Text style={[textStyles.text1, colorStyles.primary]}> instead?</Text>
         </View>
       </View>
     </View>

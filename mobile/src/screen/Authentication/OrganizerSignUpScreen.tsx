@@ -66,7 +66,7 @@ const OrganizerSignUpScreen = () => {
     lastname: YupFormValidator.string().required('email is required'),
     mobileNo: YupFormValidator.string()
       .required('email is required')
-      .matches(/^\d{3}$/, 'accept 8 numbers only'),
+      .matches(/^\d{8}$/, 'accept 8 numbers only'),
     email: YupFormValidator.string()
       .required('email is required')
       .matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'invalid email'),
@@ -141,9 +141,14 @@ const OrganizerSignUpScreen = () => {
         switchLoader(false);
         setFormError(prev => ({
           ...prev,
-          form: {error: true, message: 'Internal server error occurred'},
+          form: {error: true, message: error.response.data.message},
         }));
       }
+
+      setFormError(prev => ({
+        ...prev,
+        form: {error: true, message: 'Internal server error occurred'},
+      }));
     }
   };
 
@@ -282,7 +287,9 @@ const OrganizerSignUpScreen = () => {
                 <Pressable onPress={() => navigation.replace('MemberSignUp')}>
                   <Text style={textStyles.link}>Sign Up</Text>
                 </Pressable>
-                <Text style={textStyles.text1}>{' as member instead?'}</Text>
+                <Text style={[textStyles.text1, colorStyles.primary]}>
+                  {' as member instead?'}
+                </Text>
               </View>
             </View>
           </View>
