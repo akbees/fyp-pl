@@ -5,7 +5,6 @@ import EventService from '../service/EventService';
 
 const MainLayout = lazy(() => import('../layout/MainLayout'));
 const Home = lazy(() => import('../components/home/Home'));
-const MuiTheme = lazy(() => import('../components/home/MuiTheme'));
 const ContactUs = lazy(() => import('../components/home/ContactUs'));
 const AboutUs = lazy(() => import('../components/home/AboutUs'));
 const Account = lazy(() => import('../components/account/Account'));
@@ -56,7 +55,6 @@ const Router = () => {
       <Routes>
         <Route path="/" element={<MainLayout />}>
           <Route index element={<Home />} />
-          <Route path="/theme" element={<MuiTheme />} />
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/about-us" element={<AboutUs />} />
 

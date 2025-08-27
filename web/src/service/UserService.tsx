@@ -89,7 +89,7 @@ const UserService = {
 
   deleteUserReq: async (id: number): Promise<any> => {
     const token = localStorage.getItem('jwt_token');
-    return await axios.get(`${API_BASE_URL}/user/delete/${id}`, {
+    return await axios.get(`${API_BASE_URL}/user/deactivate/${id}`, {
       timeout: requestTimeout,
       headers: {
         Authorization: `Bearer ${token}`,

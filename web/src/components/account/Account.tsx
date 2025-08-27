@@ -71,11 +71,11 @@ const Account = () => {
 
         if (response.status === 200) {
           switchLoader(false);
+        }
 
-          if (response.data.isInActive) {
-            localStorage.removeItem('jwt_token');
-            window.location.href = '/';
-          }
+        if (response.status === 200 && response.data.isInActive) {
+          localStorage.removeItem('jwt_token');
+          window.location.href = '/';
         }
       }
     } catch (error: any) {

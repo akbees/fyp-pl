@@ -127,7 +127,8 @@ final class UserController extends AbstractController
             ($result['error']) ? 500 : 200
         );
     }
-    #[Route('/user/delete/{id}', methods: ['GET'], name: 'user_set_inactive')]
+
+    #[Route('/user/deactivate/{id}', methods: ['GET'], name: 'user_set_inactive')]
     public function removeUserReq(int $id): JsonResponse
     {
         $result = $this->userService->setInActive($id);

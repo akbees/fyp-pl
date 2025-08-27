@@ -188,7 +188,7 @@ const ResetPasswordScreen = ({navigation, route}: any) => {
           </View>
 
           <View style={[formStyles.row, layoutStyles.row]}>
-            <Text style={textStyles.text1}>Go back to </Text>
+            <Text style={[textStyles.text1, colorStyles.primary]}>Go back to </Text>
             <Pressable onPress={() => navigation.replace('Login')}>
               <Text style={textStyles.link}>Login</Text>
             </Pressable>
