@@ -26,15 +26,6 @@ const UserList = lazy(() => import('../components/admin/user/UserList'));
 const ViewUser = lazy(() => import('../components/admin/user/ViewUser'));
 const UpdateUser = lazy(() => import('../components/admin/user/UpdateUser'));
 const AdminEventList = lazy(() => import('../components/admin/event/AdminEventList'));
-const ViewAdminEventList = lazy(
-  () => import('../components/admin/event/ViewAdminEventList')
-);
-const RefundRequestList = lazy(
-  () => import('../components/admin/systemLog/SystemLogList')
-);
-const ViewRefundRequest = lazy(
-  () => import('../components/admin/refund/ViewRefundRequest')
-);
 const SystemLogList = lazy(() => import('../components/admin/systemLog/SystemLogList'));
 const Error404 = lazy(() => import('../components/shared/Error404'));
 const AccessDenied = lazy(() => import('../components/shared/AccessDenied'));
@@ -187,39 +178,12 @@ const Router = () => {
               />
             </Route>
 
-            <Route path="/admin/event">
+            <Route path="/admin/event-type">
               <Route
                 index
                 element={
                   <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
                     <AdminEventList />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/admin/event/view"
-                element={
-                  <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                    <ViewAdminEventList />
-                  </ProtectedRoute>
-                }
-              />
-            </Route>
-
-            <Route path="/admin/refund">
-              <Route
-                index
-                element={
-                  <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                    <RefundRequestList />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/admin/refund/view"
-                element={
-                  <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                    <ViewRefundRequest />
                   </ProtectedRoute>
                 }
               />

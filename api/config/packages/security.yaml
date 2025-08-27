@@ -54,6 +54,12 @@ security:
       stateless: true
       jwt: ~
 
+    admin:
+      pattern: ^/admin
+      access_denied_handler: App\Handler\AccessDeniedHandler
+      stateless: true
+      jwt: ~
+
     openApi:
       pattern: ^/
       stateless: true
@@ -75,6 +81,7 @@ security:
   access_control:
     # - { path: ^/admin, roles: ROLE_ADMIN }
     # - { path: ^/profile, roles: ROLE_USER }
+    - { path: ^/admin, roles: ROLE_ADMIN }
     - { path: ^/book, roles: ROLE_MEMBER }
     - { path: ^/my-booking, roles: ROLE_MEMBER }
     - { path: ^/my-event, roles: ROLE_ORGANIZER }
