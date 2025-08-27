@@ -200,12 +200,12 @@ const ContactUsScreen = ({navigation}: any) => {
             <TextInput
               style={[
                 formError.message.error ? formStyles.inputError : formStyles.input,
-                {height: 'auto', minHeight: 200, verticalAlign: 'top'},
+                {height: 'auto', verticalAlign: 'top'},
               ]}
               placeholder="Message"
               keyboardType="default"
               multiline
-              numberOfLines={10}
+              numberOfLines={20}
               value={formData.message}
               onChangeText={newText => inputHandler(newText, 'message')}
             />
