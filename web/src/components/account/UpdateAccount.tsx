@@ -63,7 +63,6 @@ const UpdateAccountForm = ({userData}: UpdateAccountFormProps) => {
 
   useEffect(() => {
     if (userData.id !== undefined) {
-      console.log('cast form data');
       setFormData({
         id: userData.id,
         firstname: userData.firstname,

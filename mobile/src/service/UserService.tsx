@@ -2,7 +2,7 @@ import axios from 'axios';
 import {API_BASE_URL} from '../env';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// timeout in if no response in 60 seconds (in milliseconds: 30000)
+// timeout in if no response in 60 seconds (in milliseconds: 60000)
 const requestTimeout = 60000;
 export type UserLoginCredential = {
   username: string;
@@ -65,13 +65,13 @@ const UserService = {
   },
 
   registerMember: async (userData: Omit<User, 'id' | 'role'>): Promise<any> => {
-    return await axios.post(`${API_BASE_URL}/user/register/member`, userData, {
+    return await axios.post(`${API_BASE_URL}/register/member`, userData, {
       timeout: requestTimeout,
     });
   },
 
   registerOrganizer: async (userData: Omit<User, 'id' | 'role'>): Promise<any> => {
-    return await axios.post(`${API_BASE_URL}/user/register/organizer`, userData, {
+    return await axios.post(`${API_BASE_URL}/register/organizer`, userData, {
       timeout: requestTimeout,
     });
   },
@@ -88,7 +88,7 @@ const UserService = {
 
   deleteUserReq: async (id: number): Promise<any> => {
     const token = await AsyncStorage.getItem('jwt_token');
-    return await axios.get(`${API_BASE_URL}/user/delete/${id}`, {
+    return await axios.get(`${API_BASE_URL}/user/deactivate/${id}`, {
       timeout: requestTimeout,
       headers: {
         Authorization: `Bearer ${token}`,

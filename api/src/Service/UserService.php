@@ -424,7 +424,8 @@ class UserService
                 return [
                     'error' => false,
                     "data" => [
-                        'newToken' => $newToken
+                        'newToken' => $newToken,
+                        'message' => 'user data updated successfully'
                     ]
                 ];
             }
@@ -624,7 +625,7 @@ class UserService
             }
 
             $msg = "Your verification code is: {$otp}";
-            $response = $this->SmsService->sendSMS($msg, $user["mobile_no"]);
+            $response = $this->SmsService->sendSMS($msg, $user["mobileNo"]);
 
             if (!$response["error"])
             {
