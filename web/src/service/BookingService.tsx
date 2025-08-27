@@ -2,7 +2,7 @@ import axios from 'axios';
 
 const API_BASE_URL = import.meta.env.VITE_API;
 
-// timeout in if no response in 30 seconds (in milliseconds: 30000)
+// timeout in if no response in 60 seconds (in milliseconds: 60000)
 const requestTimeout = 60000;
 
 const BookingService = {
