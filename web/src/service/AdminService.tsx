@@ -15,6 +15,36 @@ const AdminService = {
       },
     });
   },
+
+  getSystemLogList: async (): Promise<any> => {
+    const token = localStorage.getItem('jwt_token');
+    return await axios.get(API_BASE_URL + '/admin/system-log', {
+      timeout: requestTimeout,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  },
+
+  getSystemLogById: async (id: string): Promise<any> => {
+    const token = localStorage.getItem('jwt_token');
+    return await axios.get(API_BASE_URL + '/admin/system-log/' + id, {
+      timeout: requestTimeout,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  },
+
+  clearLog: async (): Promise<any> => {
+    const token = localStorage.getItem('jwt_token');
+    return await axios.get(API_BASE_URL + '/admin/clear-log/', {
+      timeout: requestTimeout,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  },
 };
 
 export default AdminService;

@@ -21,6 +21,7 @@ const Dashboard = () => {
   const {switchLoader} = useContext(LoaderContext);
   const [dashboardStats, setDashboardStats] = useState<DashboardStatsType | null>(null);
   const [errorMessage, setErrorMessage] = useState<String | null>(null);
+
   useEffect(() => {
     getDashboardStats();
   }, []);

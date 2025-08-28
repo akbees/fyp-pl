@@ -27,7 +27,7 @@ final class Version20250219164744 extends AbstractMigration
                     level_code INT NOT NULL, 
                     level_name VARCHAR(20) NOT NULL, 
                     channel VARCHAR(20) NOT NULL, 
-                    error_msg VARCHAR(255) NOT NULL,
+                    error_msg TEXT NOT NULL,
                     context LONGTEXT NOT NULL,
                     created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
                 PRIMARY KEY(id)

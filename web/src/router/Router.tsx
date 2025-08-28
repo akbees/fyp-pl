@@ -25,8 +25,9 @@ const Dashboard = lazy(() => import('../components/admin/Dashboard'));
 const UserList = lazy(() => import('../components/admin/user/UserList'));
 const ViewUser = lazy(() => import('../components/admin/user/ViewUser'));
 const UpdateUser = lazy(() => import('../components/admin/user/UpdateUser'));
-const AdminEventList = lazy(() => import('../components/admin/event/AdminEventList'));
+const AdminEventList = lazy(() => import('../components/admin/event-type/EventTypeList'));
 const SystemLogList = lazy(() => import('../components/admin/systemLog/SystemLogList'));
+const ViewSystemLog = lazy(() => import('../components/admin/systemLog/ViewSystemLog'));
 const Error404 = lazy(() => import('../components/shared/Error404'));
 const AccessDenied = lazy(() => import('../components/shared/AccessDenied'));
 const ProtectedRoute = lazy(() => import('./ProtectedRoute'));
@@ -189,14 +190,24 @@ const Router = () => {
               />
             </Route>
 
-            <Route
-              path="/admin/log"
-              element={
-                <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                  <SystemLogList />
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/admin/log">
+              <Route
+                index
+                element={
+                  <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
+                    <SystemLogList />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/admin/log/:logId"
+                element={
+                  <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
+                    <ViewSystemLog />
+                  </ProtectedRoute>
+                }
+              />
+            </Route>
             <Route path="/admin/access-denied" element={<AccessDenied />} />
             <Route path="/admin/*" element={<Error404 />} />
           </Route>
