@@ -125,7 +125,7 @@ const SystemLogList = () => {
     if (systemLogList === null) {
       getSystemLogList();
     }
-  }, []);
+  }, [systemLogList]);
 
   const getSystemLogList = async () => {
     try {
@@ -156,6 +156,7 @@ const SystemLogList = () => {
 
       if (response.status === 200) {
         switchLoader(false);
+        setSystemLogList(null);
         setAlertProps({
           isVisible: true,
           mode: 'success',

@@ -5,6 +5,7 @@ import {useContext, useEffect, useState} from 'react';
 import UserService, {User} from '../../service/UserService';
 import ConfirmDialog, {ConfirmDialogProps} from '../alert/ConfirmDialog';
 import {LoaderContext} from '../../service/LoaderProvider';
+import {AuthContext} from '../../service/AuthProvider';
 
 const ConfirmDialogDefaultProps = {
   isVisible: false,
@@ -14,6 +15,7 @@ const ConfirmDialogDefaultProps = {
 
 const Account = () => {
   const navigate = useNavigate();
+  const user = useContext(AuthContext);
   const {switchLoader} = useContext(LoaderContext);
   const [userData, setUserData] = useState<User | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -182,15 +184,23 @@ const Account = () => {
                 </Box>
               </Box>
 
-              <Box sx={{display: 'flex', flexDirection: 'row', my: 2}}>
-                <Button
-                  variant="contained"
-                  size="large"
-                  color="secondary"
-                  sx={{mx: 3}}
-                  onClick={() => deleteUserHandler()}>
-                  <Typography variant="body1">Delete</Typography>
-                </Button>
+              <Box
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'row',
+                  justifyContent: 'center',
+                  my: 2,
+                }}>
+                {user.userData.role !== 'ROLE_ADMIN' ? (
+                  <Button
+                    variant="contained"
+                    size="large"
+                    color="secondary"
+                    sx={{mx: 3}}
+                    onClick={() => deleteUserHandler()}>
+                    <Typography variant="body1">Delete</Typography>
+                  </Button>
+                ) : null}
 
                 <Button
                   variant="contained"

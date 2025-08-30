@@ -30,6 +30,12 @@ security:
       stateless: true
       jwt: ~
 
+    eventType:
+      pattern: ^/event-type
+      access_denied_handler: App\Handler\AccessDeniedHandler
+      stateless: true
+      jwt: ~
+
     myEvent:
       pattern: ^/my-event
       access_denied_handler: App\Handler\AccessDeniedHandler
@@ -84,6 +90,7 @@ security:
     - { path: ^/admin, roles: ROLE_ADMIN }
     - { path: ^/book, roles: ROLE_MEMBER }
     - { path: ^/my-booking, roles: ROLE_MEMBER }
+    - { path: ^/event-type, roles: ROLE_ADMIN }
     - { path: ^/my-event, roles: ROLE_ORGANIZER }
     - { path: ^/user, roles: IS_AUTHENTICATED_FULLY }
     - { path: ^/role, roles: IS_AUTHENTICATED_FULLY }

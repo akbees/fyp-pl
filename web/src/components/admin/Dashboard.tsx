@@ -1,13 +1,13 @@
 import {Box, Card, CardContent, Container, Typography} from '@mui/material';
-import {useContext, useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import AdminService from '../../service/AdminService';
-import {LoaderContext} from '../../service/LoaderProvider';
 import AccountBoxIcon from '@mui/icons-material/AccountBox';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import EventNoteIcon from '@mui/icons-material/EventNote';
 import BookmarkIcon from '@mui/icons-material/Bookmark';
 import QrCodeIcon from '@mui/icons-material/QrCode';
 import MonitorHeartIcon from '@mui/icons-material/MonitorHeart';
+import CircularLoader from '../shared/CircularLoader';
 
 type DashboardStatsType = {
   userCount: number;
@@ -18,9 +18,9 @@ type DashboardStatsType = {
   systemLogCount: number;
 };
 const Dashboard = () => {
-  const {switchLoader} = useContext(LoaderContext);
   const [dashboardStats, setDashboardStats] = useState<DashboardStatsType | null>(null);
   const [errorMessage, setErrorMessage] = useState<String | null>(null);
+  const [isLoading, setIsloading] = useState<boolean | null>(false);
 
   useEffect(() => {
     getDashboardStats();
@@ -28,15 +28,15 @@ const Dashboard = () => {
 
   const getDashboardStats = async () => {
     try {
-      switchLoader(true);
+      setIsloading(true);
       const response = await AdminService.getDashboardStats();
 
       if (response.status === 200) {
-        switchLoader(false);
+        setIsloading(false);
         setDashboardStats(response.data);
       }
     } catch (error: any) {
-      switchLoader(false);
+      setIsloading(false);
 
       if (error.response.status === 500) {
         setErrorMessage(error.response.data.message);
@@ -76,6 +76,8 @@ const Dashboard = () => {
           </Box>
         ) : null}
 
+        {isLoading ? <CircularLoader /> : null}
+
         {dashboardStats !== null ? (
           <Box
             sx={{
@@ -85,6 +87,37 @@ const Dashboard = () => {
               gap: 2,
               mt: 5,
             }}>
+            <Card
+              sx={{
+                width: 150,
+                borderRadius: 3,
+                boxShadow: 3,
+                p: 1,
+              }}>
+              <CardContent
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: 1,
+                }}>
+                <MonitorHeartIcon fontSize="large" color="primary" />
+                <Box
+                  sx={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                  }}>
+                  <Typography variant="body1" color="secondary.light">
+                    System Logs
+                  </Typography>
+                  <Typography variant="h6" color="primary.light" fontWeight="bold">
+                    {dashboardStats.systemLogCount}
+                  </Typography>
+                </Box>
+              </CardContent>
+            </Card>
+
             <Card
               sx={{
                 width: 150,
@@ -192,37 +225,6 @@ const Dashboard = () => {
                   alignItems: 'center',
                   gap: 1,
                 }}>
-                <BookmarkIcon fontSize="large" color="primary" />
-                <Box
-                  sx={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                  }}>
-                  <Typography variant="body1" color="secondary.light">
-                    Bookings
-                  </Typography>
-                  <Typography variant="h6" color="primary.light" fontWeight="bold">
-                    {dashboardStats.bookingCount}
-                  </Typography>
-                </Box>
-              </CardContent>
-            </Card>
-
-            <Card
-              sx={{
-                width: 150,
-                borderRadius: 3,
-                boxShadow: 3,
-                p: 1,
-              }}>
-              <CardContent
-                sx={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: 1,
-                }}>
                 <QrCodeIcon fontSize="large" color="primary" />
                 <Box
                   sx={{
@@ -254,7 +256,7 @@ const Dashboard = () => {
                   alignItems: 'center',
                   gap: 1,
                 }}>
-                <MonitorHeartIcon fontSize="large" color="primary" />
+                <BookmarkIcon fontSize="large" color="primary" />
                 <Box
                   sx={{
                     display: 'flex',
@@ -262,10 +264,10 @@ const Dashboard = () => {
                     alignItems: 'center',
                   }}>
                   <Typography variant="body1" color="secondary.light">
-                    System Logs
+                    Bookings
                   </Typography>
                   <Typography variant="h6" color="primary.light" fontWeight="bold">
-                    {dashboardStats.systemLogCount}
+                    {dashboardStats.bookingCount}
                   </Typography>
                 </Box>
               </CardContent>

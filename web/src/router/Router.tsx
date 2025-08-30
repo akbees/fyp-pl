@@ -24,8 +24,13 @@ const AdminLayout = lazy(() => import('../layout/AdminLayout'));
 const Dashboard = lazy(() => import('../components/admin/Dashboard'));
 const UserList = lazy(() => import('../components/admin/user/UserList'));
 const ViewUser = lazy(() => import('../components/admin/user/ViewUser'));
-const UpdateUser = lazy(() => import('../components/admin/user/UpdateUser'));
-const AdminEventList = lazy(() => import('../components/admin/event-type/EventTypeList'));
+const EventTypeList = lazy(() => import('../components/admin/event-type/EventTypeList'));
+const EventTypeCreate = lazy(
+  () => import('../components/admin/event-type/EventTypeCreate')
+);
+const EventTypeUpdate = lazy(
+  () => import('../components/admin/event-type/EventTypeUpdate')
+);
 const SystemLogList = lazy(() => import('../components/admin/systemLog/SystemLogList'));
 const ViewSystemLog = lazy(() => import('../components/admin/systemLog/ViewSystemLog'));
 const Error404 = lazy(() => import('../components/shared/Error404'));
@@ -54,7 +59,8 @@ const Router = () => {
             <Route
               index
               element={
-                <ProtectedRoute allowedRoles={['ROLE_ORGANIZER', 'ROLE_MEMBER']}>
+                <ProtectedRoute
+                  allowedRoles={['ROLE_ORGANIZER', 'ROLE_MEMBER', 'ROLE_ADMIN']}>
                   <Account />
                 </ProtectedRoute>
               }
@@ -62,7 +68,8 @@ const Router = () => {
             <Route
               path="/account/update"
               element={
-                <ProtectedRoute allowedRoles={['ROLE_ORGANIZER', 'ROLE_MEMBER']}>
+                <ProtectedRoute
+                  allowedRoles={['ROLE_ORGANIZER', 'ROLE_MEMBER', 'ROLE_ADMIN']}>
                   <UpdateAccount />
                 </ProtectedRoute>
               }
@@ -169,14 +176,6 @@ const Router = () => {
                   </ProtectedRoute>
                 }
               />
-              <Route
-                path="/admin/user/update"
-                element={
-                  <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                    <UpdateUser />
-                  </ProtectedRoute>
-                }
-              />
             </Route>
 
             <Route path="/admin/event-type">
@@ -184,7 +183,23 @@ const Router = () => {
                 index
                 element={
                   <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                    <AdminEventList />
+                    <EventTypeList />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/admin/event-type/create"
+                element={
+                  <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
+                    <EventTypeCreate />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/admin/event-type/update/:typeId"
+                element={
+                  <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
+                    <EventTypeUpdate />
                   </ProtectedRoute>
                 }
               />
