@@ -161,7 +161,7 @@ const EventTypeUpdate = () => {
       message: '',
     });
 
-    navigate('/admin/event-type', {replace: true});
+    navigate('/event-type', {replace: true});
   };
 
   return (

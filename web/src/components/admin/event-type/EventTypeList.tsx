@@ -19,7 +19,7 @@ import ConfirmDialog, {ConfirmDialogProps} from '../../alert/ConfirmDialog';
 import {LoaderContext} from '../../../service/LoaderProvider';
 import AlertDialog, {AlertDialogProps} from '../../alert/AlertDialog';
 
-const ConfirmDialogDefaultProps = {
+const ConfirmDialogDefault = {
   isVisible: false,
   title: '',
   message: '',
@@ -41,9 +41,8 @@ type CategoryType = {
 const EventTypeList = () => {
   const navigate = useNavigate();
   const {switchLoader} = useContext(LoaderContext);
-  const [confirmDialog, setConfirmDialog] = useState<ConfirmDialogProps>(
-    ConfirmDialogDefaultProps
-  );
+  const [confirmDialog, setConfirmDialog] =
+    useState<ConfirmDialogProps>(ConfirmDialogDefault);
   const [alertProps, setAlertProps] = useState(AlertDialogDefault);
   const [categoryList, setCategoryList] = useState<CategoryType[] | null>(null);
   const [selectedRow, setSelectedRow] = useState<number | null>(null);
@@ -144,7 +143,7 @@ const EventTypeList = () => {
   };
 
   const closeConfirmDialog = () => {
-    setConfirmDialog(ConfirmDialogDefaultProps);
+    setConfirmDialog(ConfirmDialogDefault);
   };
 
   const closeAlertDialog = () => {
@@ -171,7 +170,7 @@ const EventTypeList = () => {
           <Button
             variant="contained"
             color="secondary"
-            onClick={() => navigate('/admin/event-type/create')}>
+            onClick={() => navigate('/event-type/create')}>
             add new
           </Button>
         </Box>
@@ -242,9 +241,7 @@ const EventTypeList = () => {
                             <Button
                               variant="contained"
                               color="warning"
-                              onClick={() =>
-                                navigate(`/admin/event-type/update/${row.id}`)
-                              }>
+                              onClick={() => navigate(`/event-type/update/${row.id}`)}>
                               update
                             </Button>
                             <Button

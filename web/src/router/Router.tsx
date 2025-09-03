@@ -1,7 +1,8 @@
-import {lazy} from 'react';
+import {lazy, useContext} from 'react';
 import {BrowserRouter} from 'react-router';
 import {Routes, Route} from 'react-router';
 import EventService from '../service/EventService';
+import {AuthContext} from '../service/AuthProvider';
 
 const MainLayout = lazy(() => import('../layout/MainLayout'));
 const Home = lazy(() => import('../components/home/Home'));
@@ -47,200 +48,229 @@ const ResetPassword = lazy(
 );
 
 const Router = () => {
+  const {isLoggedIn, userData} = useContext(AuthContext);
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<MainLayout />}>
-          <Route index element={<Home />} />
-          <Route path="/contact-us" element={<ContactUs />} />
-          <Route path="/about-us" element={<AboutUs />} />
+        {userData.role !== 'ROLE_ADMIN' ? (
+          <Route path="/" element={<MainLayout />}>
+            <Route index element={<Home />} />
+            <Route path="/contact-us" element={<ContactUs />} />
+            <Route path="/about-us" element={<AboutUs />} />
 
-          <Route path="/account">
-            <Route
-              index
-              element={
-                <ProtectedRoute
-                  allowedRoles={['ROLE_ORGANIZER', 'ROLE_MEMBER', 'ROLE_ADMIN']}>
-                  <Account />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/account/update"
-              element={
-                <ProtectedRoute
-                  allowedRoles={['ROLE_ORGANIZER', 'ROLE_MEMBER', 'ROLE_ADMIN']}>
-                  <UpdateAccount />
-                </ProtectedRoute>
-              }
-            />
-          </Route>
-
-          <Route path="/event">
-            <Route index element={<EventList />} />
-            <Route path="/event/view/:eventId" element={<EventDetail />} />
-            <Route
-              path="/event/book/:eventId"
-              element={
-                <ProtectedRoute allowedRoles={['ROLE_MEMBER']}>
-                  <EventBooking />
-                </ProtectedRoute>
-              }
-            />
-          </Route>
-
-          <Route path="/my-event">
-            <Route
-              index
-              element={
-                <ProtectedRoute allowedRoles={['ROLE_ORGANIZER']}>
-                  <MyEvent />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/my-event/create"
-              loader={() => EventService.getEventTypeList}
-              element={
-                <ProtectedRoute allowedRoles={['ROLE_ORGANIZER']}>
-                  <CreateMyEvent />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/my-event/view/:eventId"
-              element={
-                <ProtectedRoute allowedRoles={['ROLE_ORGANIZER']}>
-                  <ViewMyEvent />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/my-event/update/:eventId"
-              element={
-                <ProtectedRoute allowedRoles={['ROLE_ORGANIZER']}>
-                  <UpdateMyEvent />
-                </ProtectedRoute>
-              }
-            />
-            <Route path="/my-event/access-denied" element={<AccessDenied />} />
-            <Route path="/my-event/*" element={<Error404 />} />
-          </Route>
-
-          <Route path="/my-booking">
-            <Route
-              index
-              element={
-                <ProtectedRoute allowedRoles={['ROLE_MEMBER']}>
-                  <MyBooking />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/my-booking/view/:bookingId"
-              element={
-                <ProtectedRoute allowedRoles={['ROLE_MEMBER']}>
-                  <ViewMyBooking />
-                </ProtectedRoute>
-              }
-            />
-          </Route>
-          <Route path="/access-denied" element={<AccessDenied />} />
-          <Route path="/*" element={<Error404 />} />
-        </Route>
-
-        <Route element={<AdminLayout />}>
-          <Route path="/admin">
-            <Route
-              index
-              element={
-                <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                  <Dashboard />
-                </ProtectedRoute>
-              }
-            />
-            <Route path="/admin/user">
+            <Route path="/account">
               <Route
                 index
                 element={
-                  <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                    <UserList />
+                  <ProtectedRoute
+                    allowedRoles={['ROLE_ORGANIZER', 'ROLE_MEMBER', 'ROLE_ADMIN']}>
+                    <Account />
                   </ProtectedRoute>
                 }
               />
               <Route
-                path="/admin/user/view"
+                path="/account/update"
                 element={
-                  <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                    <ViewUser />
+                  <ProtectedRoute
+                    allowedRoles={['ROLE_ORGANIZER', 'ROLE_MEMBER', 'ROLE_ADMIN']}>
+                    <UpdateAccount />
                   </ProtectedRoute>
                 }
               />
             </Route>
 
-            <Route path="/admin/event-type">
+            <Route path="/event">
+              <Route index element={<EventList />} />
+              <Route path="/event/view/:eventId" element={<EventDetail />} />
               <Route
-                index
+                path="/event/book/:eventId"
                 element={
-                  <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                    <EventTypeList />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/admin/event-type/create"
-                element={
-                  <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                    <EventTypeCreate />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/admin/event-type/update/:typeId"
-                element={
-                  <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                    <EventTypeUpdate />
+                  <ProtectedRoute allowedRoles={['ROLE_MEMBER']}>
+                    <EventBooking />
                   </ProtectedRoute>
                 }
               />
             </Route>
 
-            <Route path="/admin/log">
+            <Route path="/my-event">
               <Route
                 index
                 element={
-                  <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                    <SystemLogList />
+                  <ProtectedRoute allowedRoles={['ROLE_ORGANIZER']}>
+                    <MyEvent />
                   </ProtectedRoute>
                 }
               />
               <Route
-                path="/admin/log/:logId"
+                path="/my-event/create"
+                loader={() => EventService.getEventTypeList}
                 element={
-                  <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                    <ViewSystemLog />
+                  <ProtectedRoute allowedRoles={['ROLE_ORGANIZER']}>
+                    <CreateMyEvent />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/my-event/view/:eventId"
+                element={
+                  <ProtectedRoute allowedRoles={['ROLE_ORGANIZER']}>
+                    <ViewMyEvent />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/my-event/update/:eventId"
+                element={
+                  <ProtectedRoute allowedRoles={['ROLE_ORGANIZER']}>
+                    <UpdateMyEvent />
+                  </ProtectedRoute>
+                }
+              />
+              <Route path="/my-event/access-denied" element={<AccessDenied />} />
+              <Route path="/my-event/*" element={<Error404 />} />
+            </Route>
+
+            <Route path="/my-booking">
+              <Route
+                index
+                element={
+                  <ProtectedRoute allowedRoles={['ROLE_MEMBER']}>
+                    <MyBooking />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/my-booking/view/:bookingId"
+                element={
+                  <ProtectedRoute allowedRoles={['ROLE_MEMBER']}>
+                    <ViewMyBooking />
                   </ProtectedRoute>
                 }
               />
             </Route>
-            <Route path="/admin/access-denied" element={<AccessDenied />} />
-            <Route path="/admin/*" element={<Error404 />} />
+            <Route path="/access-denied" element={<AccessDenied />} />
+            <Route path="/*" element={<Error404 />} />
           </Route>
-        </Route>
+        ) : null}
 
-        <Route element={<AuthLayout />}>
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup/member" element={<SignUpMember />} />
-          <Route path="/signup/organizer" element={<SignUpOrganizer />} />
-          <Route
-            path="/reset-password"
-            element={
-              <ResetPasswordProvider>
-                <ResetPassword />
-              </ResetPasswordProvider>
-            }></Route>
-          <Route path="/*" element={<Error404 />} />
-        </Route>
+        {isLoggedIn && userData.role === 'ROLE_ADMIN' ? (
+          <Route element={<AdminLayout />}>
+            <Route path="/">
+              <Route
+                index
+                element={
+                  <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
+                    <Dashboard />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route path="/account">
+                <Route
+                  index
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={['ROLE_ORGANIZER', 'ROLE_MEMBER', 'ROLE_ADMIN']}>
+                      <Account />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/account/update"
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={['ROLE_ORGANIZER', 'ROLE_MEMBER', 'ROLE_ADMIN']}>
+                      <UpdateAccount />
+                    </ProtectedRoute>
+                  }
+                />
+              </Route>
+
+              <Route path="/user">
+                <Route
+                  index
+                  element={
+                    <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
+                      <UserList />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/user/:userId"
+                  element={
+                    <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
+                      <ViewUser />
+                    </ProtectedRoute>
+                  }
+                />
+              </Route>
+
+              <Route path="/event-type">
+                <Route
+                  index
+                  element={
+                    <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
+                      <EventTypeList />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/event-type/create"
+                  element={
+                    <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
+                      <EventTypeCreate />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/event-type/update/:typeId"
+                  element={
+                    <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
+                      <EventTypeUpdate />
+                    </ProtectedRoute>
+                  }
+                />
+              </Route>
+
+              <Route path="/log">
+                <Route
+                  index
+                  element={
+                    <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
+                      <SystemLogList />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/log/:logId"
+                  element={
+                    <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
+                      <ViewSystemLog />
+                    </ProtectedRoute>
+                  }
+                />
+              </Route>
+              <Route path="/access-denied" element={<AccessDenied />} />
+              <Route path="/*" element={<Error404 />} />
+            </Route>
+          </Route>
+        ) : null}
+
+        {!isLoggedIn ? (
+          <Route element={<AuthLayout />}>
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup/member" element={<SignUpMember />} />
+            <Route path="/signup/organizer" element={<SignUpOrganizer />} />
+            <Route
+              path="/reset-password"
+              element={
+                <ResetPasswordProvider>
+                  <ResetPassword />
+                </ResetPasswordProvider>
+              }></Route>
+            <Route path="/*" element={<Error404 />} />
+          </Route>
+        ) : null}
       </Routes>
     </BrowserRouter>
   );

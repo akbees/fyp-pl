@@ -206,7 +206,7 @@ const Account = () => {
                   variant="contained"
                   size="large"
                   color="secondary"
-                  onClick={() => navigate('/account/update')}>
+                  onClick={() => navigate('update')}>
                   <Typography variant="body1">Update</Typography>
                 </Button>
               </Box>

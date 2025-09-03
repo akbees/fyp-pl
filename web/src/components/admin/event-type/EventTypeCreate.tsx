@@ -121,7 +121,7 @@ const EventTypeCreate = () => {
     });
 
     if (alertProps.mode === 'success') {
-      navigate('/admin/event-type');
+      navigate('/event-type');
     }
   };
 

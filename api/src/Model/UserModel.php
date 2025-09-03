@@ -25,7 +25,13 @@ class UserModel
     {
         try
         {
-            $sql = "SELECT * FROM tbl_user";
+            $sql = "SELECT u.id, CONCAT(u.firstname, ' ', u.lastname) AS 'name', 
+                    u.mobile_no AS mobileNo, u.email, u.is_active AS isActive,  
+                    u.role_id AS roleId, r.user_role AS role, 
+                    u.created_at AS createdAt, u.modified_at AS modifiedAt
+                    FROM tbl_user AS u
+                    INNER JOIN tbl_role AS r
+                    ON u.role_id = r.id";
             $stmt = $this->connection->prepare($sql);
             $result = $stmt->executeQuery()->fetchAllAssociative();
 
@@ -61,7 +67,14 @@ class UserModel
     {
         try
         {
-            $sql = 'SELECT * FROM tbl_user WHERE id = :id';
+            $sql = "SELECT u.id, CONCAT(u.firstname, ' ', u.lastname) AS 'name', 
+                    u.mobile_no AS mobileNo, u.email, u.is_active AS isActive,  
+                    u.role_id AS roleId, r.user_role AS role, 
+                    u.created_at AS createdAt, u.modified_at AS modifiedAt
+                    FROM tbl_user AS u
+                    INNER JOIN tbl_role AS r
+                    ON u.role_id = r.id
+                    WHERE u.id = :id";
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue("id", $id);
             $result = $stmt->executeQuery()->fetchAssociative();
@@ -303,6 +316,45 @@ class UserModel
     }
 
     /**
+     * switch user active status
+     * @param int $id hold the id of the user
+     * @param string $status hold the new active status
+     * @return bool true on success and false on failure
+     */
+    public function switchUserStatus(int $id, string $status): bool
+    {
+        try
+        {
+            $sql = 'UPDATE tbl_user SET 
+                        is_active = :isActive
+                    WHERE id = :id';
+            $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue('id', $id);
+            $stmt->bindValue('isActive', $status);
+            $stmt->executeStatement();
+
+            return true;
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to update user active status: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return false;
+        }
+    }
+
+    /**
      * remove user record by id
      * @param int $id hold the id of the user
      * @return bool true on success and false on failure
@@ -314,9 +366,9 @@ class UserModel
             $sql = 'DELETE FROM tbl_user WHERE id = :id';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue('id', $id);
-            $affectedRowsCount = $stmt->executeStatement();
+            $stmt->executeStatement();
 
-            return ($affectedRowsCount > 0) ? true : false;
+            return true;
         }
         catch (Exception $error)
         {
