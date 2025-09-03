@@ -29,6 +29,42 @@ const EventService = {
     });
   },
 
+  getEventType: async (id: number): Promise<any> => {
+    return await axios.get(API_BASE_URL + '/event/type' + id, {
+      timeout: requestTimeout,
+    });
+  },
+
+  createEventType: async (data: any): Promise<any> => {
+    const token = localStorage.getItem('jwt_token');
+    return await axios.post(API_BASE_URL + '/event-type/add', data, {
+      timeout: requestTimeout,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  },
+
+  updateEventType: async (id: number, data: any): Promise<any> => {
+    const token = localStorage.getItem('jwt_token');
+    return await axios.post(API_BASE_URL + '/event-type/update/' + id, data, {
+      timeout: requestTimeout,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  },
+
+  dropEventType: async (id: any): Promise<any> => {
+    const token = localStorage.getItem('jwt_token');
+    return await axios.get(API_BASE_URL + '/event-type/delete/' + id, {
+      timeout: requestTimeout,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  },
+
   createEvent: async (data: MyEventType): Promise<any> => {
     const token = localStorage.getItem('jwt_token');
     return await axios.post(API_BASE_URL + '/my-event/add', data, {

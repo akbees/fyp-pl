@@ -9,7 +9,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use App\Service\EventService;
 use App\Service\BookingService;;
 
-final class MyEventController extends AbstractController
+final class EventController extends AbstractController
 {
     public function __construct(
         private EventService $eventService,
@@ -54,6 +54,60 @@ final class MyEventController extends AbstractController
         return $this->json(
             $result['data'],
             200
+        );
+    }
+
+    #[Route('/event/type{id}', methods: ['GET'], name: 'event_type_id')]
+    public function eventTypeById(int $id): JsonResponse
+    {
+        $result = $this->eventService->getEventTypeById($id);
+
+        if ($result['error'])
+        {
+            return $this->json(
+                ['message' => $result['message']],
+                500
+            );
+        }
+
+        return $this->json(
+            $result['data'],
+            200
+        );
+    }
+
+    #[Route('/event-type/add', methods: ['POST'], name: 'event_type_create')]
+    public function createEventType(Request $request): JsonResponse
+    {
+        $reqData = json_decode($request->getContent(), true);
+        $result = $this->eventService->AddEventType($reqData);
+
+        return $this->json(
+            ['message' => $result['message']],
+            $result['error'] ? 500 : 200
+        );
+    }
+
+    #[Route('/event-type/update/{id}', methods: ['POST'], name: 'event_type_update')]
+    public function updateEventType(int $id, Request $request): JsonResponse
+    {
+        $reqData = json_decode($request->getContent(), true);
+        $result = $this->eventService->updateEventType($id, $reqData);
+
+        return $this->json(
+            ['message' => $result['message']],
+            $result['error'] ? 500 : 200
+        );
+    }
+
+    #[Route('/event-type/delete/{id}', methods: ['GET'], name: 'event_type_drop')]
+    public function dropEventType(int $id): JsonResponse
+    {
+        $result = $this->eventService->dropEventType($id);
+
+        return $this->json(
+            ['message' => $result['message']],
+            $result['error'] ? 500 : 200
         );
     }
 

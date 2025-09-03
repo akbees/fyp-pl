@@ -546,6 +546,55 @@ class UserService
     }
 
     /**
+     * switch user active status
+     * @param int $id hold the id of the user
+     * @param string $status hold the new active status
+     * @return array
+     * return array key error return bool
+     * return array key message define error
+     */
+    public function switchUserStatus(int $id, string $status): array
+    {
+        try
+        {
+            $isSuccess = $this->userModel->switchUserStatus($id, $status);
+
+            if (!$isSuccess)
+            {
+                return [
+                    'error' => true,
+                    'message' => 'An error occurred!'
+                ];
+            }
+
+            return [
+                'error' => false,
+                'message' => 'User status updated successfully!'
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to update user active status: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!'
+            ];
+        }
+    }
+
+    /**
      * drop user
      * @param int $id hold the id of the user
      * @return array
@@ -558,17 +607,17 @@ class UserService
         {
             $isSuccess = $this->userModel->remove($id);
 
-            if ($isSuccess)
+            if (!$isSuccess)
             {
                 return [
-                    'error' => false,
-                    'message' => 'User removed successfully!'
+                    'error' => true,
+                    'message' => 'An error occurred!'
                 ];
             }
 
             return [
-                'error' => true,
-                'message' => 'Failed to remove user!'
+                'error' => false,
+                'message' => 'User removed successfully!'
             ];
         }
         catch (Exception $error)

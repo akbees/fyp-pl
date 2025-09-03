@@ -92,6 +92,162 @@ class EventModel
     }
 
     /**
+     * fetch event type by id
+     * @param int $id the id of the event type
+     * @return array
+     * on success return array
+     * on failure return empty array
+     */
+    public function getEventTypeById(int $id): array
+    {
+        try
+        {
+            $sql = 'SELECT id, event_type as type, event_type_desc as description 
+                    FROM tbl_event_type
+                    WHERE id = :id';
+            $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue('id', $id);
+            $result = $stmt->executeQuery()->fetchAssociative();
+
+            return (!empty($result)) ? $result : [];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to fetch event type by id: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [];
+        }
+    }
+
+    /**
+     * add new event type
+     * @param array $newEvenType hold the data of the new event type
+     * @return bool true on success and false on failure
+     */
+    public function addEventType(array $newEventType): bool
+    {
+        try
+        {
+            $sql = 'INSERT INTO tbl_event_type
+                    (event_type, event_type_desc)
+                    VALUES 
+                    (:type, :description)';
+            $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue('type', $newEventType['type']);
+            $stmt->bindValue('description', $newEventType['description']);
+
+            $affectedRowsCount = $stmt->executeStatement();
+
+            return ($affectedRowsCount > 0) ? true : false;
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to add new event type: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return false;
+        }
+    }
+
+    /**
+     * update event type
+     * @param int $id hold the id of the event type
+     * @param array $newData hold the new data of the event type
+     * @return bool true on success and false on failure
+     */
+    public function updateEventType(int $id, array $newData): bool
+    {
+        try
+        {
+            $sql = 'UPDATE tbl_event_type
+                    SET event_type = :type,
+                        event_type_desc = :description
+                    WHERE id = :id';
+            $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue('id', $id);
+            $stmt->bindValue('type', $newData['type']);
+            $stmt->bindValue('description', $newData['description']);
+
+            $affectedRowsCount = $stmt->executeStatement();
+
+            return ($affectedRowsCount > 0) ? true : false;
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to update event type: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return false;
+        }
+    }
+
+    /**
+     * delete event type by id
+     * @param int $id hold the id of the event type
+     * @return bool true on success and false on failure
+     */
+    public function dropEventType(int $id): bool
+    {
+        try
+        {
+            $sql = 'DELETE FROM tbl_event_type WHERE id = :id';
+            $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue('id', $id);
+            $affectedRowsCount = $stmt->executeStatement();
+
+            return ($affectedRowsCount > 0) ? true : false;
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to delete event type: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return false;
+        }
+    }
+
+    /**
      * fetch event ticket by id
      * @param int $ticketId this ticket id
      * @return array

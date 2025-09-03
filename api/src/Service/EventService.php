@@ -112,6 +112,198 @@ class EventService
     }
 
     /**
+     * get event type by id
+     * @param int $id the id of the event type
+     * @return array 
+     * return array key error return bool
+     * return array key message define error
+     * return array key data return event type data
+     */
+    public function getEventTypeById(int $id): array
+    {
+        try
+        {
+            $result = $this->eventModel->getEventTypeById($id);
+            if (empty($result))
+            {
+                return [
+                    'error' => true,
+                    'message' => "Event type not found"
+                ];
+            }
+
+            return [
+                'error' => false,
+                'data' => $result
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to retrieve event type by id: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!',
+            ];
+        }
+    }
+
+    /**
+     * add new event type
+     * @return array 
+     * return array key error return bool
+     * return array key message define error
+     */
+    public function addEventType($newData): array
+    {
+        try
+        {
+            $result = $this->eventModel->addEventType($newData);
+
+            if ($result)
+            {
+                return [
+                    'error' => false,
+                    'message' => 'new event type added successfully'
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => 'internal server error occurred'
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to add new event types: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!',
+            ];
+        }
+    }
+
+    /**
+     * update new event type
+     * @param int $id hold the id of the event type
+     * @param array $newData hold the new data of the event type
+     * @return array 
+     * return array key error return bool
+     * return array key message define error
+     */
+    public function updateEventType(int $id, array $newData): array
+    {
+        try
+        {
+            $result = $this->eventModel->updateEventType($id, $newData);
+
+            if ($result)
+            {
+                return [
+                    'error' => false,
+                    'message' => 'Event type updated successfully'
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => 'internal server error occurred'
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to update event type: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!',
+            ];
+        }
+    }
+
+    /**
+     * delete event type
+     * @param $id the event type id
+     * @return array 
+     * return array key error return bool
+     * return array key message define error
+     */
+    public function dropEventType($id): array
+    {
+        try
+        {
+            $result = $this->eventModel->dropEventType($id);
+
+            if ($result)
+            {
+                return [
+                    'error' => false,
+                    'message' => 'Event type deleted successfully'
+                ];
+            }
+
+            return [
+                'error' => true,
+                'message' => 'internal server error occurred'
+            ];
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to drop event type: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return [
+                'error' => true,
+                'message' => 'Internal server error!',
+            ];
+        }
+    }
+
+    /**
      * get event ticket By Id
      * @param int $ticketId the ticket id
      * @return array 

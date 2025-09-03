@@ -15,9 +15,9 @@ import {StyledLinkNav, StyledLinkMenu} from '../../theme/StyledLink';
 import {AuthContext} from '../../service/AuthProvider';
 
 const pages = [
-  {id: 1, label: 'admin', path: '/admin'},
+  {id: 1, label: 'dashboard', path: '/admin'},
   {id: 2, label: 'users', path: '/admin/user'},
-  {id: 3, label: 'events', path: '/admin/event'},
+  {id: 4, label: 'event-type', path: '/admin/event-type'},
   {id: 5, label: 'system logs', path: '/admin/log'},
 ];
 const userLinks = [{id: 1, label: 'account', path: 'account'}];
