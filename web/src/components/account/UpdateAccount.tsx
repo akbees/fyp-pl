@@ -1,6 +1,5 @@
 import {Box, Button, Card, Container, TextField, Typography} from '@mui/material';
 import CircularLoader from '../shared/CircularLoader';
-import {useNavigate} from 'react-router';
 import {ChangeEvent, FormEvent, useContext, useEffect, useState} from 'react';
 import UserService, {User} from '../../service/UserService';
 import {LoaderContext} from '../../service/LoaderProvider';
@@ -54,7 +53,6 @@ type UpdateAccountFormProps = {
 };
 
 const UpdateAccountForm = ({userData}: UpdateAccountFormProps) => {
-  const navigate = useNavigate();
   const {switchLoader} = useContext(LoaderContext);
   const {refreshToken} = useContext(AuthContext);
   const [formData, setFormData] = useState<FormDataType>(FormDataDefault);

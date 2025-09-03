@@ -27,7 +27,7 @@ const ConfirmDialog = (props: ConfirmDialogProps) => {
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-description"
         slots={{backdrop: StyledBackDrop}}>
-        <DialogTitle id="alert-dialog-title" sx={{color: 'info.light'}}>
+        <DialogTitle id="alert-dialog-title" sx={{width: 300, color: 'info.light'}}>
           {title}
         </DialogTitle>
         <DialogContent>

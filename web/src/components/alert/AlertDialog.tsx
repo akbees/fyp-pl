@@ -56,7 +56,9 @@ const AlertDialog = (props: AlertDialogProps) => {
           {title}
         </DialogTitle>
         <DialogContent>
-          <DialogContentText id="alert-dialog-description" sx={{color: 'primary.light'}}>
+          <DialogContentText
+            id="alert-dialog-description"
+            sx={{width: 300, color: 'primary.light'}}>
             {message}
           </DialogContentText>
         </DialogContent>
