@@ -31,7 +31,8 @@ class EventModel
 	                FROM tbl_event AS t1
                     INNER JOIN tbl_event_type AS t2
                     ON t1.event_type =  t2.id
-                    WHERE t1.status = 1';
+                    WHERE t1.status = 1
+                    ORDER BY date';
             $stmt = $this->connection->prepare($sql);
             $result = $stmt->executeQuery()->fetchAllAssociative();
 
@@ -254,12 +255,14 @@ class EventModel
      * on success return array
      * on failure return empty array
      */
-    public function getTicketById(): array
+    public function getTicketById($ticketId): array
     {
         try
         {
-            $sql = 'SELECT id, event_id as eventId, ticket_type as ticketType, ticket_price as ticketPrice, quantity FROM tbl_ticket_type';
+            $sql = 'SELECT id, event_id as eventId, ticket_type as ticketType, ticket_price as ticketPrice, quantity FROM tbl_ticket_type
+                    WHERE id = :ticketId';
             $stmt = $this->connection->prepare($sql);
+            $stmt->bindValue('ticketId', $ticketId);
             $result = $stmt->executeQuery()->fetchAssociative();
 
             return (!empty($result)) ? $result : [];
@@ -441,7 +444,8 @@ class EventModel
 	                FROM tbl_event AS t1
                     INNER JOIN tbl_event_type AS t2
                     ON t1.event_type =  t2.id
-                    WHERE t1.user_id = :orgUserId';
+                    WHERE t1.user_id = :orgUserId
+                    ORDER BY date';
             $stmt = $this->connection->prepare($sql);
             $stmt->bindValue('orgUserId', $orgUserId);
             $result = $stmt->executeQuery()->fetchAllAssociative();

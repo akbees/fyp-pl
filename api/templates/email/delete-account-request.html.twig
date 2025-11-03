@@ -40,10 +40,10 @@
           <ul>
             <li style="color: #c2afe9">
               <strong>Name: </strong>
-              {{ firstname | capitalize ~ ' ' ~ lastname | capitalize }}
+              {{ name | title }}
             </li>
             <li style="color: #c2afe9"><strong>Email: </strong>{{ userEmail }}</li>
-            <li style="color: #c2afe9"><strong>Mobile No: </strong>{{ mobile_no }}</li>
+            <li style="color: #c2afe9"><strong>Mobile No: </strong>{{ mobileNo }}</li>
             <li style="color: #c2afe9">
               <strong>Requested At: </strong>
               {{ requestedAt | date('h:i a') }} on {{ requestedAt | date('d F Y') }}
