@@ -833,7 +833,7 @@ const UpdateMyEventForm = ({myEvent, eventTypeList}: UpdateMyEventFormProps) => 
 
               <Grid size={12}>
                 <Button type="submit" variant="contained" color="primary" fullWidth>
-                  create event
+                  update event
                 </Button>
               </Grid>
             </Grid>

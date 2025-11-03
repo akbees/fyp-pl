@@ -67,10 +67,9 @@ const ContactUs = () => {
           const newError = {error: true, message: error.message};
           formErrors = {...formErrors, [error.path]: newError};
         });
-
-        setFormError(formErrors);
       });
 
+    setFormError(formErrors);
     if (validation === undefined) {
       return;
     }
@@ -93,15 +92,16 @@ const ContactUs = () => {
     event.preventDefault();
 
     try {
-      switchLoader(true);
       const validFormData = await formValidation();
       if (validFormData === undefined) {
         return;
       }
 
+      switchLoader(true);
       const response = await AppService.sentMessage(validFormData);
       if (response.status === 200) {
         switchLoader(false);
+        setFormData(FormDataDefault);
         setAlertProps({
           isVisible: true,
           mode: 'success',

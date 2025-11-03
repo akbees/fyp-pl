@@ -187,7 +187,7 @@ const EventTypeCreate = () => {
             />
 
             <Button type="submit" variant="contained" color="primary">
-              Update
+              Create
             </Button>
           </Card>
         </Box>

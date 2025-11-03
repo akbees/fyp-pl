@@ -212,7 +212,7 @@ const EventTypeUpdate = () => {
                 paddingX: '15px',
               }}>
               <Typography variant="h5" align="center">
-                Create Event Type Form
+                Update Event Type Form
               </Typography>
 
               {formError.form.error ? (

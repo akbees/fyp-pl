@@ -28,6 +28,7 @@ type TicketType = {ticketId: number; ticketType: string; price: string; quantity
 type MyEventType = {
   id: string;
   title: string;
+  status: number;
   address: string;
   location: {lat: number; lng: number};
   date: string;
@@ -194,6 +195,29 @@ const ViewMyEvent = () => {
                     elevation={0}
                     sx={{backgroundColor: 'background.alternate', p: 3}}>
                     <Typography variant="h5">{'details'}</Typography>
+
+                    <Box sx={{display: 'flex', justifyContent: 'flex-start'}}>
+                      <Typography
+                        variant="body1"
+                        sx={{
+                          fontSize: '1rem',
+                          textTransform: 'capitalize',
+                          fontWeight: 'bold',
+                          mr: 1,
+                        }}>
+                        {'status: '}
+                      </Typography>
+
+                      <Typography
+                        variant="body1"
+                        sx={{
+                          fontSize: '1rem',
+                          color: 'primary.light',
+                          textTransform: 'capitalize',
+                        }}>
+                        {myEvent.status === 1 ? 'active' : 'inactive'}
+                      </Typography>
+                    </Box>
 
                     <Box sx={{display: 'flex', justifyContent: 'flex-start'}}>
                       <Typography

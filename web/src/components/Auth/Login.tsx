@@ -11,7 +11,7 @@ import Container from '@mui/material/Container';
 import StyledLink from '../../theme/StyledLink';
 import {ChangeEvent, FormEvent, useContext, useState} from 'react';
 import * as YupFormValidator from 'yup';
-import {UserLoginCredential} from '../../service/UserService';
+import UserService, {UserLoginCredential} from '../../service/UserService';
 import {AuthContext} from '../../service/AuthProvider';
 import {LoaderContext} from '../../service/LoaderProvider';
 import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined';
@@ -23,19 +23,23 @@ type LoginFormErrorType = {
   form: {error: boolean; message: string};
 };
 
+const FormDataDefault = {
+  username: 'admin@mailto.com',
+  password: 'secretKey',
+};
+
+const FormErrorDefault = {
+  username: {error: false, message: ''},
+  password: {error: false, message: ''},
+  form: {error: false, message: ''},
+};
+
 const Login = () => {
   const {switchLoader} = useContext(LoaderContext);
   const {login} = useContext(AuthContext);
-  const [showPassword, setShowPassword] = useState(false);
-  const [formData, setFormData] = useState<UserLoginCredential>({
-    username: 'organizer@mailto.com',
-    password: 'secretKey',
-  });
-  const [formError, setFormError] = useState<LoginFormErrorType>({
-    username: {error: false, message: ''},
-    password: {error: false, message: ''},
-    form: {error: false, message: ''},
-  });
+  const [showPassword, setShowPassword] = useState<boolean>(false);
+  const [formData, setFormData] = useState<UserLoginCredential>(FormDataDefault);
+  const [formError, setFormError] = useState<LoginFormErrorType>(FormErrorDefault);
 
   const formValidationSchema = YupFormValidator.object({
     username: YupFormValidator.string()
@@ -43,23 +47,26 @@ const Login = () => {
       .matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'invalid email'),
     password: YupFormValidator.string()
       .required('password is required')
-      .min(6, 'at least 6 characters required'),
+      .min(8, 'at least 8 characters required'),
   });
 
   const formValidation = async (): Promise<undefined | UserLoginCredential> => {
+    let newFormErrors = FormErrorDefault;
     const validation = await formValidationSchema
       .validate(formData, {abortEarly: false})
       .catch(errors => {
         errors.inner.forEach((error: any) => {
           const newError = {error: true, message: error.message};
-          setFormError(prev => ({...prev, [error.path]: newError}));
+          newFormErrors = {...newFormErrors, [error.path]: newError};
         });
       });
 
     if (validation === undefined) {
+      setFormError(newFormErrors);
       return;
     }
 
+    setFormError(newFormErrors);
     return validation;
   };
 
@@ -72,48 +79,51 @@ const Login = () => {
   // called when login form is submitted
   const formSubmitHandler = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setFormError({
-      username: {error: false, message: ''},
-      password: {error: false, message: ''},
-      form: {error: false, message: ''},
-    });
 
-    // validating the form input
-    const validCredentials = await formValidation();
+    try {
+      // validating the form input
+      const validCredentials = await formValidation();
 
-    if (validCredentials == undefined) {
-      // check if credentials are valid
-      return;
-    }
+      if (validCredentials == undefined) {
+        // check if credentials are valid
+        return;
+      }
 
-    switchLoader(true);
-    const response: any = await login(validCredentials);
+      switchLoader(true);
+      const response = await UserService.userLogin(validCredentials);
 
-    if (response.status === 200 && response.isAdmin) {
-      window.location.replace('/admin');
-    }
-
-    if (response.status === 200 && !response.isAdmin) {
-      window.location.replace('/');
-    }
-
-    if (response.status > 400) {
+      if (response.status === 200) {
+        switchLoader(false);
+        const token = response.data.token;
+        localStorage.setItem('jwt_token', token);
+        window.location.replace('/');
+      }
+    } catch (error: any) {
       switchLoader(false);
+      if (error.response.status === 401) {
+        setFormError(prev => ({
+          ...prev,
+          form: {error: true, message: error.response.data.message},
+        }));
+
+        return;
+      }
+
+      if (error.response.status === 500) {
+        setFormError(prev => ({
+          ...prev,
+          form: {error: true, message: error.response.data.message},
+        }));
+
+        return;
+      }
+
       setFormError(prev => ({
         ...prev,
-        form: {error: true, message: response.response.data.message},
+        form: {error: true, message: 'An error occurred'},
       }));
-
       return;
     }
-
-    setFormError(prev => ({
-      ...prev,
-      form: {error: true, message: 'An error occurred'},
-    }));
-
-    switchLoader(false);
-    return;
   };
 
   return (

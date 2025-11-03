@@ -13,7 +13,7 @@ const OTPVerificationForm = () => {
   const {validateOTP, setStep, email, setOtp} = useContext(ResetPasswordContext);
   const {switchLoader} = useContext(LoaderContext);
   const navigate = useNavigate();
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState<string>('');
   const [formError, setFormError] = useState<FormErrorType>({
     otp: {error: false, message: ''},
     form: {error: false, message: ''},
@@ -42,9 +42,17 @@ const OTPVerificationForm = () => {
       }
     } catch (error: any) {
       switchLoader(false);
+      if (error.response.status == 500) {
+        setFormError(prev => ({
+          ...prev,
+          form: {error: true, message: error.response.data.message},
+        }));
+        return;
+      }
+
       setFormError(prev => ({
         ...prev,
-        form: {error: true, message: error.response.data.message},
+        form: {error: true, message: 'an error occurred'},
       }));
     }
   };
@@ -70,7 +78,7 @@ const OTPVerificationForm = () => {
               Validate OTP
             </Typography>
             <Typography variant="body1" align="center" color="info">
-              verification PIN was sent via SMS
+              verification code was sent via SMS
             </Typography>
 
             {formError.form.error ? (

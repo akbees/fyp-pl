@@ -14,8 +14,8 @@ const FindAccountForm = () => {
   const {findAccount, setStep, setEmail} = useContext(ResetPasswordContext);
   const {switchLoader} = useContext(LoaderContext);
   const navigate = useNavigate();
-  const [inputValue, setInputValue] = useState('organizer@mailto.com');
-  const [emailError, setEmailError] = useState('');
+  const [inputValue, setInputValue] = useState<string>('organizer@mailto.com');
+  const [emailError, setEmailError] = useState<string>('');
   const [formError, setFormError] = useState<FormErrorType>({
     email: {error: false, message: ''},
     form: {error: false, message: ''},
@@ -36,6 +36,7 @@ const FindAccountForm = () => {
       return;
     }
 
+    setEmailError('');
     return validation;
   };
 
@@ -46,13 +47,13 @@ const FindAccountForm = () => {
   const handleFormSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const validInput = await emailValidation();
-
-    if (validInput === undefined) {
-      return;
-    }
-
     try {
+      const validInput = await emailValidation();
+
+      if (validInput === undefined) {
+        return;
+      }
+
       switchLoader(true);
       const response: any = await findAccount({email: validInput});
 
@@ -63,9 +64,17 @@ const FindAccountForm = () => {
       }
     } catch (error: any) {
       switchLoader(false);
+      if (error.response.status == 500) {
+        setFormError(prev => ({
+          ...prev,
+          form: {error: true, message: error.response.data.message},
+        }));
+        return;
+      }
+
       setFormError(prev => ({
         ...prev,
-        form: {error: true, message: error.response.data.message},
+        form: {error: true, message: 'an error occurred'},
       }));
     }
   };
