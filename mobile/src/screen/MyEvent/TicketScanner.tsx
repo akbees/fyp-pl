@@ -7,11 +7,9 @@ import {
   useCameraPermission,
   useCodeScanner,
 } from 'react-native-vision-camera';
-import {colors, colorStyles, layoutStyles, textStyles} from '../../style';
-import TicketDetail from './TicketDetail';
+import {colors, colorStyles, layoutStyles} from '../../style';
 import EventService from '../../service/EventService';
 import {LoaderContext} from '../../service/LoaderProvider';
-import {TicketDataType} from '../../navigation/MyEventStackNavigation';
 import MatIcon from 'react-native-vector-icons/MaterialIcons';
 
 const TicketScanner = ({route, navigation}: any) => {
@@ -89,21 +87,24 @@ const TicketScanner = ({route, navigation}: any) => {
   return (
     <ScrollView contentContainerStyle={{flexGrow: 1}}>
       <View style={layoutStyles.container}>
-        <View style={[layoutStyles.row, layoutStyles.boxVCenter, {marginTop: 10}]}>
-          <Button
-            title="Ticket Scanner"
-            color={colors.primary.main}
-            onPress={() => activateScanner()}
-          />
-        </View>
+        {!isCamActive ? (
+          <View style={[layoutStyles.column, layoutStyles.boxVCenter, {flex: 1}]}>
+            {error !== '' ? (
+              <View style={[layoutStyles.column, layoutStyles.boxHCenter]}>
+                <MatIcon
+                  name="report-gmailerrorred"
+                  style={[styles.cardIcon, colorStyles.error]}
+                />
+                <Text style={styles.errorMessage}>{error}</Text>
+              </View>
+            ) : null}
+            
+            <View style={[layoutStyles.row, layoutStyles.boxVCenter]}>
+              <Pressable onPress={() => activateScanner()}>
+                <Text style={styles.scanBtn}>Scan Ticket</Text>
+              </Pressable>
+            </View>
 
-        {error !== '' ? (
-          <View style={[layoutStyles.column, layoutStyles.boxHCenter]}>
-            <MatIcon
-              name="report-gmailerrorred"
-              style={[styles.cardIcon, colorStyles.error]}
-            />
-            <Text style={styles.errorMessage}>{error}</Text>
           </View>
         ) : null}
 
@@ -127,6 +128,14 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  scanBtn: {
+    fontWeight: 'bold',
+    fontSize: 30,
+    backgroundColor: colors.secondary.main,
+    borderRadius: 8,
+    padding: 8,
+    margin: 10,
   },
   errorMessage: {
     display: 'flex',

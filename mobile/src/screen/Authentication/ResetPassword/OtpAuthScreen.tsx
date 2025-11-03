@@ -9,7 +9,7 @@ const OtpAuthScreen = ({navigation, route}: any) => {
   const {switchLoader} = useContext(LoaderContext);
   const [otpValue, setOtpValue] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
-  const [otpMessage, setOtpMessage] = useState('Check your inbox for verification pin');
+  const [otpMessage, setOtpMessage] = useState('Check your inbox for verification code');
 
   // handle user input
   const inputHandler = (value: string) => {
@@ -27,7 +27,7 @@ const OtpAuthScreen = ({navigation, route}: any) => {
 
       if (response.status === 200) {
         switchLoader(false);
-        setOtpMessage('Check your inbox for verification pin');
+        setOtpMessage('Check your inbox for verification code');
       }
     } catch (error: any) {
       switchLoader(false);

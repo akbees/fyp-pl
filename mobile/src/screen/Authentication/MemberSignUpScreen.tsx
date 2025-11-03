@@ -11,6 +11,7 @@ import {
   Pressable,
   KeyboardAvoidingView,
   ScrollView,
+  TouchableOpacity,
 } from 'react-native';
 import {RootStackNavParamList} from '../../navigation/RootStackNavigation';
 import * as YupFormValidator from 'yup';
@@ -18,6 +19,7 @@ import {LoaderContext} from '../../service/LoaderProvider';
 import {colors, colorStyles, formStyles, layoutStyles, textStyles} from '../../style';
 import UserService from '../../service/UserService';
 import CustomAlert, {AlertMode, CustomAlertProps} from '../../component/CustomAlert';
+import Feather from 'react-native-vector-icons/Feather';
 
 type FormInputType = {
   firstname: string;
@@ -42,8 +44,8 @@ const MemberSignUpScreen = () => {
   const [formData, setFormData] = useState<FormInputType>({
     firstname: 'John',
     lastname: 'Murphy',
-    mobileNo: '58283757',
-    email: 'john.murphy@mailto.com',
+    mobileNo: '59258224',
+    email: 'tiparess17@gmail.com',
     password: 'secretKey',
   });
   const [formError, setFormError] = useState<FormErrorType>({
@@ -60,19 +62,20 @@ const MemberSignUpScreen = () => {
     title: '',
     message: '',
   });
+  const [showPassword, setShowPassword] = useState(false);
 
   const formValidationSchema = YupFormValidator.object({
-    firstname: YupFormValidator.string().required('email is required'),
-    lastname: YupFormValidator.string().required('email is required'),
+    firstname: YupFormValidator.string().required('firstname is required'),
+    lastname: YupFormValidator.string().required('lastname is required'),
     mobileNo: YupFormValidator.string()
-      .required('email is required')
+      .required('mobile no is required')
       .matches(/^\d{8}$/, 'accept 8 numbers only'),
     email: YupFormValidator.string()
       .required('email is required')
       .matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'invalid email'),
     password: YupFormValidator.string()
       .required('password is required')
-      .min(6, 'at least 6 characters required'),
+      .min(8, 'at least 8 characters required'),
   });
 
   const formValidation = async (): Promise<undefined | FormInputType> => {
@@ -253,15 +256,32 @@ const MemberSignUpScreen = () => {
 
               <View style={formStyles.row}>
                 <Text style={formStyles.label}>Password</Text>
-                <TextInput
+                <View
                   style={
-                    formError.password.error ? formStyles.inputError : formStyles.input
-                  }
-                  placeholder="Password"
-                  secureTextEntry
-                  value={formData.password}
-                  onChangeText={newText => inputHandler(newText, 'password')}
-                />
+                    formError.password.error
+                      ? formStyles.passwordErrorWrap
+                      : formStyles.passwordWrap
+                  }>
+                  <TextInput
+                    style={
+                      formError.password.error
+                        ? formStyles.inputPasswordError
+                        : formStyles.inputPassword
+                    }
+                    placeholder="Password"
+                    secureTextEntry={!showPassword}
+                    value={formData.password}
+                    onChangeText={newText => inputHandler(newText, 'password')}
+                  />
+                  <TouchableOpacity
+                    style={layoutStyles.boxVCenter}
+                    onPress={() => setShowPassword(!showPassword)}>
+                    <Feather
+                      name={showPassword ? 'eye' : 'eye-off'}
+                      style={formStyles.passwordIcon}
+                    />
+                  </TouchableOpacity>
+                </View>
                 {formError.password.error ? (
                   <Text style={formStyles.errorMessage}>
                     {formError.password.message}

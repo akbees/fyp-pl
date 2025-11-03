@@ -69,6 +69,7 @@ const UpdateAccountScreen = ({navigation}: any) => {
   const [formData, setFormData] = useState<FormDataType>(FormDataDefault);
   const [formError, setFormError] = useState<FormErrorType>(FormErrorDefault);
   const [alertProps, setAlertProps] = useState(AlertDialogDefault);
+  const [isNewData, setIsNewData] = useState<boolean>(false);
 
   useEffect(() => {
     if (userDetail.id !== undefined) {
@@ -81,6 +82,10 @@ const UpdateAccountScreen = ({navigation}: any) => {
       });
     }
   }, []);
+
+  useEffect(() => {
+    setIsNewData(JSON.stringify(userDetail) !== JSON.stringify(formData));
+  }, [formData]);
 
   const clearFormError = (): void => {
     // clearing old errors
@@ -283,6 +288,7 @@ const UpdateAccountScreen = ({navigation}: any) => {
                     <View style={formStyles.row}>
                       <Button
                         title="Update"
+                        disabled={!isNewData}
                         color={colors.primary.main}
                         onPress={() => submitInput()}
                       />
