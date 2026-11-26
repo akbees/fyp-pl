@@ -1,5 +1,5 @@
 import {createContext, FC, PropsWithChildren, useEffect, useState} from 'react';
-import UserService, {UserLoginCredential} from './UserService';
+import {UserLoginCredential} from './UserService';
 import {jwtDecode} from 'jwt-decode';
 
 type UserDataType = {username: string; role: string};
@@ -7,7 +7,6 @@ type UserDataType = {username: string; role: string};
 export type AuthContextType = {
   isLoggedIn: boolean;
   userData: UserDataType;
-  login: (credential: UserLoginCredential) => Promise<any>;
   clearUserData: () => void;
   refreshToken: (token: string) => void;
 };
@@ -41,33 +40,13 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
     }
   }, []);
 
-  const login = async (credentials: UserLoginCredential): Promise<any> => {
-    try {
-      const response = await UserService.userLogin(credentials);
-
-      if (response.status === 200) {
-        const token = response.data.token;
-        localStorage.setItem('jwt_token', token);
-        const decode: {username: string; roles: string[]} = jwtDecode(token);
-
-        setIsLoggedIn(true);
-        setUserData({username: decode.username, role: decode.roles[0]});
-
-        return {
-          status: response.status,
-          isAdmin: decode.roles[0] === 'ROLE_ADMIN' ? true : false,
-        };
-      }
-    } catch (error: any) {
-      return error;
-    }
-  };
-
   // clear user data and token from localstorage
   const clearUserData = (): void => {
-    localStorage.removeItem('jwt_token');
     setIsLoggedIn(false);
     setUserData({username: 'Guest', role: 'Guest'});
+    localStorage.removeItem('jwt_token');
+
+    window.location.href = '/login';
   };
 
   // replace token with a new valid token
@@ -78,7 +57,6 @@ const AuthProvider: FC<PropsWithChildren> = ({children}: PropsWithChildren) => {
   const AuthContextValue: AuthContextType = {
     isLoggedIn: isLoggedIn,
     userData: userData,
-    login: login,
     clearUserData: clearUserData,
     refreshToken: refreshToken,
   };

@@ -25,6 +25,17 @@ type FormErrorType = {
   form: {error: boolean; message: string};
 };
 
+const FormDataDefault = {
+  password: 'secretKey',
+  confirmPassword: 'secretKey',
+};
+
+const FormErrorDefault = {
+  password: {error: false, message: ''},
+  confirmPassword: {error: false, message: ''},
+  form: {error: false, message: ''},
+};
+
 const AlertDialogDefault: AlertDialogProps = {
   isVisible: false,
   mode: 'success',
@@ -36,42 +47,38 @@ const NewPasswordForm = () => {
   const {resetPassword, email, otp} = useContext(ResetPasswordContext);
   const {switchLoader} = useContext(LoaderContext);
   const navigate = useNavigate();
-  const [alertProps, setAlertProps] = useState(AlertDialogDefault);
-  const [showPassword, setShowPassword] = useState(false);
-  const [showCPassword, setShowCPassword] = useState(false);
-  const [formInput, setFormInput] = useState<FormInputType>({
-    password: 'secretKey',
-    confirmPassword: 'secretKey',
-  });
-  const [formError, setFormError] = useState<FormErrorType>({
-    password: {error: false, message: ''},
-    confirmPassword: {error: false, message: ''},
-    form: {error: false, message: ''},
-  });
+  const [alertProps, setAlertProps] = useState<AlertDialogProps>(AlertDialogDefault);
+  const [showPassword, setShowPassword] = useState<boolean>(false);
+  const [showCPassword, setShowCPassword] = useState<boolean>(false);
+  const [formInput, setFormInput] = useState<FormInputType>(FormDataDefault);
+  const [formError, setFormError] = useState<FormErrorType>(FormErrorDefault);
 
   const formValidationSchema = YupFormValidator.object({
     password: YupFormValidator.string()
       .required('password is required')
-      .min(6, 'at least 6 characters required'),
+      .min(8, 'at least 8 characters required'),
     confirmPassword: YupFormValidator.string()
       .required('Please confirm your password')
       .oneOf([YupFormValidator.ref('password')], 'Passwords must match'),
   });
 
   const formValidation = async (): Promise<undefined | FormInputType> => {
+    let newFormErrors = FormErrorDefault;
     const validation = await formValidationSchema
       .validate(formInput, {abortEarly: false})
       .catch(errors => {
         errors.inner.forEach((error: any) => {
           const newError = {error: true, message: error.message};
-          setFormError(prev => ({...prev, [error.path]: newError}));
+          newFormErrors = {...newFormErrors, [error.path]: newError};
         });
       });
 
     if (validation === undefined) {
+      setFormError(newFormErrors);
       return;
     }
 
+    setFormError(newFormErrors);
     return validation;
   };
 
@@ -82,19 +89,14 @@ const NewPasswordForm = () => {
 
   const handleFormSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setFormError({
-      password: {error: false, message: ''},
-      confirmPassword: {error: false, message: ''},
-      form: {error: false, message: ''},
-    });
-
-    const validInput = await formValidation();
-
-    if (validInput === undefined) {
-      return;
-    }
 
     try {
+      const validInput = await formValidation();
+
+      if (validInput === undefined) {
+        return;
+      }
+
       switchLoader(true);
       const response: any = await resetPassword({
         email: email,
@@ -113,9 +115,17 @@ const NewPasswordForm = () => {
       }
     } catch (error: any) {
       switchLoader(false);
+      if (error.response.status == 500) {
+        setFormError(prev => ({
+          ...prev,
+          form: {error: true, message: error.response.data.message},
+        }));
+        return;
+      }
+
       setFormError(prev => ({
         ...prev,
-        form: {error: true, message: error.response.data.message},
+        form: {error: true, message: 'an error occurred'},
       }));
     }
   };

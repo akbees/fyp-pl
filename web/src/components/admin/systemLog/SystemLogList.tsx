@@ -84,20 +84,26 @@ const SystemLogTable = ({systemLogList}: SystemLogTablePropsType) => {
                       backgroundColor: 'rgba(22, 22, 22, 1)',
                     },
                   }}>
-                  <TableCell align="center">{row.levelCode}</TableCell>
-                  <TableCell align="center">{row.levelName}</TableCell>
-                  <TableCell align="center">{row.channel}</TableCell>
-                  <TableCell align="left" width={150}>
+                  <TableCell align="center" width={20}>
+                    {row.levelCode}
+                  </TableCell>
+                  <TableCell align="center" width={40}>
+                    {row.levelName}
+                  </TableCell>
+                  <TableCell align="center" width={40}>
+                    {row.channel}
+                  </TableCell>
+                  <TableCell align="left" width={200}>
                     {row.message}
                   </TableCell>
-                  <TableCell align="center" width={150}>
+                  <TableCell align="center" width={100}>
                     {row.occurredAt}
                   </TableCell>
-                  <TableCell align="center" width={155}>
+                  <TableCell align="center" width={80}>
                     <Button
                       variant="contained"
                       color="info"
-                      onClick={() => navigate(`/admin/log/${row.id}`)}>
+                      onClick={() => navigate(`/log/${row.id}`)}>
                       view
                     </Button>
                   </TableCell>

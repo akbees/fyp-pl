@@ -350,20 +350,20 @@ class UserService
             {
                 return [
                     'error' => false,
-                    'message' => 'New user added successfully!'
+                    'message' => 'New user registered successfully!'
                 ];
             }
 
             return [
                 'error' => true,
-                'message' => 'Failed to add new user!'
+                'message' => 'Failed to register new user!'
             ];
         }
         catch (Exception $error)
         {
             $this->logger->log(
                 500,
-                'failed to add user: ' . $error->getMessage(),
+                'failed to register new user: ' . $error->getMessage(),
                 [
                     'context' => [
                         'code' => $error->getCode(),

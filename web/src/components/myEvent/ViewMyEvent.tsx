@@ -28,6 +28,7 @@ type TicketType = {ticketId: number; ticketType: string; price: string; quantity
 type MyEventType = {
   id: string;
   title: string;
+  status: number;
   address: string;
   location: {lat: number; lng: number};
   date: string;
@@ -77,6 +78,36 @@ const ViewMyEvent = () => {
   const toggleTabDisplay = (event: React.MouseEvent<HTMLElement>, value: string) => {
     event.preventDefault();
     setTabDisplay(prev => (value === '' ? prev : value));
+  };
+
+  const getHtmlDesc = (desc: string) => {
+    return `
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style> 
+          body {
+            font-family: Arial;
+            padding: 10px;
+            background-color: rgb(20, 20, 20);
+            color:'#c2afe9';
+            padding:0; margin:0;
+            height:auto;
+          }
+          img {            
+            max-width: 100%;
+            height: auto;
+            display: block;
+          }
+        </style>
+      </head>
+      <body>
+        ${desc !== null ? desc : 'no description'}
+      </body>
+    </html>
+  `;
   };
 
   return (
@@ -204,6 +235,29 @@ const ViewMyEvent = () => {
                           fontWeight: 'bold',
                           mr: 1,
                         }}>
+                        {'status: '}
+                      </Typography>
+
+                      <Typography
+                        variant="body1"
+                        sx={{
+                          fontSize: '1rem',
+                          color: 'primary.light',
+                          textTransform: 'capitalize',
+                        }}>
+                        {myEvent.status === 1 ? 'active' : 'inactive'}
+                      </Typography>
+                    </Box>
+
+                    <Box sx={{display: 'flex', justifyContent: 'flex-start'}}>
+                      <Typography
+                        variant="body1"
+                        sx={{
+                          fontSize: '1rem',
+                          textTransform: 'capitalize',
+                          fontWeight: 'bold',
+                          mr: 1,
+                        }}>
                         {'address: '}
                       </Typography>
 
@@ -319,7 +373,11 @@ const ViewMyEvent = () => {
                         {'description'}
                       </Typography>
 
-                      <div dangerouslySetInnerHTML={{__html: myEvent.description}} />
+                      <div
+                        dangerouslySetInnerHTML={{
+                          __html: getHtmlDesc(myEvent.description),
+                        }}
+                      />
                     </Box>
                   </Paper>
                 </Grid>

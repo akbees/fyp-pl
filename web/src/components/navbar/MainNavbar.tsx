@@ -79,13 +79,7 @@ const MainNavbar = () => {
 
   const logoutHandler = (event: MouseEvent) => {
     event.preventDefault();
-
     clearUserData();
-
-    // check is token is null before navigating to login
-    if (localStorage.getItem('jwt_token') == null) {
-      window.location.href = '/login';
-    }
   };
 
   const navigateTo = (route: string) => {
@@ -164,7 +158,12 @@ const MainNavbar = () => {
               {userLinks.map((link, index) => {
                 if (link.access.includes(userData.role)) {
                   return (
-                    <StyledLinkMenu key={index} onClick={() => navigateTo(link.path)}>
+                    <StyledLinkMenu
+                      key={index}
+                      onClick={() => {
+                        handleCloseUserMenu();
+                        navigateTo(link.path);
+                      }}>
                       {link.label}
                     </StyledLinkMenu>
                   );
@@ -213,7 +212,12 @@ const MainNavbar = () => {
               {pages.map((link, index) => {
                 if (link.access.includes(userData.role)) {
                   return (
-                    <StyledLinkMenu key={index} onClick={() => navigateTo(link.path)}>
+                    <StyledLinkMenu
+                      key={index}
+                      onClick={() => {
+                        handleCloseNavMenu();
+                        navigateTo(link.path);
+                      }}>
                       {link.label}
                     </StyledLinkMenu>
                   );
@@ -222,7 +226,12 @@ const MainNavbar = () => {
               })}
               <Divider />
               {userLinks.map((link, index) => (
-                <StyledLinkMenu key={index} onClick={() => navigateTo(link.path)}>
+                <StyledLinkMenu
+                  key={index}
+                  onClick={() => {
+                    handleCloseNavMenu();
+                    navigateTo(link.path);
+                  }}>
                   {link.label}
                 </StyledLinkMenu>
               ))}

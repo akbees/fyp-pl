@@ -35,6 +35,23 @@ type FormInputType = {
   password: string;
 };
 
+const FormDataDefault = {
+  firstname: 'John',
+  lastname: 'Murphy',
+  mobileNo: '58283757',
+  email: 'john.murphy@mailto.com',
+  password: 'secretKey',
+};
+
+const FormErrorDefault = {
+  firstname: {error: false, message: ''},
+  lastname: {error: false, message: ''},
+  mobileNo: {error: false, message: ''},
+  email: {error: false, message: ''},
+  password: {error: false, message: ''},
+  form: {error: false, message: ''},
+};
+
 const AlertDialogDefault: AlertDialogProps = {
   isVisible: false,
   mode: 'success',
@@ -45,23 +62,10 @@ const AlertDialogDefault: AlertDialogProps = {
 const SignUpOrganizer = () => {
   const {switchLoader} = useContext(LoaderContext);
   const navigate = useNavigate();
-  const [showPassword, setShowPassword] = useState(false);
-  const [alertProps, setAlertProps] = useState(AlertDialogDefault);
-  const [formData, setFormData] = useState({
-    firstname: 'John',
-    lastname: 'Murphy',
-    mobileNo: '58283757',
-    email: 'john.murphy@mailto.com',
-    password: 'secretKey',
-  });
-  const [formError, setFormError] = useState<SignUpFormErrorType>({
-    firstname: {error: false, message: ''},
-    lastname: {error: false, message: ''},
-    mobileNo: {error: false, message: ''},
-    email: {error: false, message: ''},
-    password: {error: false, message: ''},
-    form: {error: false, message: ''},
-  });
+  const [showPassword, setShowPassword] = useState<boolean>(false);
+  const [alertProps, setAlertProps] = useState<AlertDialogProps>(AlertDialogDefault);
+  const [formData, setFormData] = useState<FormInputType>(FormDataDefault);
+  const [formError, setFormError] = useState<SignUpFormErrorType>(FormErrorDefault);
 
   const formValidationSchema = YupFormValidator.object({
     firstname: YupFormValidator.string().required(),
@@ -74,23 +78,26 @@ const SignUpOrganizer = () => {
       .matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'invalid email'),
     password: YupFormValidator.string()
       .required('password is required')
-      .min(6, 'at least 6 characters required'),
+      .min(8, 'at least 8 characters required'),
   });
 
   const formValidation = async (): Promise<undefined | FormInputType> => {
+    let newFormErrors = FormErrorDefault;
     const validation = await formValidationSchema
       .validate(formData, {abortEarly: false})
       .catch(errors => {
         errors.inner.forEach((error: any) => {
           const newError = {error: true, message: error.message};
-          setFormError(prev => ({...prev, [error.path]: newError}));
+          newFormErrors = {...newFormErrors, [error.path]: newError};
         });
       });
 
     if (validation === undefined) {
+      setFormError(newFormErrors);
       return;
     }
 
+    setFormError(newFormErrors);
     return validation;
   };
 
@@ -103,41 +110,40 @@ const SignUpOrganizer = () => {
   // called when form is submitted
   const formSubmitHandler = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setFormError({
-      firstname: {error: false, message: ''},
-      lastname: {error: false, message: ''},
-      mobileNo: {error: false, message: ''},
-      email: {error: false, message: ''},
-      password: {error: false, message: ''},
-      form: {error: false, message: ''},
-    });
+    try {
+      // validating the form input
+      const validInput = await formValidation();
 
-    // validating the form input
-    const validInput = await formValidation();
+      if (validInput == undefined) {
+        // check if inputs are valid
+        return;
+      }
 
-    if (validInput == undefined) {
-      // check if inputs are valid
-      return;
-    }
+      switchLoader(true);
+      const response: any = await UserService.registerOrganizer(validInput);
 
-    switchLoader(true);
-    const response: any = await UserService.registerOrganizer(validInput);
-
-    if (response.status == 200) {
+      if (response.status == 200) {
+        switchLoader(false);
+        setAlertProps({
+          isVisible: true,
+          mode: 'success',
+          title: 'Alert',
+          message: response.data.message,
+        });
+      }
+    } catch (error: any) {
       switchLoader(false);
-      setAlertProps({
-        isVisible: true,
-        mode: 'success',
-        title: 'Alert',
-        message: response.data.message,
-      });
-    }
+      if (error.response.status == 500) {
+        setFormError(prev => ({
+          ...prev,
+          form: {error: true, message: error.response.data.message},
+        }));
+        return;
+      }
 
-    if (response.status == 500) {
-      switchLoader(false);
       setFormError(prev => ({
         ...prev,
-        form: {error: true, message: response.message},
+        form: {error: true, message: 'an error occurred'},
       }));
     }
   };

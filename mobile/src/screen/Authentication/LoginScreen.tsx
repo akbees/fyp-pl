@@ -1,12 +1,22 @@
 import {useNavigation} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import React, {useContext, useState} from 'react';
-import {View, Text, StyleSheet, Button, TextInput, Image, Pressable} from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Button,
+  TextInput,
+  Image,
+  Pressable,
+  TouchableOpacity,
+} from 'react-native';
 import {RootStackNavParamList} from '../../navigation/RootStackNavigation';
 import * as YupFormValidator from 'yup';
 import {AuthContext} from '../../service/AuthProvider';
 import {LoaderContext} from '../../service/LoaderProvider';
 import {colors, colorStyles, formStyles, layoutStyles, textStyles} from '../../style';
+import Feather from 'react-native-vector-icons/Feather';
 
 type LoginCredentialType = {username: string; password: string};
 
@@ -29,6 +39,7 @@ const LoginScreen = () => {
     password: {error: false, message: ''},
     form: {error: false, message: ''},
   });
+  const [showPassword, setShowPassword] = useState(false);
 
   const loginValidationSchema = YupFormValidator.object({
     username: YupFormValidator.string()
@@ -36,7 +47,7 @@ const LoginScreen = () => {
       .matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'invalid email'),
     password: YupFormValidator.string()
       .required('password is required')
-      .min(6, 'at least 6 characters required'),
+      .min(8, 'at least 8 characters required'),
   });
 
   const formValidation = async (): Promise<undefined | LoginCredentialType> => {
@@ -152,13 +163,32 @@ const LoginScreen = () => {
 
         <View style={formStyles.row}>
           <Text style={formStyles.label}>Password</Text>
-          <TextInput
-            style={formError.password.error ? formStyles.inputError : formStyles.input}
-            placeholder="Password"
-            secureTextEntry
-            value={LoginCredential.password}
-            onChangeText={newText => inputHandler(newText, 'password')}
-          />
+          <View
+            style={
+              formError.password.error
+                ? formStyles.passwordErrorWrap
+                : formStyles.passwordWrap
+            }>
+            <TextInput
+              style={
+                formError.password.error
+                  ? formStyles.inputPasswordError
+                  : formStyles.inputPassword
+              }
+              placeholder="Password"
+              secureTextEntry={!showPassword}
+              value={LoginCredential.password}
+              onChangeText={newText => inputHandler(newText, 'password')}
+            />
+            <TouchableOpacity
+              style={layoutStyles.boxVCenter}
+              onPress={() => setShowPassword(!showPassword)}>
+              <Feather
+                name={showPassword ? 'eye' : 'eye-off'}
+                style={formStyles.passwordIcon}
+              />
+            </TouchableOpacity>
+          </View>
           {formError.password.error ? (
             <Text style={formStyles.errorMessage}>{formError.password.message}</Text>
           ) : null}

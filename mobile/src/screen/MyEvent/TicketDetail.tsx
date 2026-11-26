@@ -42,8 +42,8 @@ const TicketDetail = ({}: any) => {
           </View>
 
           <View style={layoutStyles.row}>
-            <Text style={styles.contentDataLabel}>{'No of Tickets:'}</Text>
-            <Text style={styles.contentTextValue}>{ticket.quantity}</Text>
+            <Text style={styles.contentDataLabel}>{'No of Seats:'}</Text>
+            <Text style={styles.contentTextValue}>{ticket.quantity + ' Seats'}</Text>
           </View>
 
           <View style={layoutStyles.row}>

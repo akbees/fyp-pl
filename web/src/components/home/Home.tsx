@@ -1,16 +1,21 @@
-import {Typography} from '@mui/material';
+import {Box, Container, Typography} from '@mui/material';
 
 const Home = () => {
   return (
     <>
-      <div className="container rows">
-        <Typography variant="h1" color="primary">
-          Homepage {'{primary}'}
-        </Typography>
-        <Typography variant="h1" color="secondary">
-          Homepage {'{secondary}'}
-        </Typography>
-      </div>
+      <Container>
+        <Box sx={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+          <Typography variant="h3" color="primary.light">
+            Welcome
+          </Typography>
+          <Typography variant="h3" color="primary.light">
+            to
+          </Typography>
+          <Typography variant="h3" color="primary.light">
+            Programme Locale
+          </Typography>
+        </Box>
+      </Container>
     </>
   );
 };

@@ -34,7 +34,7 @@
       </tr>
       <tr>
         <td>
-          <p style="color: #c2afe9">Hello {{ firstname | capitalize ~ ' ' ~ lastname | capitalize }},</p>
+          <p style="color: #c2afe9">Hello {{ name | title }},</p>
           <p style="color: #c2afe9">
             We have received your request to delete your account at {{ requestedAt | date('h:i a') ~
             ' on ' ~ requestedAt | date('d F Y') }}.

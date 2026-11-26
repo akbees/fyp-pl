@@ -58,6 +58,7 @@ const UpdateAccountForm = ({userData}: UpdateAccountFormProps) => {
   const [formData, setFormData] = useState<FormDataType>(FormDataDefault);
   const [formError, setFormError] = useState<FormErrorType>(FormErrorDefault);
   const [alertProps, setAlertProps] = useState(AlertDialogDefault);
+  const [isNewData, setIsNewData] = useState<boolean>(false);
 
   useEffect(() => {
     if (userData.id !== undefined) {
@@ -70,6 +71,10 @@ const UpdateAccountForm = ({userData}: UpdateAccountFormProps) => {
       });
     }
   }, []);
+
+  useEffect(() => {
+    setIsNewData(JSON.stringify(userData) !== JSON.stringify(formData));
+  }, [formData]);
 
   const formValidationSchema = YupFormValidator.object({
     id: YupFormValidator.number().min(1, 'id is missing'),
@@ -243,7 +248,7 @@ const UpdateAccountForm = ({userData}: UpdateAccountFormProps) => {
             }}
           />
 
-          <Button type="submit" variant="contained" color="primary">
+          <Button type="submit" variant="contained" color="primary" disabled={!isNewData}>
             Update
           </Button>
         </Card>

@@ -1,10 +1,20 @@
 import React, {useContext, useState} from 'react';
-import {View, Text, StyleSheet, Image, Button, TextInput, Pressable} from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  Button,
+  TextInput,
+  Pressable,
+  TouchableOpacity,
+} from 'react-native';
 import {colors, colorStyles, formStyles, layoutStyles, textStyles} from '../../../style';
 import * as YupFormValidator from 'yup';
 import {LoaderContext} from '../../../service/LoaderProvider';
 import UserService from '../../../service/UserService';
 import CustomAlert, {AlertMode, CustomAlertProps} from '../../../component/CustomAlert';
+import Feather from 'react-native-vector-icons/Feather';
 
 type FormInputType = {password: string; confirmPassword: string};
 
@@ -36,11 +46,13 @@ const ResetPasswordScreen = ({navigation, route}: any) => {
     confirmPassword: {error: false, message: ''},
     form: {error: false, message: ''},
   });
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const formValidationSchema = YupFormValidator.object({
     password: YupFormValidator.string()
       .required('password is required')
-      .min(6, 'at least 6 characters required'),
+      .min(8, 'at least 8 characters required'),
     confirmPassword: YupFormValidator.string()
       .required('Please confirm your password')
       .oneOf([YupFormValidator.ref('password')], 'Passwords must match'),
@@ -138,7 +150,7 @@ const ResetPasswordScreen = ({navigation, route}: any) => {
         style={[layoutStyles.container, layoutStyles.boxHCenter, layoutStyles.boxVLeft]}>
         <View style={[layoutStyles.boxHCenter, layoutStyles.column]}>
           <Image style={styles.appLogo} source={require('../../../images/logo.png')} />
-          <Text style={[textStyles.title, colorStyles.alternate]}>Update Password</Text>
+          <Text style={[textStyles.title, colorStyles.alternate]}>New Password</Text>
         </View>
 
         <View style={formStyles.form}>
@@ -151,13 +163,32 @@ const ResetPasswordScreen = ({navigation, route}: any) => {
 
           <View style={formStyles.row}>
             <Text style={formStyles.label}>Password</Text>
-            <TextInput
-              style={formError.password.error ? formStyles.inputError : formStyles.input}
-              placeholder="Password"
-              secureTextEntry
-              value={formInput.password}
-              onChangeText={newText => inputHandler(newText, 'password')}
-            />
+            <View
+              style={
+                formError.password.error
+                  ? formStyles.passwordErrorWrap
+                  : formStyles.passwordWrap
+              }>
+              <TextInput
+                style={
+                  formError.password.error
+                    ? formStyles.inputPasswordError
+                    : formStyles.inputPassword
+                }
+                placeholder="Password"
+                secureTextEntry={!showPassword}
+                value={formInput.password}
+                onChangeText={newText => inputHandler(newText, 'password')}
+              />
+              <TouchableOpacity
+                style={layoutStyles.boxVCenter}
+                onPress={() => setShowPassword(!showPassword)}>
+                <Feather
+                  name={showPassword ? 'eye' : 'eye-off'}
+                  style={formStyles.passwordIcon}
+                />
+              </TouchableOpacity>
+            </View>
             {formError.password.error ? (
               <Text style={formStyles.errorMessage}>{formError.password.message}</Text>
             ) : null}
@@ -165,13 +196,32 @@ const ResetPasswordScreen = ({navigation, route}: any) => {
 
           <View style={formStyles.row}>
             <Text style={formStyles.label}>Confirm Password</Text>
-            <TextInput
-              style={formError.password.error ? formStyles.inputError : formStyles.input}
-              placeholder="Confirm Password"
-              secureTextEntry
-              value={formInput.confirmPassword}
-              onChangeText={newText => inputHandler(newText, 'confirmPassword')}
-            />
+            <View
+              style={
+                formError.password.error
+                  ? formStyles.passwordErrorWrap
+                  : formStyles.passwordWrap
+              }>
+              <TextInput
+                style={
+                  formError.password.error
+                    ? formStyles.inputPasswordError
+                    : formStyles.inputPassword
+                }
+                placeholder="Confirm Password"
+                secureTextEntry={!showConfirmPassword}
+                value={formInput.confirmPassword}
+                onChangeText={newText => inputHandler(newText, 'confirmPassword')}
+              />
+              <TouchableOpacity
+                style={layoutStyles.boxVCenter}
+                onPress={() => setShowConfirmPassword(!showConfirmPassword)}>
+                <Feather
+                  name={showPassword ? 'eye' : 'eye-off'}
+                  style={formStyles.passwordIcon}
+                />
+              </TouchableOpacity>
+            </View>
             {formError.confirmPassword.error ? (
               <Text style={formStyles.errorMessage}>
                 {formError.confirmPassword.message}

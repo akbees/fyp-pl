@@ -20,7 +20,7 @@ class MailerService
     }
 
     /**
-     * sending email from Mailtrap
+     * sending email from MailJet
      * @param string $receiver the email address to sent email
      * @param string $subject the email subject
      * @param string $template the twig template to send
@@ -36,8 +36,8 @@ class MailerService
     {
         try
         {
-            $sender = $_ENV['MAILTRAP_SENDER'];
-            $replyTo = $_ENV['MAILTRAP_REPLY'];
+            $sender = $_ENV['MAILJET_SENDER'];
+            $replyTo = $_ENV['MAILJET_REPLY'];
 
             $email = (new TemplatedEmail())
                 ->from($sender)
@@ -72,7 +72,7 @@ class MailerService
     }
 
     /**
-     * sending email to admin from Mailtrap
+     * sending email to admin from MailJet
      * @param string $subject the email subject
      * @param string $template the twig template to send
      * @param array $contextData confirmed booking data
@@ -87,8 +87,8 @@ class MailerService
         try
         {
             $adminEmailAddress = $_ENV['ADMIN_EMAIL'];
-            $sender = $_ENV['MAILTRAP_SENDER'];
-            $replyTo = $_ENV['MAILTRAP_REPLY'];
+            $sender = $_ENV['MAILJET_SENDER'];
+            $replyTo = $_ENV['MAILJET_REPLY'];
 
             $email = (new TemplatedEmail())
                 ->from($sender)

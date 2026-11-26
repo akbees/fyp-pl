@@ -15,12 +15,12 @@ import {StyledLinkNav, StyledLinkMenu} from '../../theme/StyledLink';
 import {AuthContext} from '../../service/AuthProvider';
 
 const pages = [
-  {id: 1, label: 'dashboard', path: '/admin'},
-  {id: 2, label: 'users', path: '/admin/user'},
-  {id: 4, label: 'event-type', path: '/admin/event-type'},
-  {id: 5, label: 'system logs', path: '/admin/log'},
+  {id: 1, label: 'dashboard', path: '/'},
+  {id: 2, label: 'users', path: '/user'},
+  {id: 3, label: 'event-type', path: '/event-type'},
+  {id: 4, label: 'system logs', path: '/log'},
 ];
-const userLinks = [{id: 1, label: 'account', path: 'account'}];
+const userLinks = [{id: 5, label: 'account', path: '/account'}];
 
 const MainNavbar = () => {
   const {clearUserData, userData, isLoggedIn} = useContext(AuthContext);
@@ -49,13 +49,7 @@ const MainNavbar = () => {
 
   const logoutHandler = (event: MouseEvent) => {
     event.preventDefault();
-
     clearUserData();
-
-    // check is token is null before navigating to login
-    if (localStorage.getItem('jwt_token') == null) {
-      window.location.href = '/login';
-    }
   };
 
   const navigateTo = (route: string) => {
@@ -77,7 +71,7 @@ const MainNavbar = () => {
               pt: 1,
               flexGrow: isMobile ? 1 : 0,
             }}>
-            <NavLink to="/admin">
+            <NavLink to="/">
               <img src={logo} alt="Logo" style={{width: '75px'}} />
             </NavLink>
           </Box>
@@ -135,7 +129,12 @@ const MainNavbar = () => {
               open={Boolean(anchorElUser)}
               onClose={handleCloseUserMenu}>
               {userLinks.map(link => (
-                <StyledLinkMenu key={link.id} onClick={() => navigateTo(link.path)}>
+                <StyledLinkMenu
+                  key={link.id}
+                  onClick={() => {
+                    handleCloseUserMenu();
+                    navigateTo(link.path);
+                  }}>
                   {link.label}
                 </StyledLinkMenu>
               ))}
@@ -181,13 +180,23 @@ const MainNavbar = () => {
               open={Boolean(anchorElNav)}
               onClose={handleCloseNavMenu}>
               {pages.map(link => (
-                <StyledLinkMenu key={link.id} onClick={() => navigateTo(link.path)}>
+                <StyledLinkMenu
+                  key={link.id}
+                  onClick={() => {
+                    handleCloseNavMenu();
+                    navigateTo(link.path);
+                  }}>
                   {link.label}
                 </StyledLinkMenu>
               ))}
               <Divider />
               {userLinks.map(link => (
-                <StyledLinkMenu key={link.id} onClick={() => navigateTo(link.path)}>
+                <StyledLinkMenu
+                  key={link.id}
+                  onClick={() => {
+                    handleCloseNavMenu();
+                    navigateTo(link.path);
+                  }}>
                   {link.label}
                 </StyledLinkMenu>
               ))}

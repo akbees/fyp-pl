@@ -206,13 +206,7 @@ const UpdateMyEventForm = ({myEvent, eventTypeList}: UpdateMyEventFormProps) => 
     time: YupFormValidator.string().required('Time is required'),
     capacity: YupFormValidator.number()
       .required('Capacity is required')
-      .min(1, 'Capacity is required')
-      .test('ticketCount', 'Tickets quantity does not match capacity', capacity => {
-        let list = [...formData.tickets];
-        const totalQuantity = list.reduce((sum, ticket) => sum + ticket.quantity, 0);
-
-        return totalQuantity === capacity;
-      }),
+      .min(1, 'Capacity is required'),
     tickets: YupFormValidator.array()
       .of(
         YupFormValidator.object().shape({
@@ -833,7 +827,7 @@ const UpdateMyEventForm = ({myEvent, eventTypeList}: UpdateMyEventFormProps) => 
 
               <Grid size={12}>
                 <Button type="submit" variant="contained" color="primary" fullWidth>
-                  create event
+                  update event
                 </Button>
               </Grid>
             </Grid>

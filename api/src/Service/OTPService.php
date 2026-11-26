@@ -118,6 +118,7 @@ class OTPService
                 return [
                     'error' => true,
                     'expired' => true,
+                    'message' => 'OTP is expired!',
                 ];
             }
 

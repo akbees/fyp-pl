@@ -97,6 +97,12 @@ const ContactUsScreen = ({navigation}: any) => {
       const response = await AppService.sentMessage(validFormData);
       if (response.status === 200) {
         switchLoader(false);
+        setFormData({
+          fullname: '',
+          email: '',
+          subject: '',
+          message: '',
+        });
         setAlertProps({
           isVisible: true,
           mode: AlertMode.SUCCESS,
