@@ -141,4 +141,41 @@ class LogModel
             return false;
         }
     }
+
+    /**
+     * add record to tbl_system_log
+     * @param array data
+     * @return bool
+     */
+    public function addLog(array $data): bool
+    {
+        try
+        {
+            $sql = 'SELECT id, levelcode AS levelCode, levelname AS levelName, channel,
+                    error_msg AS message, created_at AS occurredAt
+                    FROM tbl_system_log 
+                    ORDER BY created_at DESC';
+            $stmt = $this->connection->prepare($sql);
+            $result = $stmt->executeQuery()->fetchAllAssociative();
+
+            return true;
+        }
+        catch (Exception $error)
+        {
+            $this->logger->log(
+                500,
+                'failed to perform task: ' . $error->getMessage(),
+                [
+                    'context' => [
+                        'code' => $error->getCode(),
+                        'file' => $error->getFile(),
+                        'line' => $error->getLine(),
+                        'trace' => $error->getTrace()
+                    ],
+                ]
+            );
+
+            return false;
+        }
+    }
 }

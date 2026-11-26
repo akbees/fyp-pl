@@ -80,6 +80,36 @@ const ViewMyEvent = () => {
     setTabDisplay(prev => (value === '' ? prev : value));
   };
 
+  const getHtmlDesc = (desc: string) => {
+    return `
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style> 
+          body {
+            font-family: Arial;
+            padding: 10px;
+            background-color: rgb(20, 20, 20);
+            color:'#c2afe9';
+            padding:0; margin:0;
+            height:auto;
+          }
+          img {            
+            max-width: 100%;
+            height: auto;
+            display: block;
+          }
+        </style>
+      </head>
+      <body>
+        ${desc !== null ? desc : 'no description'}
+      </body>
+    </html>
+  `;
+  };
+
   return (
     <>
       <Container>
@@ -343,7 +373,11 @@ const ViewMyEvent = () => {
                         {'description'}
                       </Typography>
 
-                      <div dangerouslySetInnerHTML={{__html: myEvent.description}} />
+                      <div
+                        dangerouslySetInnerHTML={{
+                          __html: getHtmlDesc(myEvent.description),
+                        }}
+                      />
                     </Box>
                   </Paper>
                 </Grid>
